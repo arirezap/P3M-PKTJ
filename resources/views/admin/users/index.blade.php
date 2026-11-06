@@ -31,21 +31,21 @@
                 </span>
             </a>
             <a href="{{ route('admin.users.index', array_merge(request()->except('role', 'page'), ['role' => 'admin'])) }}"
-               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl transition-colors whitespace-nowrap {{ $selectedRole === 'admin' ? 'bg-purple-800 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl transition-colors whitespace-nowrap {{ $selectedRole === 'admin' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                 <span>Admin</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] {{ $selectedRole === 'admin' ? 'bg-white/20 text-white' : 'bg-purple-100 text-purple-800' }}">
                     {{ $stats['admin'] }}
                 </span>
             </a>
             <a href="{{ route('admin.users.index', array_merge(request()->except('role', 'page'), ['role' => 'reviewer'])) }}"
-               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl transition-colors whitespace-nowrap {{ $selectedRole === 'reviewer' ? 'bg-amber-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl transition-colors whitespace-nowrap {{ $selectedRole === 'reviewer' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                 <span>Reviewer</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] {{ $selectedRole === 'reviewer' ? 'bg-white/20 text-white' : 'bg-amber-100 text-amber-800' }}">
                     {{ $stats['reviewer'] }}
                 </span>
             </a>
             <a href="{{ route('admin.users.index', array_merge(request()->except('role', 'page'), ['role' => 'peneliti'])) }}"
-               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl transition-colors whitespace-nowrap {{ $selectedRole === 'peneliti' ? 'bg-blue-700 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl transition-colors whitespace-nowrap {{ $selectedRole === 'peneliti' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                 <span>Peneliti</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] {{ $selectedRole === 'peneliti' ? 'bg-white/20 text-white' : 'bg-blue-100 text-blue-800' }}">
                     {{ $stats['peneliti'] }}

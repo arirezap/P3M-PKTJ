@@ -157,12 +157,12 @@
                     <div class="flex items-center gap-1.5 flex-wrap">
                         <span class="text-xs font-semibold text-slate-500 mr-1 leading-4">Tahun:</span>
                         <a href="{{ route('pengabdian.kerjasama', array_merge(request()->query(), ['tahun' => 'semua'])) }}" 
-                           class="px-2.5 py-1 rounded text-xs font-semibold transition-colors {{ $selectedYear === 'semua' ? 'bg-yellow-500 text-slate-900 font-bold' : 'text-slate-600 hover:bg-slate-100' }}">
+                           class="px-2.5 py-1 rounded text-xs font-semibold transition-colors {{ $selectedYear === 'semua' ? 'bg-[#0B2A59] text-white font-bold' : 'text-slate-600 hover:bg-slate-100' }}">
                             Semua
                         </a>
                         @foreach ($availableYears as $yr)
                             <a href="{{ route('pengabdian.kerjasama', array_merge(request()->query(), ['tahun' => $yr])) }}" 
-                               class="px-2.5 py-1 rounded text-xs font-semibold transition-colors {{ $selectedYear == $yr ? 'bg-yellow-500 text-slate-900 font-bold' : 'text-slate-600 hover:bg-slate-100' }}">
+                               class="px-2.5 py-1 rounded text-xs font-semibold transition-colors {{ $selectedYear == $yr ? 'bg-[#0B2A59] text-white font-bold' : 'text-slate-600 hover:bg-slate-100' }}">
                                 {{ $yr }}
                             </a>
                         @endforeach

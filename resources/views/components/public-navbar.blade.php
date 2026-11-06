@@ -231,7 +231,7 @@
          x-transition:enter-end="opacity-100 translate-y-0"
          class="lg:hidden border-t border-slate-200 bg-white px-4 pt-4 pb-28 space-y-4 shadow-2xl max-h-[calc(100vh-5rem)] max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain touch-pan-y [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:bg-slate-300 [&::-webkit-scrollbar-thumb]:rounded-full">
         <a href="{{ route('beranda') }}" @click="mobileMenuOpen = false" 
-           class="flex items-center min-h-[44px] px-3 py-2 text-sm font-semibold {{ request()->routeIs('beranda') ? 'text-[#0B2A59] bg-blue-50/80 border-l-4 border-yellow-500 font-bold' : 'text-slate-700 hover:bg-slate-50' }} rounded-r-lg leading-5 transition-colors">
+           class="flex items-center min-h-[44px] px-3 py-2 text-sm font-semibold {{ request()->routeIs('beranda') ? 'text-[#0B2A59] bg-blue-50/80 font-bold' : 'text-slate-700 hover:bg-slate-50' }} rounded-lg leading-5 transition-colors">
             {{ $nav['menu_beranda_label'] ?? 'Beranda' }}
         </a>
         
@@ -239,23 +239,23 @@
             <span class="text-xs uppercase font-bold text-slate-400 tracking-wider leading-4 px-2">{{ $nav['menu_profil_label'] ?? 'Profil' }}</span>
             <div class="mt-1 space-y-1">
                 <a href="{{ route('profil.rencana-strategis') }}" @click="mobileMenuOpen = false" 
-                   class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs {{ request()->routeIs('profil.rencana-strategis') ? 'font-bold text-[#0B2A59] bg-blue-50 border-l-2 border-yellow-500' : 'font-medium text-slate-700 hover:bg-slate-50' }} leading-4 transition-colors">
+                   class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs {{ request()->routeIs('profil.rencana-strategis') ? 'font-bold text-[#0B2A59] bg-blue-50' : 'font-medium text-slate-700 hover:bg-slate-50' }} leading-4 transition-colors">
                     Rencana Strategis (Renstra 2026-2031)
                 </a>
                 <a href="{{ route('profil.roadmap-penelitian') }}" @click="mobileMenuOpen = false" 
-                   class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs {{ request()->routeIs('profil.roadmap-penelitian') ? 'font-bold text-[#0B2A59] bg-blue-50 border-l-2 border-yellow-500' : 'font-medium text-slate-700 hover:bg-slate-50' }} leading-4 transition-colors">
+                   class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs {{ request()->routeIs('profil.roadmap-penelitian') ? 'font-bold text-[#0B2A59] bg-blue-50' : 'font-medium text-slate-700 hover:bg-slate-50' }} leading-4 transition-colors">
                     Roadmap Penelitian
                 </a>
                 <a href="{{ route('profil.visi-misi') }}" @click="mobileMenuOpen = false" 
-                   class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs {{ request()->routeIs('profil.visi-misi') ? 'font-bold text-[#0B2A59] bg-blue-50 border-l-2 border-yellow-500' : 'font-medium text-slate-700 hover:bg-slate-50' }} leading-4 transition-colors">
+                   class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs {{ request()->routeIs('profil.visi-misi') ? 'font-bold text-[#0B2A59] bg-blue-50' : 'font-medium text-slate-700 hover:bg-slate-50' }} leading-4 transition-colors">
                     Visi, Misi & Tujuan
                 </a>
                 <a href="{{ route('profil.peneliti') }}" @click="mobileMenuOpen = false" 
-                   class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs {{ request()->routeIs('profil.peneliti') ? 'font-bold text-[#0B2A59] bg-blue-50 border-l-2 border-yellow-500' : 'font-medium text-slate-700 hover:bg-slate-50' }} leading-4 transition-colors">
+                   class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs {{ request()->routeIs('profil.peneliti') ? 'font-bold text-[#0B2A59] bg-blue-50' : 'font-medium text-slate-700 hover:bg-slate-50' }} leading-4 transition-colors">
                     Profil Peneliti & Dosen
                 </a>
                 <a href="{{ route('profil.sdm') }}" @click="mobileMenuOpen = false" 
-                   class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs {{ request()->routeIs('profil.sdm') ? 'font-bold text-[#0B2A59] bg-blue-50 border-l-2 border-yellow-500' : 'font-medium text-slate-700 hover:bg-slate-50' }} leading-4 transition-colors">
+                   class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs {{ request()->routeIs('profil.sdm') ? 'font-bold text-[#0B2A59] bg-blue-50' : 'font-medium text-slate-700 hover:bg-slate-50' }} leading-4 transition-colors">
                     Struktur Organisasi (SDM)
                 </a>
             </div>
@@ -265,15 +265,15 @@
             <span class="text-xs uppercase font-bold text-slate-400 tracking-wider leading-4 px-2">{{ $nav['menu_riset_label'] ?? 'Riset' }}</span>
             <div class="mt-1 space-y-1">
                 <a href="{{ route('riset.penelitian') }}" @click="mobileMenuOpen = false" 
-                   class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs {{ request()->routeIs('riset.penelitian') ? 'font-bold text-[#0B2A59] bg-blue-50 border-l-2 border-yellow-500' : 'font-medium text-slate-700 hover:bg-slate-50' }} leading-4 transition-colors">
+                   class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs {{ request()->routeIs('riset.penelitian') ? 'font-bold text-[#0B2A59] bg-blue-50' : 'font-medium text-slate-700 hover:bg-slate-50' }} leading-4 transition-colors">
                     Kegiatan Penelitian
                 </a>
                 <a href="{{ route('riset.luaran') }}" @click="mobileMenuOpen = false" 
-                   class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs {{ request()->routeIs('riset.luaran') ? 'font-bold text-[#0B2A59] bg-blue-50 border-l-2 border-yellow-500' : 'font-medium text-slate-700 hover:bg-slate-50' }} leading-4 transition-colors">
+                   class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs {{ request()->routeIs('riset.luaran') ? 'font-bold text-[#0B2A59] bg-blue-50' : 'font-medium text-slate-700 hover:bg-slate-50' }} leading-4 transition-colors">
                     Luaran Penelitian (Publikasi, HKI, Produk)
                 </a>
                 <a href="{{ route('riset.kerjasama') }}" @click="mobileMenuOpen = false" 
-                   class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs {{ request()->routeIs('riset.kerjasama') ? 'font-bold text-[#0B2A59] bg-blue-50 border-l-2 border-yellow-500' : 'font-medium text-slate-700 hover:bg-slate-50' }} leading-4 transition-colors">
+                   class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs {{ request()->routeIs('riset.kerjasama') ? 'font-bold text-[#0B2A59] bg-blue-50' : 'font-medium text-slate-700 hover:bg-slate-50' }} leading-4 transition-colors">
                     Kerjasama Bidang Penelitian
                 </a>
             </div>
@@ -283,15 +283,15 @@
             <span class="text-xs uppercase font-bold text-slate-400 tracking-wider leading-4 px-2">{{ $nav['menu_pengabdian_label'] ?? 'Pengabdian' }}</span>
             <div class="mt-1 space-y-1">
                 <a href="{{ route('pengabdian.pkm') }}" @click="mobileMenuOpen = false" 
-                   class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs {{ request()->routeIs('pengabdian.pkm') ? 'font-bold text-[#0B2A59] bg-blue-50 border-l-2 border-yellow-500' : 'font-medium text-slate-700 hover:bg-slate-50' }} leading-4 transition-colors">
+                   class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs {{ request()->routeIs('pengabdian.pkm') ? 'font-bold text-[#0B2A59] bg-blue-50' : 'font-medium text-slate-700 hover:bg-slate-50' }} leading-4 transition-colors">
                     Pengabdian Kepada Masyarakat
                 </a>
                 <a href="{{ route('pengabdian.luaran') }}" @click="mobileMenuOpen = false" 
-                   class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs {{ request()->routeIs('pengabdian.luaran') ? 'font-bold text-[#0B2A59] bg-blue-50 border-l-2 border-yellow-500' : 'font-medium text-slate-700 hover:bg-slate-50' }} leading-4 transition-colors">
+                   class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs {{ request()->routeIs('pengabdian.luaran') ? 'font-bold text-[#0B2A59] bg-blue-50' : 'font-medium text-slate-700 hover:bg-slate-50' }} leading-4 transition-colors">
                     Hasil Analisis Luaran
                 </a>
                 <a href="{{ route('pengabdian.kerjasama') }}" @click="mobileMenuOpen = false" 
-                   class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs {{ request()->routeIs('pengabdian.kerjasama') ? 'font-bold text-[#0B2A59] bg-blue-50 border-l-2 border-yellow-500' : 'font-medium text-slate-700 hover:bg-slate-50' }} leading-4 transition-colors">
+                   class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs {{ request()->routeIs('pengabdian.kerjasama') ? 'font-bold text-[#0B2A59] bg-blue-50' : 'font-medium text-slate-700 hover:bg-slate-50' }} leading-4 transition-colors">
                     Kerjasama Pengabdian
                 </a>
             </div>
@@ -301,11 +301,11 @@
             <span class="text-xs uppercase font-bold text-slate-400 tracking-wider leading-4 px-2">{{ $nav['menu_layanan_label'] ?? 'Layanan' }}</span>
             <div class="mt-1 space-y-1">
                 <a href="{{ route('layanan.panduan-pedoman') }}" @click="mobileMenuOpen = false" 
-                   class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs {{ request()->routeIs('layanan.panduan-pedoman') ? 'font-bold text-[#0B2A59] bg-blue-50 border-l-2 border-yellow-500' : 'font-medium text-slate-700 hover:bg-slate-50' }} leading-4 transition-colors">
+                   class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs {{ request()->routeIs('layanan.panduan-pedoman') ? 'font-bold text-[#0B2A59] bg-blue-50' : 'font-medium text-slate-700 hover:bg-slate-50' }} leading-4 transition-colors">
                     Panduan dan Pedoman
                 </a>
                 <a href="{{ route('layanan.sop') }}" @click="mobileMenuOpen = false" 
-                   class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs {{ request()->routeIs('layanan.sop') ? 'font-bold text-[#0B2A59] bg-blue-50 border-l-2 border-yellow-500' : 'font-medium text-slate-700 hover:bg-slate-50' }} leading-4 transition-colors">
+                   class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs {{ request()->routeIs('layanan.sop') ? 'font-bold text-[#0B2A59] bg-blue-50' : 'font-medium text-slate-700 hover:bg-slate-50' }} leading-4 transition-colors">
                     Standar Operasional Prosedur (SOP)
                 </a>
             </div>

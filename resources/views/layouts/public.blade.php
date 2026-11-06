@@ -12,10 +12,10 @@
     <link rel="shortcut icon" type="image/png" href="{{ asset('images/logoPKTJ.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/logoPKTJ.png') }}">
 
-    <!-- Google Fonts: Inter -->
+    <!-- Google Fonts: Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS & Vite Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])

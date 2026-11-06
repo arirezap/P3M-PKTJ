@@ -54,7 +54,7 @@
 
             <!-- 2. Belum Ditugaskan -->
             <a href="{{ route('admin.penelitian.index', array_merge(request()->except('tab', 'page'), ['tab' => 'belum_ditugaskan'])) }}"
-               class="inline-flex items-center gap-2 px-4 py-3 rounded-xl transition-colors whitespace-nowrap {{ $selectedTab === 'belum_ditugaskan' ? 'bg-amber-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+               class="inline-flex items-center gap-2 px-4 py-3 rounded-xl transition-colors whitespace-nowrap {{ $selectedTab === 'belum_ditugaskan' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                 <span>Belum Ditugaskan</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] {{ $selectedTab === 'belum_ditugaskan' ? 'bg-white/20 text-white' : 'bg-amber-100 text-amber-800' }}">
                     {{ $tabCounts['belum_ditugaskan'] }}
@@ -63,7 +63,7 @@
 
             <!-- 3. Sedang Ditugaskan -->
             <a href="{{ route('admin.penelitian.index', array_merge(request()->except('tab', 'page'), ['tab' => 'sedang_ditugaskan'])) }}"
-               class="inline-flex items-center gap-2 px-4 py-3 rounded-xl transition-colors whitespace-nowrap {{ $selectedTab === 'sedang_ditugaskan' ? 'bg-purple-700 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+               class="inline-flex items-center gap-2 px-4 py-3 rounded-xl transition-colors whitespace-nowrap {{ $selectedTab === 'sedang_ditugaskan' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                 <span>Sedang Ditugaskan</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] {{ $selectedTab === 'sedang_ditugaskan' ? 'bg-white/20 text-white' : 'bg-purple-100 text-purple-800' }}">
                     {{ $tabCounts['sedang_ditugaskan'] }}
@@ -72,7 +72,7 @@
 
             <!-- 4. Arsip -->
             <a href="{{ route('admin.penelitian.index', array_merge(request()->except('tab', 'page'), ['tab' => 'arsip'])) }}"
-               class="inline-flex items-center gap-2 px-4 py-3 rounded-xl transition-colors whitespace-nowrap {{ $selectedTab === 'arsip' ? 'bg-slate-800 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+               class="inline-flex items-center gap-2 px-4 py-3 rounded-xl transition-colors whitespace-nowrap {{ $selectedTab === 'arsip' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                 <span>Arsip Selesai</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] {{ $selectedTab === 'arsip' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700' }}">
                     {{ $tabCounts['arsip'] }}

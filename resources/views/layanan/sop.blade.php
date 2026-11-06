@@ -111,7 +111,7 @@
                         </button>
                         <button type="button" 
                                 @click="activeTab = 'pengabdian'"
-                                :class="activeTab === 'pengabdian' ? 'bg-emerald-700 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'"
+                                :class="activeTab === 'pengabdian' ? 'bg-[#0B2A59] text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'"
                                 class="px-4 py-2 text-xs font-bold rounded-lg transition-colors flex items-center gap-1.5 leading-4">
                             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                             <span>SOP Bidang Pengabdian ({{ $sopPengabdian->count() }})</span>

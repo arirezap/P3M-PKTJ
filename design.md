@@ -1,4 +1,89 @@
-﻿# Pedoman Desain UI/UX Website P3M PKTJ
+---
+name: Website P3M PKTJ
+description: Portal Informasi Penelitian dan Pengabdian kepada Masyarakat PKTJ Tegal
+colors:
+  primary: "#0B2A59"
+  primary-hover: "#1E40AF"
+  accent-yellow: "#EAB308"
+  accent-amber: "#CA8A04"
+  bg-main: "#FFFFFF"
+  bg-subtle: "#F8FAFC"
+  text-heading: "#0F172A"
+  text-body: "#334155"
+  text-muted: "#64748B"
+  border-subtle: "#E2E8F0"
+typography:
+  display:
+    fontFamily: "Poppins, sans-serif"
+    fontSize: "2.25rem"
+    fontWeight: 700
+    lineHeight: 1.25
+    letterSpacing: "-0.025em"
+  heading:
+    fontFamily: "Poppins, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 600
+    lineHeight: 1.33
+    letterSpacing: "-0.02em"
+  title:
+    fontFamily: "Poppins, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 600
+    lineHeight: 1.4
+    letterSpacing: "-0.01em"
+  body:
+    fontFamily: "Poppins, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: "0em"
+  label:
+    fontFamily: "Poppins, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 500
+    lineHeight: 1.4
+    letterSpacing: "0em"
+  caption:
+    fontFamily: "Poppins, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 500
+    lineHeight: 1.33
+    letterSpacing: "0.02em"
+  badge:
+    fontFamily: "Poppins, sans-serif"
+    fontSize: "0.625rem"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "0.05em"
+rounded:
+  sm: "4px"
+  md: "8px"
+  lg: "12px"
+  xl: "16px"
+  full: "9999px"
+spacing:
+  1: "4px"
+  2: "8px"
+  3: "12px"
+  4: "16px"
+  5: "20px"
+  6: "24px"
+  8: "32px"
+  10: "40px"
+  12: "48px"
+  16: "64px"
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.bg-main}"
+    rounded: "{rounded.md}"
+    height: "40px"
+    padding: "0 16px"
+  button-primary-hover:
+    backgroundColor: "{colors.primary-hover}"
+---
+
+# Pedoman Desain UI/UX Website P3M PKTJ
 *(Design System & Visual Guidelines)*
 
 ---
