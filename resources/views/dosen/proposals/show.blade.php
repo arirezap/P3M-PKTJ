@@ -243,17 +243,18 @@
                             @if($proposal->finalReport)
                                 @php
                                     $reportBadges = [
+                                        'draft' => 'bg-blue-100 text-[#0B2A59]',
                                         'terkirim' => 'bg-blue-100 text-[#0B2A59]',
                                         'proses_review' => 'bg-amber-100 text-amber-900',
                                         'revisi' => 'bg-rose-100 text-rose-900',
                                         'diterima' => 'bg-emerald-100 text-emerald-900',
                                     ];
                                 @endphp
-                                <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase {{ $reportBadges[$proposal->finalReport->status_laporan] ?? 'bg-slate-200 text-slate-800' }}">
-                                    Laporan: {{ $proposal->finalReport->status_laporan }}
+                                <span class="px-2 py-1 rounded text-xs font-bold uppercase {{ $reportBadges[$proposal->finalReport->status_laporan] ?? 'bg-slate-200 text-slate-800' }} leading-4">
+                                    Laporan: {{ \App\Models\ProposalFinalReport::statusLabel($proposal->finalReport->status_laporan) }}
                                 </span>
                             @else
-                                <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-200 text-slate-700">
+                                <span class="px-2 py-1 rounded text-xs font-bold uppercase bg-slate-200 text-slate-700 leading-4">
                                     Belum Diserahkan
                                 </span>
                             @endif
@@ -267,15 +268,20 @@
                         </div>
                     </div>
 
-                    <div class="pt-2 border-t border-slate-200 flex items-center justify-between">
-                        @if($proposal->finalReport)
+                    <div class="pt-2 border-t border-slate-200 flex items-center justify-between gap-2">
+                        @if($proposal->finalReport && $proposal->finalReport->status_laporan !== 'draft')
                             <span class="text-xs text-slate-500">Terkirim: {{ $proposal->finalReport->created_at->format('d/m/Y') }}</span>
-                            <a href="{{ route('dosen.proposals.final-report.show', $proposal) }}" class="inline-flex items-center justify-center h-10 px-4 rounded-xl text-xs font-semibold text-white bg-emerald-800 hover:bg-emerald-900 transition-colors leading-4">
+                            <a href="{{ route('dosen.proposals.final-report.show', $proposal) }}" class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl text-xs font-semibold text-white bg-emerald-800 hover:bg-emerald-900 transition-colors leading-4">
                                 Lihat Laporan Akhir
+                            </a>
+                        @elseif($proposal->finalReport)
+                            <span class="text-xs text-[#0B2A59] font-medium">Draf Identitas Tersimpan</span>
+                            <a href="{{ route('dosen.final-reports.create', ['proposal' => $proposal, 'sub' => 1]) }}" class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl text-xs font-bold text-slate-900 bg-amber-400 hover:bg-amber-300 transition-colors leading-4">
+                                Lanjutkan Laporan Akhir
                             </a>
                         @else
                             <span class="text-xs text-slate-500">Akhir Masa Pelaksanaan</span>
-                            <a href="{{ route('dosen.proposals.final-report.create', $proposal) }}" class="inline-flex items-center justify-center h-10 px-5 rounded-xl text-xs font-bold text-white bg-emerald-800 hover:bg-emerald-900 transition-colors leading-4">
+                            <a href="{{ route('dosen.proposals.final-report.create', $proposal) }}" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl text-xs font-bold text-white bg-emerald-800 hover:bg-emerald-900 transition-colors leading-4">
                                 Unggah Laporan Akhir
                             </a>
                         @endif

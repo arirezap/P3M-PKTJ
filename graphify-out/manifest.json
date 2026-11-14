@@ -186,9 +186,9 @@
     "semantic_hash": ""
   },
   "routes/web.php": {
-    "mtime": 1794647756.0813065,
-    "seen": 1794648509.491928,
-    "ast_hash": "bd213ed51265b4149907879c94cfe9cc",
+    "mtime": 1794649062.7385578,
+    "seen": 1794649880.6579294,
+    "ast_hash": "e7ca75432127b361d7e6f74c0619af33",
     "semantic_hash": ""
   },
   "tailwind.config.js": {
@@ -558,9 +558,9 @@
     "semantic_hash": ""
   },
   "resources/views/layouts/dashboard.blade.php": {
-    "mtime": 1794648456.5467522,
-    "seen": 1794648509.489141,
-    "ast_hash": "61278d4032ad0e18698862d9cc871814",
+    "mtime": 1794649164.4697163,
+    "seen": 1794649880.6530309,
+    "ast_hash": "db6bf57ae5384728f865657a8037ac90",
     "semantic_hash": ""
   },
   "resources/views/reviewer/dashboard.blade.php": {
@@ -2106,9 +2106,9 @@
     "semantic_hash": ""
   },
   "resources/views/dosen/proposals/show.blade.php": {
-    "mtime": 1794399053.6768818,
-    "seen": 1794400202.0848086,
-    "ast_hash": "b44ebac2186f99ef62a1c5c98948df92",
+    "mtime": 1794649214.5119407,
+    "seen": 1794649880.652255,
+    "ast_hash": "4ba6e78e2bf37a5a8dd153e16faadd5f",
     "semantic_hash": ""
   },
   "resources/views/reviewer/reviews/show.blade.php": {
@@ -2544,15 +2544,15 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/Admin/CommunityServiceProposalController.php": {
-    "mtime": 1794648454.0387836,
-    "seen": 1794648509.4345934,
-    "ast_hash": "06ffccab5d06aef81f695f5d0ebf7876",
+    "mtime": 1794649071.0194795,
+    "seen": 1794649880.536172,
+    "ast_hash": "a4b83b46bdf57dd81355aa4c46ce5b35",
     "semantic_hash": ""
   },
   "app/Http/Controllers/Admin/ResearchProposalController.php": {
-    "mtime": 1794648454.4978848,
-    "seen": 1794648509.435365,
-    "ast_hash": "513e2bde1006bfc3583124e1551a3d34",
+    "mtime": 1794649068.6901133,
+    "seen": 1794649880.5385263,
+    "ast_hash": "4c7b55aad7ac9eb1086efaa3fe053a2c",
     "semantic_hash": ""
   },
   "database/migrations/2026_11_01_000001_update_proposals_status_column.php": {
@@ -2562,15 +2562,15 @@
     "semantic_hash": ""
   },
   "resources/views/admin/penelitian/index.blade.php": {
-    "mtime": 1794648455.5888133,
-    "seen": 1794648509.4816535,
-    "ast_hash": "a3201e4a1bae02b4f83b8b6640f80047",
+    "mtime": 1794649315.720558,
+    "seen": 1794649880.6447408,
+    "ast_hash": "d7f8c9e8484bfc5490d9cac3e1a7a7b0",
     "semantic_hash": ""
   },
   "resources/views/admin/pengabdian/index.blade.php": {
-    "mtime": 1794648455.8143964,
-    "seen": 1794648509.481656,
-    "ast_hash": "b5fdb241337444ed1f96589959dade04",
+    "mtime": 1794649318.3896759,
+    "seen": 1794649880.6447444,
+    "ast_hash": "a6305bf86a29d35d6c9b045ee07228fa",
     "semantic_hash": ""
   },
   "tests/Feature/AdminWorkflowTest.php": {
@@ -2664,9 +2664,9 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/Dosen/FinalReportController.php": {
-    "mtime": 1793845099.0938332,
-    "seen": 1793845229.3184168,
-    "ast_hash": "41b2ca7cb48c526b9f3e9eff0cf79183",
+    "mtime": 1794649065.1758375,
+    "seen": 1794649880.5407395,
+    "ast_hash": "982b3878cf0b9df7d998912bcfe16b5d",
     "semantic_hash": ""
   },
   "app/Http/Controllers/Dosen/MonevController.php": {
@@ -2676,9 +2676,9 @@
     "semantic_hash": ""
   },
   "app/Models/ProposalFinalReport.php": {
-    "mtime": 1793845104.6534772,
-    "seen": 1793845229.3213384,
-    "ast_hash": "f161848a199047b8a16515b73751abec",
+    "mtime": 1794649034.9350858,
+    "seen": 1794649880.5478547,
+    "ast_hash": "5ad513d100a1fcd18fbd66a03dce036f",
     "semantic_hash": ""
   },
   "app/Models/ProposalMonev.php": {
@@ -2700,15 +2700,15 @@
     "semantic_hash": ""
   },
   "resources/views/dosen/final-reports/create.blade.php": {
-    "mtime": 1794144060.2763176,
-    "seen": 1794144320.583349,
-    "ast_hash": "ad80615d73b90f82d4da0e65c482d4f5",
+    "mtime": 1794649169.935442,
+    "seen": 1794649880.6491518,
+    "ast_hash": "090a253edbf4a59c66123a1479412848",
     "semantic_hash": ""
   },
   "resources/views/dosen/final-reports/show.blade.php": {
-    "mtime": 1794144060.277844,
-    "seen": 1794144320.5833516,
-    "ast_hash": "596ccc3ec996b6cfda74c23dfddea9dd",
+    "mtime": 1794649392.1781478,
+    "seen": 1794649880.6491609,
+    "ast_hash": "d98bb446ba5e31b09e0442bda51a0a1d",
     "semantic_hash": ""
   },
   "resources/views/dosen/monev/create.blade.php": {
@@ -2736,9 +2736,9 @@
     "semantic_hash": ""
   },
   "resources/views/reviewer/reviews/final-report.blade.php": {
-    "mtime": 1793610467.8730311,
-    "seen": 1793679564.7294188,
-    "ast_hash": "55343f3974db4a2694a7706401d74894",
+    "mtime": 1794649217.2921808,
+    "seen": 1794649880.656294,
+    "ast_hash": "31c913bc3b782514bc7075a7be7ce15b",
     "semantic_hash": ""
   },
   "resources/views/reviewer/reviews/monev.blade.php": {
@@ -2760,9 +2760,9 @@
     "semantic_hash": ""
   },
   "resources/views/admin/proposals/print.blade.php": {
-    "mtime": 1794648455.9336555,
-    "seen": 1794648509.4823482,
-    "ast_hash": "37298c5b2d43eea8865489b81c038d58",
+    "mtime": 1794649220.306643,
+    "seen": 1794649880.6456866,
+    "ast_hash": "ec118467c95e92c933500e133959f358",
     "semantic_hash": ""
   },
   "resources/views/layanan/sop.blade.php": {
@@ -2796,9 +2796,9 @@
     "semantic_hash": ""
   },
   "audit.md": {
-    "mtime": 1794648455.7464738,
-    "seen": 1794648509.5193083,
-    "ast_hash": "cf30fe8fcae100bb91cbef360f4663a4",
+    "mtime": 1794649567.2064152,
+    "seen": 1794649880.693085,
+    "ast_hash": "0b6b26bd2656499ee479b029a363803b",
     "semantic_hash": ""
   },
   "docs/audit/2026-11-03-beranda.md": {
@@ -3735,6 +3735,36 @@
     "mtime": 1794648458.0205874,
     "seen": 1794648509.526747,
     "ast_hash": "ac18038029743cd2c354815b3468853b",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_11_14_000001_add_identitas_fields_to_proposal_final_reports_table.php": {
+    "mtime": 1794649032.6042619,
+    "seen": 1794649880.5675569,
+    "ast_hash": "4702065c0ada282670777d53e0f59ae9",
+    "semantic_hash": ""
+  },
+  "resources/views/admin/partials/final-report-identitas-modal.blade.php": {
+    "mtime": 1794649234.8635728,
+    "seen": 1794649880.6447346,
+    "ast_hash": "d945be08ba7350cce6bbaf826ad2ce76",
+    "semantic_hash": ""
+  },
+  "resources/views/dosen/final-reports/index.blade.php": {
+    "mtime": 1794649529.0893226,
+    "seen": 1794649880.649157,
+    "ast_hash": "8301db6b7363e3c3d9bfe204ba863f55",
+    "semantic_hash": ""
+  },
+  "tests/Feature/DosenLaporanKegiatanIdentitasTest.php": {
+    "mtime": 1794649441.3100624,
+    "seen": 1794649880.6590958,
+    "ast_hash": "083e8f335a17c0bfa30dc8d9bd1260fa",
+    "semantic_hash": ""
+  },
+  "docs/audit/2026-11-14-peneliti-laporan-kegiatan-identitas.md": {
+    "mtime": 1794649801.7110014,
+    "seen": 1794649880.709671,
+    "ast_hash": "3b0d1fec201062b1c54a203ddd12f8ba",
     "semantic_hash": ""
   }
 }

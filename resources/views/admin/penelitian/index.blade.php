@@ -415,21 +415,15 @@
                                 $finalReportPayload = [
                                     'id' => $prop->finalReport->id,
                                     'file_laporan' => $prop->finalReport->file_laporan_akhir ? asset('storage/' . $prop->finalReport->file_laporan_akhir) : null,
-                                    'file_spj' => $prop->finalReport->file_bukti_spj ? asset('storage/' . $prop->finalReport->file_bukti_spj) : null,
+                                    'file_spj' => ($prop->finalReport->file_bukti_spj ?? $prop->finalReport->file_spj) ? asset('storage/' . ($prop->finalReport->file_bukti_spj ?? $prop->finalReport->file_spj)) : null,
                                     'file_revisi' => $prop->finalReport->file_revisi_laporan ? asset('storage/' . $prop->finalReport->file_revisi_laporan) : null,
                                     'status_laporan' => $prop->finalReport->status_laporan,
-                                    'status_laporan_label' => match($prop->finalReport->status_laporan) {
-                                        'draft' => 'Draf',
-                                        'diajukan' => 'Diajukan',
-                                        'dalam_review' => 'Sedang Direview',
-                                        'revisi' => 'Perlu Perbaikan',
-                                        'diterima' => 'Diterima & Disetujui',
-                                        default => ucwords(str_replace('_', ' ', $prop->finalReport->status_laporan ?? 'Belum Ada')),
-                                    },
+                                    'status_laporan_label' => \App\Models\ProposalFinalReport::statusLabel($prop->finalReport->status_laporan),
                                     'skor_laporan' => $prop->finalReport->total_skor_laporan !== null ? number_format((float)$prop->finalReport->total_skor_laporan, 2) : '-',
                                     'catatan_laporan' => $prop->finalReport->catatan_reviewer ?? 'Belum ada catatan review laporan',
                                     'file_catatan_revisi' => $prop->finalReport->file_catatan_revisi ? asset('storage/' . $prop->finalReport->file_catatan_revisi) : null,
                                     'tanggal_penyerahan_formatted' => $prop->finalReport->tanggal_penyerahan ? $prop->finalReport->tanggal_penyerahan->translatedFormat('d F Y') : '-',
+                                    'identitas' => $prop->finalReport->resolvedIdentitas($prop),
                                 ];
                             }
 
@@ -452,7 +446,7 @@
                                 'file_revisi' => $prop->file_revisi ? asset('storage/' . $prop->file_revisi) : null,
                                 'file_monev' => ($prop->monev && ($prop->monev->file_laporan_kemajuan ?? $prop->monev->file_bukti_luaran)) ? asset('storage/' . ($prop->monev->file_laporan_kemajuan ?? $prop->monev->file_bukti_luaran)) : null,
                                 'file_laporan' => ($prop->finalReport && $prop->finalReport->file_laporan_akhir) ? asset('storage/' . $prop->finalReport->file_laporan_akhir) : null,
-                                'file_spj' => ($prop->finalReport && $prop->finalReport->file_spj) ? asset('storage/' . $prop->finalReport->file_spj) : null,
+                                'file_spj' => ($prop->finalReport && ($prop->finalReport->file_bukti_spj ?? $prop->finalReport->file_spj)) ? asset('storage/' . ($prop->finalReport->file_bukti_spj ?? $prop->finalReport->file_spj)) : null,
                                 'reviews' => $reviewsPayload,
                                 'monev' => $monevPayload,
                                 'final_report' => $finalReportPayload,
@@ -571,13 +565,7 @@
                                     <div class="flex items-center gap-1">
                                         @if($prop->finalReport)
                                             <span class="px-2 py-1 rounded text-xs font-semibold bg-teal-100 text-teal-800">
-                                                {{ match($prop->finalReport->status_laporan) {
-                                                    'diterima' => 'Disetujui',
-                                                    'dalam_review' => 'Sedang Direview',
-                                                    'diajukan' => 'Diajukan',
-                                                    'revisi' => 'Perlu Perbaikan',
-                                                    default => ucwords(str_replace('_', ' ', $prop->finalReport->status_laporan ?? 'Ada Laporan'))
-                                                } }}
+                                                {{ \App\Models\ProposalFinalReport::statusLabel($prop->finalReport->status_laporan) }}
                                             </span>
                                         @endif
                                         @if($prop->finalReport && $prop->finalReport->file_laporan_akhir)
@@ -587,8 +575,8 @@
                                         @else
                                             <span class="text-slate-400 italic">Belum Ada</span>
                                         @endif
-                                        @if($prop->finalReport && $prop->finalReport->file_spj)
-                                            <a href="{{ asset('storage/' . $prop->finalReport->file_spj) }}" target="_blank" class="px-2 py-1 rounded bg-teal-50 text-teal-800 font-semibold border border-teal-200 hover:bg-teal-100 transition-colors" title="Unduh Berkas SPJ">
+                                        @if($prop->finalReport && ($prop->finalReport->file_bukti_spj ?? $prop->finalReport->file_spj))
+                                            <a href="{{ asset('storage/' . ($prop->finalReport->file_bukti_spj ?? $prop->finalReport->file_spj)) }}" target="_blank" class="px-2 py-1 rounded bg-teal-50 text-teal-800 font-semibold border border-teal-200 hover:bg-teal-100 transition-colors" title="Unduh Berkas SPJ">
                                                 SPJ
                                             </a>
                                         @endif
@@ -1466,6 +1454,8 @@
                                 </div>
                             </div>
 
+                            @include('admin.partials.final-report-identitas-modal')
+
                             <template x-if="selectedProposal?.final_report?.catatan_laporan">
                                 <div class="p-3 rounded-lg bg-emerald-50/50 border border-emerald-100 text-xs">
                                     <span class="font-bold text-emerald-900 block mb-1">Catatan Evaluasi Reviewer:</span>
@@ -1676,6 +1666,8 @@
                                     </template>
                                 </div>
                             </div>
+
+                            @include('admin.partials.final-report-identitas-modal')
                         </div>
 
                         <!-- 4. Lembar Rekapitulasi Capaian & Pengesahan -->

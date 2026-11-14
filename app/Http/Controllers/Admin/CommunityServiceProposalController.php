@@ -84,7 +84,9 @@ class CommunityServiceProposalController extends Controller
         } elseif ($selectedBerkas === 'monev') {
             $query->whereHas('monev');
         } elseif ($selectedBerkas === 'laporan') {
-            $query->whereHas('finalReport');
+            $query->whereHas('finalReport', function ($f) {
+                $f->where('status_laporan', '!=', 'draft');
+            });
         }
 
         // Filter Tahun Anggaran

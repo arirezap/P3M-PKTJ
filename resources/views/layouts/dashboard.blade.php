@@ -354,7 +354,39 @@
                     </a>
                 </div>
 
-                <!-- Kelompok 3: Informasi & Bantuan -->
+                <!-- Kelompok 6: Laporan Kegiatan (PRD Poin 4.5 - Sub Menu 1: Identitas Laporan) -->
+                <div class="space-y-1">
+                    <div x-show="!sidebarCollapsed" class="px-3 text-xs font-bold uppercase tracking-wider text-slate-400 leading-4" x-transition>Laporan Kegiatan</div>
+                    <div x-show="sidebarCollapsed" class="border-t border-white/10 my-2"></div>
+
+                    @php
+                        $sidebarLaporanCount = Auth::check() ? \App\Models\Proposal::where('user_id', Auth::id())
+                            ->whereIn('status', \App\Http\Controllers\Dosen\FinalReportController::ELIGIBLE_STATUSES)
+                            ->where(function ($q) {
+                                $q->whereDoesntHave('finalReport')
+                                    ->orWhereHas('finalReport', function ($f) {
+                                        $f->where('status_laporan', 'draft');
+                                    });
+                            })
+                            ->count() : 0;
+                    @endphp
+                    <a href="{{ route('dosen.final-reports.index') }}"
+                       title="1. Identitas Laporan"
+                       :class="sidebarCollapsed ? 'justify-center px-2' : 'gap-3 px-3'"
+                       class="flex items-center justify-between min-h-[44px] py-2 rounded-xl font-medium transition-colors {{ request()->routeIs('dosen.final-reports*', 'dosen.proposals.final-report*') ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                        <div class="flex items-center gap-3 min-w-0" :class="sidebarCollapsed ? 'justify-center' : ''">
+                            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                            <span x-show="!sidebarCollapsed" class="truncate" x-transition>1. Identitas Laporan</span>
+                        </div>
+                        @if($sidebarLaporanCount > 0)
+                            <span x-show="!sidebarCollapsed" class="px-2 py-1 rounded-full text-xs font-bold leading-4 bg-amber-400 text-slate-900 flex-shrink-0" title="{{ $sidebarLaporanCount }} Usulan Menunggu Laporan Kegiatan">
+                                {{ $sidebarLaporanCount }}
+                            </span>
+                        @endif
+                    </a>
+                </div>
+
+                <!-- Kelompok 7: Informasi & Bantuan -->
                 <div class="space-y-1">
                     <div x-show="!sidebarCollapsed" class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 leading-4" x-transition>Dokumen & Panduan</div>
                     <div x-show="sidebarCollapsed" class="border-t border-white/10 my-1"></div>

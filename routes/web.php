@@ -245,7 +245,15 @@ Route::prefix('dosen')->middleware(['auth', 'role:dosen'])->name('dosen.')->grou
     Route::get('review-monev/progres', [DosenMonevProgressController::class, 'index'])->name('monev.progress');
     Route::get('review-monev/progres/{proposal}', [DosenMonevProgressController::class, 'show'])->name('monev.progress.show');
 
-    // Pelaporan Akhir Kegiatan (Laporan Akhir - PDF Hal. 13–14)
+    // Modul 5: Laporan Kegiatan — Sub Menu 1: 1. Identitas Laporan & Pelaporan Akhir
+    Route::get('laporan-kegiatan', [DosenFinalReportController::class, 'index'])->name('final-reports.index');
+    Route::get('laporan-kegiatan/{proposal}', [DosenFinalReportController::class, 'create'])->name('final-reports.create');
+    Route::post('laporan-kegiatan/{proposal}/identitas', [DosenFinalReportController::class, 'updateIdentitas'])->name('final-reports.update-identitas');
+    Route::post('laporan-kegiatan/{proposal}', [DosenFinalReportController::class, 'store'])->name('final-reports.store');
+    Route::get('laporan-kegiatan/{proposal}/detail', [DosenFinalReportController::class, 'show'])->name('final-reports.show');
+    Route::post('laporan-kegiatan/{proposal}/revisi', [DosenFinalReportController::class, 'uploadRevision'])->name('final-reports.revision');
+
+    // Kompatibilitas Rute Pelaporan Akhir Kegiatan (Laporan Akhir - PDF Hal. 13–14)
     Route::get('proposals/{proposal}/laporan-akhir', [DosenFinalReportController::class, 'create'])->name('proposals.final-report.create');
     Route::post('proposals/{proposal}/laporan-akhir', [DosenFinalReportController::class, 'store'])->name('proposals.final-report.store');
     Route::get('proposals/{proposal}/laporan-akhir/detail', [DosenFinalReportController::class, 'show'])->name('proposals.final-report.show');

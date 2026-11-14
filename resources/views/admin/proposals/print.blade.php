@@ -241,24 +241,31 @@
         <div class="space-y-2">
             <div class="text-xs font-bold uppercase tracking-wider text-[#0B2A59]">V. Penuntasan Laporan Akhir & Realisasi Anggaran 100%</div>
             @if($proposal->finalReport)
+                @php $identitasPrint = $proposal->finalReport->resolvedIdentitas($proposal); @endphp
                 <table class="w-full text-xs border border-slate-300 border-collapse">
                     <tbody>
                         <tr class="border-b border-slate-200">
                             <td class="w-48 p-2 font-bold bg-slate-50 text-slate-700 border-r border-slate-300">Status Laporan Akhir</td>
-                            <td class="p-2 font-bold uppercase text-slate-900">{{ $proposal->finalReport->status_laporan }}</td>
+                            <td class="p-2 font-bold uppercase text-slate-900">{{ \App\Models\ProposalFinalReport::statusLabel($proposal->finalReport->status_laporan) }}</td>
                             <td class="w-36 p-2 font-bold bg-slate-50 text-slate-700 border-r border-slate-300">Tanggal Penyerahan</td>
-                            <td class="p-2 text-slate-800">{{ $proposal->finalReport->created_at->format('d F Y') }}</td>
+                            <td class="p-2 text-slate-800">{{ $proposal->finalReport->tanggal_penyerahan ? $proposal->finalReport->tanggal_penyerahan->format('d F Y') : $proposal->finalReport->created_at->format('d F Y') }}</td>
+                        </tr>
+                        <tr class="border-b border-slate-200">
+                            <td class="p-2 font-bold bg-slate-50 text-slate-700 border-r border-slate-300">Lokasi & Topik Kegiatan</td>
+                            <td class="p-2 text-slate-800">{{ $identitasPrint['lokasi_penelitian'] }} &bull; {{ $identitasPrint['topik_kegiatan'] }}</td>
+                            <td class="p-2 font-bold bg-slate-50 text-slate-700 border-r border-slate-300">Bidang Fokus & Tahun</td>
+                            <td class="p-2 text-slate-800">{{ $identitasPrint['bidang_fokus'] }} ({{ $identitasPrint['tahun'] }})</td>
                         </tr>
                         <tr class="border-b border-slate-200">
                             <td class="p-2 font-bold bg-slate-50 text-slate-700 border-r border-slate-300">Realisasi Anggaran 100%</td>
-                            <td class="p-2 font-bold text-slate-900">Rp {{ number_format($proposal->finalReport->realisasi_anggaran ?? $proposal->total_anggaran, 0, ',', '.') }}</td>
+                            <td class="p-2 font-bold text-slate-900">Rp {{ number_format($proposal->finalReport->total_realisasi_anggaran ?? $proposal->finalReport->realisasi_anggaran ?? $proposal->total_anggaran, 0, ',', '.') }}</td>
                             <td class="p-2 font-bold bg-slate-50 text-slate-700 border-r border-slate-300">Berkas Pertanggungjawaban</td>
                             <td class="p-2 text-slate-800">Dokumen SPJ 100% Lengkap (Terverifikasi)</td>
                         </tr>
-                        @if($proposal->finalReport->catatan_review)
+                        @if($proposal->finalReport->catatan_reviewer ?? $proposal->finalReport->catatan_review)
                             <tr>
                                 <td class="p-2 font-bold bg-slate-50 text-slate-700 border-r border-slate-300">Catatan Evaluasi Akhir</td>
-                                <td colspan="3" class="p-2 text-slate-800 italic leading-4">"{{ $proposal->finalReport->catatan_review }}"</td>
+                                <td colspan="3" class="p-2 text-slate-800 italic leading-4">"{{ $proposal->finalReport->catatan_reviewer ?? $proposal->finalReport->catatan_review }}"</td>
                             </tr>
                         @endif
                     </tbody>

@@ -24,37 +24,59 @@
             </div>
         </div>
 
-        <div class="flex items-center gap-2">
-            <a href="{{ route('dosen.proposals.show', $proposal) }}" class="inline-flex items-center justify-center h-10 px-4 rounded-xl text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 transition-colors leading-4">
+        <div class="flex items-center gap-2 flex-wrap">
+            @if(in_array($finalReport->status_laporan, ['draft', 'revisi'], true))
+                <a href="{{ route('dosen.final-reports.create', ['proposal' => $proposal, 'sub' => 1, 'edit' => 1]) }}" class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl text-xs font-bold text-slate-900 bg-amber-400 hover:bg-amber-300 transition-colors leading-4">
+                    Lengkapi / Ubah Identitas & Laporan
+                </a>
+            @endif
+            <a href="{{ route('dosen.final-reports.index') }}" class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 transition-colors leading-4">
+                Daftar Laporan Kegiatan
+            </a>
+            <a href="{{ route('dosen.proposals.show', $proposal) }}" class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl text-xs font-semibold text-[#0B2A59] bg-blue-50 hover:bg-blue-100 transition-colors leading-4">
                 Kembali ke Usulan
             </a>
         </div>
     </div>
+
+    @if(session('success'))
+        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs leading-5 flex items-start gap-3">
+            <svg class="w-5 h-5 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div class="flex-1 font-medium">{{ session('success') }}</div>
+        </div>
+    @endif
+
+    @if($finalReport->status_laporan === 'draft')
+        <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 text-[#0B2A59] text-xs leading-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+                <strong>Draf Identitas Laporan Tersimpan:</strong> Isian Sub Menu 1 telah tersimpan sebagai draf. Silakan lanjutkan melengkapi berkas laporan akhir PDF dan konfirmasi penyelesaian.
+            </div>
+            <a href="{{ route('dosen.final-reports.create', ['proposal' => $proposal, 'sub' => 2, 'edit' => 1]) }}" class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl text-xs font-bold text-white bg-[#0B2A59] hover:bg-blue-900 transition-colors leading-4 whitespace-nowrap">
+                Lanjutkan Pengisian Laporan
+            </a>
+        </div>
+    @endif
 
     <!-- Status Evaluasi Laporan Akhir -->
     <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-4 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
                 <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700 leading-4">Status Penelaahan Laporan Akhir</h2>
-                <p class="text-xs text-slate-500 leading-4 mt-0.5">Diserahkan pada: {{ $finalReport->tanggal_penyerahan ? $finalReport->tanggal_penyerahan->translatedFormat('d F Y H:i') : '-' }} WIB</p>
+                <p class="text-xs text-slate-500 leading-4 mt-1">Diserahkan pada: {{ $finalReport->tanggal_penyerahan ? $finalReport->tanggal_penyerahan->translatedFormat('d F Y H:i') . ' WIB' : 'Belum dikirimkan (Draf)' }}</p>
             </div>
             <div>
                 @php
                     $reportStatusClasses = [
+                        'draft' => 'bg-blue-50 text-[#0B2A59] border-blue-200',
                         'terkirim' => 'bg-blue-50 text-[#0B2A59] border-blue-200',
                         'proses_review' => 'bg-amber-50 text-amber-800 border-amber-200',
+                        'dalam_review' => 'bg-amber-50 text-amber-800 border-amber-200',
                         'revisi' => 'bg-rose-50 text-rose-800 border-rose-200',
                         'diterima' => 'bg-emerald-50 text-emerald-800 border-emerald-200',
                     ];
-                    $reportStatusLabels = [
-                        'terkirim' => 'Laporan Akhir Terkirim ke P3M',
-                        'proses_review' => 'Sedang Dinilai Reviewer',
-                        'revisi' => 'Perlu Perbaikan / Revisi',
-                        'diterima' => 'Laporan Diterima & Disetujui',
-                    ];
                 @endphp
                 <span class="inline-block px-3 py-1 rounded-full text-xs font-bold leading-4 border {{ $reportStatusClasses[$finalReport->status_laporan] ?? 'bg-slate-100 text-slate-800 border-slate-200' }}">
-                    {{ $reportStatusLabels[$finalReport->status_laporan] ?? ucfirst($finalReport->status_laporan) }}
+                    {{ \App\Models\ProposalFinalReport::statusLabel($finalReport->status_laporan) }}
                 </span>
             </div>
         </div>
@@ -93,7 +115,7 @@
                     </div>
                     <div>
                         <div class="text-xs font-bold leading-4 {{ $isCurrent ? 'text-[#0B2A59]' : ($isPassed ? 'text-emerald-900' : 'text-slate-700') }}">{{ $rInfo['label'] }}</div>
-                        <div class="text-xs text-slate-500 leading-4 mt-0.5">{{ $rInfo['desc'] }}</div>
+                        <div class="text-xs text-slate-500 leading-4 mt-1">{{ $rInfo['desc'] }}</div>
                     </div>
                 </div>
             @endforeach
@@ -161,6 +183,51 @@
         </div>
     </div>
 
+    <!-- Sub Menu 1: 1. Identitas Laporan -->
+    @php $identitas = $finalReport->resolvedIdentitas($proposal); @endphp
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-4 shadow-sm">
+        <div class="border-b border-slate-100 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+                <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700 leading-4">1. Identitas Laporan Kegiatan</h2>
+                <p class="text-xs text-slate-500 leading-4 mt-1">Isian umum laporan kegiatan yang dilaporkan oleh ketua peneliti.</p>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs leading-4">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <span class="text-slate-500 block">Jenis Kegiatan</span>
+                <strong class="text-slate-900 mt-1 block leading-5">{{ $identitas['jenis_label'] }}</strong>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <span class="text-slate-500 block">Tahun Pelaksanaan</span>
+                <strong class="text-slate-900 mt-1 block leading-5">{{ $identitas['tahun'] }}</strong>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <span class="text-slate-500 block">Bidang Fokus</span>
+                <strong class="text-slate-900 mt-1 block leading-5">{{ $identitas['bidang_fokus'] }}</strong>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <span class="text-slate-500 block">Topik Kegiatan</span>
+                <strong class="text-slate-900 mt-1 block leading-5">{{ $identitas['topik_kegiatan'] }}</strong>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 sm:col-span-2">
+                <span class="text-slate-500 block">Kata Kunci</span>
+                <strong class="text-slate-900 mt-1 block leading-5">{{ $identitas['kata_kunci'] }}</strong>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 sm:col-span-2">
+                <span class="text-slate-500 block">Lokasi Penelitian</span>
+                <strong class="text-slate-900 mt-1 block leading-5">{{ $identitas['lokasi_penelitian'] }}</strong>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 sm:col-span-2 lg:col-span-4">
+                <span class="text-slate-500 block">Judul Laporan Kegiatan</span>
+                <strong class="text-slate-900 mt-1 block leading-5">{{ $identitas['judul'] }}</strong>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 sm:col-span-2 lg:col-span-4">
+                <span class="text-slate-500 block font-semibold">Abstrak Laporan Kegiatan</span>
+                <p class="text-slate-700 mt-2 leading-5 whitespace-pre-line">{{ $identitas['abstrak'] }}</p>
+            </div>
+        </div>
+    </div>
+
     <!-- Ringkasan Hasil & Perubahan Personalia -->
     @if($finalReport->ringkasan_hasil || $finalReport->perubahan_anggota)
         <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-4 shadow-sm">
@@ -193,7 +260,7 @@
         <div class="border-b border-slate-100 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
                 <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700 leading-4">Realisasi Serapan Anggaran Biaya (100%)</h2>
-                <p class="text-xs text-slate-500 leading-4 mt-0.5">Perbandingan antara usulan RAB yang disetujui dengan realisasi belanja fisik.</p>
+                <p class="text-xs text-slate-500 leading-4 mt-1">Perbandingan antara usulan RAB yang disetujui dengan realisasi belanja fisik.</p>
             </div>
             <div class="text-sm font-extrabold text-emerald-700 leading-5">
                 Total Realisasi: Rp {{ number_format($finalReport->total_realisasi_anggaran, 0, ',', '.') }}

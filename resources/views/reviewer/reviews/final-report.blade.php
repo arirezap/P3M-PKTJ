@@ -88,6 +88,48 @@
             </div>
         </div>
 
+        <!-- Identitas Laporan Kegiatan (Sub Menu 1) -->
+        @php $identitas = $finalReport->resolvedIdentitas($proposal); @endphp
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3 text-xs leading-4">
+            <div class="font-bold text-[#0B2A59] uppercase tracking-wider border-b border-slate-200 pb-2">
+                1. Identitas Laporan Kegiatan
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div>
+                    <span class="text-slate-500 block">Jenis Kegiatan:</span>
+                    <strong class="text-slate-900 block mt-1">{{ $identitas['jenis_label'] }}</strong>
+                </div>
+                <div>
+                    <span class="text-slate-500 block">Bidang Fokus:</span>
+                    <strong class="text-slate-900 block mt-1">{{ $identitas['bidang_fokus'] }}</strong>
+                </div>
+                <div>
+                    <span class="text-slate-500 block">Topik Kegiatan:</span>
+                    <strong class="text-slate-900 block mt-1">{{ $identitas['topik_kegiatan'] }}</strong>
+                </div>
+                <div>
+                    <span class="text-slate-500 block">Tahun Pelaksanaan:</span>
+                    <strong class="text-slate-900 block mt-1">{{ $identitas['tahun'] }}</strong>
+                </div>
+                <div>
+                    <span class="text-slate-500 block">Kata Kunci:</span>
+                    <strong class="text-slate-900 block mt-1">{{ $identitas['kata_kunci'] }}</strong>
+                </div>
+                <div>
+                    <span class="text-slate-500 block">Lokasi Penelitian:</span>
+                    <strong class="text-slate-900 block mt-1">{{ $identitas['lokasi_penelitian'] }}</strong>
+                </div>
+                <div class="sm:col-span-2 lg:col-span-3 pt-2 border-t border-slate-200">
+                    <span class="text-slate-500 block">Judul Laporan Kegiatan:</span>
+                    <strong class="text-slate-900 block mt-1 leading-5">{{ $identitas['judul'] }}</strong>
+                </div>
+                <div class="sm:col-span-2 lg:col-span-3">
+                    <span class="text-slate-500 block">Abstrak Laporan Kegiatan:</span>
+                    <p class="text-slate-700 leading-5 mt-1 bg-white p-3 rounded-lg border border-slate-200 whitespace-pre-line">{{ $identitas['abstrak'] }}</p>
+                </div>
+            </div>
+        </div>
+
         @if($finalReport->ringkasan_hasil)
             <div class="space-y-1.5 text-xs pt-1">
                 <span class="font-bold text-slate-700 uppercase tracking-wider block leading-4">Ringkasan Intisari Hasil:</span>
