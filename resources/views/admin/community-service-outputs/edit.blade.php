@@ -73,6 +73,20 @@
             </div>
         </div>
 
+        <!-- Tautkan Usulan SIM P3M (Opsional) -->
+        <div>
+            <label for="proposal_id" class="block text-xs font-semibold text-slate-700 mb-2 leading-4">Tautkan Usulan SIM P3M (Opsional)</label>
+            <select id="proposal_id" name="proposal_id" class="w-full h-11 border-slate-300 rounded-xl text-xs leading-4">
+                <option value="">Tidak Terhubung Usulan SIM P3M (Data Mandiri / Arsip)</option>
+                @foreach($proposals as $prop)
+                    <option value="{{ $prop->id }}" {{ old('proposal_id', $communityServiceOutput->proposal_id) == $prop->id ? 'selected' : '' }}>
+                        [{{ $prop->kode_usulan }}] {{ Str::limit($prop->judul, 70) }} ({{ $prop->prodi->kode_prodi }} - {{ $prop->tahun_anggaran }})
+                    </option>
+                @endforeach
+            </select>
+            @error('proposal_id') <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span> @enderror
+        </div>
+
         <!-- Terkait Kegiatan PkM Induk (Opsional) -->
         <div>
             <label for="community_service_id" class="block text-xs font-semibold text-slate-700 mb-2 leading-4">Terkait Kegiatan Pengabdian Induk (Opsional)</label>
@@ -141,7 +155,7 @@
             <div>
                 <label for="berkas_luaran" class="block text-xs font-semibold text-slate-700 mb-2 leading-4">Berkas Bukti Luaran (PDF, Maks 10 MB)</label>
                 <input type="file" id="berkas_luaran" name="berkas_luaran" accept=".pdf"
-                       class="w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-[#0B2A59] hover:file:bg-slate-200">
+                       class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-[#0B2A59] hover:file:bg-slate-200">
                 @if($communityServiceOutput->berkas_luaran)
                     <div class="mt-2 text-xs text-slate-500 flex items-center gap-2">
                         <span>Berkas saat ini:</span>

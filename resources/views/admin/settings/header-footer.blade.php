@@ -43,7 +43,7 @@
             <div class="border-b border-slate-100 pb-4">
                 <span class="text-xs font-bold uppercase tracking-wider text-yellow-600 leading-4">Bilah Atas & Identitas</span>
                 <h2 class="text-lg font-bold text-slate-900 mt-1 leading-6">Bilah Atas & Identitas Lembaga</h2>
-                <p class="text-xs text-slate-500 leading-4 mt-0.5">
+                <p class="text-xs text-slate-500 leading-4 mt-1">
                     Informasi nama kementerian, badan pembina, alamat kampus, serta nama lembaga pada bilah paling atas dan logo navigasi.
                 </p>
             </div>
@@ -58,7 +58,7 @@
                            value="{{ old('top_bar_kemenhub', $settings['top_bar_kemenhub'] ?? '') }}"
                            required
                            class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
-                    <p class="text-[11px] text-slate-500">Teks kementerian pada bagian paling atas portal.</p>
+                    <p class="text-xs leading-4 text-slate-500">Teks kementerian pada bagian paling atas portal.</p>
                 </div>
 
                 <!-- Nama Badan Pembina -->
@@ -70,7 +70,7 @@
                            value="{{ old('top_bar_bpsdm', $settings['top_bar_bpsdm'] ?? '') }}"
                            required
                            class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
-                    <p class="text-[11px] text-slate-500">Teks badan naungan institusi.</p>
+                    <p class="text-xs leading-4 text-slate-500">Teks badan naungan institusi.</p>
                 </div>
 
                 <!-- Info Kampus -->
@@ -82,7 +82,7 @@
                            value="{{ old('top_bar_campus_info', $settings['top_bar_campus_info'] ?? '') }}"
                            required
                            class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
-                    <p class="text-[11px] text-slate-500">Keterangan lokasi kampus atau alamat singkat.</p>
+                    <p class="text-xs leading-4 text-slate-500">Keterangan lokasi kampus atau alamat singkat.</p>
                 </div>
 
                 <!-- Tagline Bilah Atas -->
@@ -94,7 +94,7 @@
                            value="{{ old('top_bar_tagline', $settings['top_bar_tagline'] ?? '') }}"
                            required
                            class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
-                    <p class="text-[11px] text-slate-500">Teks aksen kuning di sisi kanan bilah atas.</p>
+                    <p class="text-xs leading-4 text-slate-500">Teks aksen kuning di sisi kanan bilah atas.</p>
                 </div>
             </div>
 
@@ -108,7 +108,7 @@
                            value="{{ old('brand_title', $settings['brand_title'] ?? '') }}"
                            required
                            class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
-                    <p class="text-[11px] text-slate-500">Judul utama di samping logo (contoh: P3M PKTJ).</p>
+                    <p class="text-xs leading-4 text-slate-500">Judul utama di samping logo (contoh: P3M PKTJ).</p>
                 </div>
 
                 <!-- Subjudul 1 -->
@@ -120,7 +120,7 @@
                            value="{{ old('brand_subtitle_1', $settings['brand_subtitle_1'] ?? '') }}"
                            required
                            class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
-                    <p class="text-[11px] text-slate-500">Kepanjangan unit (tampil pada layar monitor besar).</p>
+                    <p class="text-xs leading-4 text-slate-500">Kepanjangan unit (tampil pada layar monitor besar).</p>
                 </div>
 
                 <!-- Subjudul 2 -->
@@ -132,7 +132,7 @@
                            value="{{ old('brand_subtitle_2', $settings['brand_subtitle_2'] ?? '') }}"
                            required
                            class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
-                    <p class="text-[11px] text-slate-500">Nama lengkap kampus (tampil pada layar laptop).</p>
+                    <p class="text-xs leading-4 text-slate-500">Nama lengkap kampus (tampil pada layar laptop).</p>
                 </div>
             </div>
         </div>
@@ -142,7 +142,7 @@
             <div class="border-b border-slate-100 pb-4">
                 <span class="text-xs font-bold uppercase tracking-wider text-yellow-600 leading-4">Menu & Tautan Header</span>
                 <h2 class="text-lg font-bold text-slate-900 mt-1 leading-6">Label Menu Navigasi & Tombol Masuk</h2>
-                <p class="text-xs text-slate-500 leading-4 mt-0.5">
+                <p class="text-xs text-slate-500 leading-4 mt-1">
                     Kustomisasi teks label navigasi, tautan portal jurnal ilmiah, menu tautan tambahan, serta teks tombol masuk SIM P3M.
                 </p>
             </div>
@@ -157,7 +157,7 @@
                            value="{{ old('menu_beranda_label', $settings['menu_beranda_label'] ?? '') }}"
                            required
                            class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
-                    <p class="text-[11px] text-slate-500">Default: Beranda</p>
+                    <p class="text-xs leading-4 text-slate-500">Default: Beranda</p>
                 </div>
 
                 <!-- Menu 2: Profil -->
@@ -169,7 +169,7 @@
                            value="{{ old('menu_profil_label', $settings['menu_profil_label'] ?? '') }}"
                            required
                            class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
-                    <p class="text-[11px] text-slate-500">Default: Profil</p>
+                    <p class="text-xs leading-4 text-slate-500">Default: Profil</p>
                 </div>
 
                 <!-- Menu 3: Riset -->
@@ -181,7 +181,7 @@
                            value="{{ old('menu_riset_label', $settings['menu_riset_label'] ?? '') }}"
                            required
                            class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
-                    <p class="text-[11px] text-slate-500">Default: Riset</p>
+                    <p class="text-xs leading-4 text-slate-500">Default: Riset</p>
                 </div>
 
                 <!-- Menu 4: Pengabdian -->
@@ -193,7 +193,7 @@
                            value="{{ old('menu_pengabdian_label', $settings['menu_pengabdian_label'] ?? '') }}"
                            required
                            class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
-                    <p class="text-[11px] text-slate-500">Default: Pengabdian</p>
+                    <p class="text-xs leading-4 text-slate-500">Default: Pengabdian</p>
                 </div>
 
                 <!-- Menu 5: Layanan -->
@@ -205,7 +205,7 @@
                            value="{{ old('menu_layanan_label', $settings['menu_layanan_label'] ?? '') }}"
                            required
                            class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
-                    <p class="text-[11px] text-slate-500">Default: Layanan</p>
+                    <p class="text-xs leading-4 text-slate-500">Default: Layanan</p>
                 </div>
             </div>
 
@@ -214,25 +214,33 @@
                 <!-- Label Jurnal -->
                 <div class="space-y-2">
                     <label for="navbar_jurnal_label" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
-                        Label Menu Jurnal <span class="text-red-500">*</span>
+                        Label Menu Jurnal <span class="text-rose-500">*</span>
                     </label>
                     <input type="text" name="navbar_jurnal_label" id="navbar_jurnal_label" 
                            value="{{ old('navbar_jurnal_label', $settings['navbar_jurnal_label'] ?? '') }}"
                            required
                            class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
-                    <p class="text-[11px] text-slate-500">Nama tautan menu jurnal di navbar (contoh: Jurnal).</p>
+                    <p class="text-xs text-slate-500 leading-4">Nama tautan menu jurnal di navbar (contoh: Jurnal).</p>
                 </div>
 
                 <!-- URL Jurnal -->
                 <div class="space-y-2 md:col-span-2">
-                    <label for="navbar_jurnal_url" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
-                        Tautan URL Jurnal Ilmiah <span class="text-red-500">*</span>
-                    </label>
+                    <div class="flex items-center justify-between">
+                        <label for="navbar_jurnal_url" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                            Tautan URL Jurnal Ilmiah <span class="text-rose-500">*</span>
+                        </label>
+                        @if(!empty($settings['navbar_jurnal_url']))
+                            <a href="{{ $settings['navbar_jurnal_url'] }}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#0B2A59] hover:underline inline-flex items-center gap-1 leading-4">
+                                <span>Uji Buka Tautan ↗</span>
+                            </a>
+                        @endif
+                    </div>
                     <input type="url" name="navbar_jurnal_url" id="navbar_jurnal_url" 
                            value="{{ old('navbar_jurnal_url', $settings['navbar_jurnal_url'] ?? '') }}"
                            required
+                           placeholder="https://ktj.pktj.ac.id/"
                            class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
-                    <p class="text-[11px] text-slate-500">Alamat web portal OJS jurnal (contoh: https://ktj.pktj.ac.id/).</p>
+                    <p class="text-xs text-slate-500 leading-4">Alamat web portal OJS jurnal (contoh: https://ktj.pktj.ac.id/). Terhubung langsung saat menu Jurnal diklik dan rute /jurnal diakses.</p>
                 </div>
             </div>
 
@@ -247,7 +255,7 @@
                            value="{{ old('navbar_custom_link_label', $settings['navbar_custom_link_label'] ?? '') }}"
                            placeholder="Contoh: Helpdesk"
                            class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
-                    <p class="text-[11px] text-slate-500">Kosongkan jika tidak ingin menambahkan menu ekstra.</p>
+                    <p class="text-xs leading-4 text-slate-500">Kosongkan jika tidak ingin menambahkan menu ekstra.</p>
                 </div>
 
                 <!-- URL Menu Tambahan -->
@@ -259,7 +267,7 @@
                            value="{{ old('navbar_custom_link_url', $settings['navbar_custom_link_url'] ?? '') }}"
                            placeholder="https://..."
                            class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
-                    <p class="text-[11px] text-slate-500">Tautan tujuan ketika menu ekstra diklik.</p>
+                    <p class="text-xs leading-4 text-slate-500">Tautan tujuan ketika menu ekstra diklik.</p>
                 </div>
 
                 <!-- Teks Tombol Masuk SIM -->
@@ -271,7 +279,7 @@
                            value="{{ old('navbar_login_button', $settings['navbar_login_button'] ?? '') }}"
                            required
                            class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
-                    <p class="text-[11px] text-slate-500">Teks tombol masuk pada status tamu (default: Login SIM P3M).</p>
+                    <p class="text-xs leading-4 text-slate-500">Teks tombol masuk pada status tamu (default: Login SIM P3M).</p>
                 </div>
             </div>
         </div>
@@ -281,7 +289,7 @@
             <div class="border-b border-slate-100 pb-4">
                 <span class="text-xs font-bold uppercase tracking-wider text-yellow-600 leading-4">Profil & Kontak Footer</span>
                 <h2 class="text-lg font-bold text-slate-900 mt-1 leading-6">Profil Lembaga & Kontak Pelayanan Dinas</h2>
-                <p class="text-xs text-slate-500 leading-4 mt-0.5">
+                <p class="text-xs text-slate-500 leading-4 mt-1">
                     Informasi profil lembaga, alamat kantor dinas, alamat surel pelayanan, dan nomor telepon kontak pada kolom kiri footer.
                 </p>
             </div>
@@ -296,7 +304,7 @@
                            value="{{ old('footer_brand_title', $settings['footer_brand_title'] ?? '') }}"
                            required
                            class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
-                    <p class="text-[11px] text-slate-500">Default: P3M PKTJ</p>
+                    <p class="text-xs leading-4 text-slate-500">Default: P3M PKTJ</p>
                 </div>
 
                 <!-- Subjudul Footer -->
@@ -308,7 +316,7 @@
                            value="{{ old('footer_brand_subtitle', $settings['footer_brand_subtitle'] ?? '') }}"
                            required
                            class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
-                    <p class="text-[11px] text-slate-500">Default: Politeknik Keselamatan Transportasi Jalan</p>
+                    <p class="text-xs leading-4 text-slate-500">Default: Politeknik Keselamatan Transportasi Jalan</p>
                 </div>
             </div>
 
@@ -319,44 +327,62 @@
                 </label>
                 <textarea name="footer_about_text" id="footer_about_text" rows="3" required
                           class="w-full p-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all leading-relaxed">{{ old('footer_about_text', $settings['footer_about_text'] ?? '') }}</textarea>
-                <p class="text-[11px] text-slate-500">Uraian ringkas peran kelembagaan P3M PKTJ bagi pengunjung portal.</p>
+                <p class="text-xs leading-4 text-slate-500">Uraian ringkas peran kelembagaan P3M PKTJ bagi pengunjung portal.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-slate-100">
-                <!-- Alamat Kantor -->
-                <div class="space-y-2">
-                    <label for="footer_address" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
-                        Alamat Kantor Dinas <span class="text-red-500">*</span>
-                    </label>
-                    <input type="text" name="footer_address" id="footer_address" 
-                           value="{{ old('footer_address', $settings['footer_address'] ?? '') }}"
-                           required
-                           class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
-                    <p class="text-[11px] text-slate-500">Alamat lengkap kampus PKTJ.</p>
+            <!-- Alamat 2 Kampus PKTJ & Kontak Kedinasan -->
+            <div class="space-y-4 pt-4 border-t border-slate-100">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Alamat Kampus 1 -->
+                    <div class="space-y-2">
+                        <label for="footer_address" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                            Alamat Kampus 1 PKTJ <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" name="footer_address" id="footer_address" 
+                               value="{{ old('footer_address', $settings['footer_address'] ?? '') }}"
+                               required
+                               placeholder="Contoh: Kampus 1: Jl. Semeru No. 3, Tegal, Jawa Tengah 52125"
+                               class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
+                        <p class="text-xs leading-4 text-slate-500">Alamat Kampus 1 (Jl. Semeru / Jl. Perintis Kemerdekaan).</p>
+                    </div>
+
+                    <!-- Alamat Kampus 2 -->
+                    <div class="space-y-2">
+                        <label for="footer_address_2" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                            Alamat Kampus 2 PKTJ (Tambahan)
+                        </label>
+                        <input type="text" name="footer_address_2" id="footer_address_2" 
+                               value="{{ old('footer_address_2', $settings['footer_address_2'] ?? '') }}"
+                               placeholder="Contoh: Kampus 2: Jl. Abdul Syukur No. 17, Margadana, Tegal 52143"
+                               class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
+                        <p class="text-xs leading-4 text-slate-500">Alamat Kampus 2 Margadana PKTJ Tegal (dapat diedit/ditambah).</p>
+                    </div>
                 </div>
 
-                <!-- Email Pelayanan -->
-                <div class="space-y-2">
-                    <label for="footer_email" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
-                        Surel / Email Kedinasan <span class="text-red-500">*</span>
-                    </label>
-                    <input type="email" name="footer_email" id="footer_email" 
-                           value="{{ old('footer_email', $settings['footer_email'] ?? '') }}"
-                           required
-                           class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
-                    <p class="text-[11px] text-slate-500">Alamat email korespondensi dinas (contoh: p3m@pktj.ac.id).</p>
-                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                    <!-- Email Pelayanan -->
+                    <div class="space-y-2">
+                        <label for="footer_email" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                            Surel / Email Kedinasan <span class="text-red-500">*</span>
+                        </label>
+                        <input type="email" name="footer_email" id="footer_email" 
+                               value="{{ old('footer_email', $settings['footer_email'] ?? '') }}"
+                               required
+                               class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
+                        <p class="text-xs leading-4 text-slate-500">Alamat email korespondensi dinas (contoh: p3m@pktj.ac.id).</p>
+                    </div>
 
-                <!-- Telepon / Hotline -->
-                <div class="space-y-2">
-                    <label for="footer_phone" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
-                        Nomor Telepon / Kontak
-                    </label>
-                    <input type="text" name="footer_phone" id="footer_phone" 
-                           value="{{ old('footer_phone', $settings['footer_phone'] ?? '') }}"
-                           placeholder="(0283) 351508 / 0812-3456-7890"
-                           class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
-                    <p class="text-[11px] text-slate-500">Nomor telepon kantor atau narahubung P3M.</p>
+                    <!-- Telepon / Hotline -->
+                    <div class="space-y-2">
+                        <label for="footer_phone" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                            Nomor Telepon / Kontak Pelayanan
+                        </label>
+                        <input type="text" name="footer_phone" id="footer_phone" 
+                               value="{{ old('footer_phone', $settings['footer_phone'] ?? '') }}"
+                               placeholder="(0283) 351508 / 0812-3456-7890"
+                               class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
+                        <p class="text-xs leading-4 text-slate-500">Nomor telepon kantor atau narahubung P3M.</p>
+                    </div>
                 </div>
             </div>
 
@@ -370,7 +396,7 @@
                            value="{{ old('footer_nav_title', $settings['footer_nav_title'] ?? '') }}"
                            required
                            class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
-                    <p class="text-[11px] text-slate-500">Default: Navigasi Utama</p>
+                    <p class="text-xs leading-4 text-slate-500">Default: Navigasi Utama</p>
                 </div>
             </div>
         </div>
@@ -380,7 +406,7 @@
             <div class="border-b border-slate-100 pb-4">
                 <span class="text-xs font-bold uppercase tracking-wider text-yellow-600 leading-4">Tautan Terkait & Hak Cipta</span>
                 <h2 class="text-lg font-bold text-slate-900 mt-1 leading-6">Tautan Terkait Eksternal & Hak Cipta</h2>
-                <p class="text-xs text-slate-500 leading-4 mt-0.5">
+                <p class="text-xs text-slate-500 leading-4 mt-1">
                     Konfigurasi daftar pranala luar institusional dan penulisan hak cipta di baris paling bawah footer.
                 </p>
             </div>
@@ -393,7 +419,7 @@
                        value="{{ old('footer_links_title', $settings['footer_links_title'] ?? '') }}"
                        required
                        class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
-                <p class="text-[11px] text-slate-500">Default: Tautan Terkait</p>
+                <p class="text-xs leading-4 text-slate-500">Default: Tautan Terkait</p>
             </div>
 
             <!-- Daftar 5 Tautan Terkait -->
@@ -499,7 +525,7 @@
                            value="{{ old('footer_copyright_text', $settings['footer_copyright_text'] ?? '') }}"
                            required
                            class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
-                    <p class="text-[11px] text-slate-500">Teks hak cipta pada bagian bawah kiri footer.</p>
+                    <p class="text-xs leading-4 text-slate-500">Teks hak cipta pada bagian bawah kiri footer.</p>
                 </div>
 
                 <div class="space-y-2">
@@ -509,7 +535,7 @@
                     <input type="text" name="footer_copyright_sub" id="footer_copyright_sub" 
                            value="{{ old('footer_copyright_sub', $settings['footer_copyright_sub'] ?? '') }}"
                            class="w-full h-11 px-4 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-all">
-                    <p class="text-[11px] text-slate-500">Keterangan unit pada bagian bawah kanan footer.</p>
+                    <p class="text-xs leading-4 text-slate-500">Keterangan unit pada bagian bawah kanan footer.</p>
                 </div>
             </div>
         </div>

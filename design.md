@@ -90,7 +90,16 @@ components:
 
 ## 1. Filosofi & Prinsip Desain
 - **Simple & Elegan**: Mengutamakan kebersihan visual, ruang bernapas (*white space*) yang luas, dan tata letak yang proporsional.
-- **Anti "AI Slop"**: Menghindari elemen visual berlebihan yang sering dihasilkan template AI generik (tidak ada kartu melayang dengan bayangan neon tebal, tidak ada gradien ungu/cyan liar, dan tidak ada dekorasi visual tanpa fungsi).
+- **Standar Anti "AI Slop" & Impeccable Craft Floor**:
+  - Mengintegrasikan sistem pencegahan AI slop berbasis **Impeccable** (`pbakaus/impeccable`) dan pustaka **antislop** (`.agents/skills/antislop/`) yang menegakkan 62 aturan deterministik untuk membasmi pola-pola generik AI.
+  - Berpedoman pada [PRODUCT.md](PRODUCT.md) sebagai acuan identitas produk, profil pengguna (dosen, reviewer, admin, publik), dan batasan operasional institusi.
+  - **Tipografi Bebas Font AI Generik (`[overused-font]`)**: Larangan keras menggunakan font bawaan AI seperti Inter. Seluruh antarmuka publik dan meja kerja admin wajib menggunakan Google Fonts **Poppins**.
+  - **Larangan Aksen Garis Samping Palsu (`[side-tab]`)**: Larangan keras menggunakan garis tepi samping tebal (`border-l-4`, `border-l-2`) pada kartu atau drawer navigasi seluler sebagai dekorasi instan. Seluruh seleksi aktif wajib menggunakan pil latar belakang yang bersih (`bg-blue-50 text-[#0B2A59] rounded-lg`).
+  - **Larangan Teks Abu-Abu di Permukaan Berwarna (`[gray-on-color]`)**: Mengikuti prinsip *craft floor*: *"On colored surfaces tint secondary text from that hue, never gray"*. Pada permukaan berwarna seperti bilah navigasi admin berlatar biru tua (`bg-[#0B2A59]`), teks navigasi sekunder wajib menggunakan turunan biru muda (`text-blue-100`), dilarang menggunakan teks abu-abu (`text-slate-200`, `text-slate-600`) yang terlihat pudar dan berdaya baca rendah.
+  - **Larangan Garis Aksen Menabrak Sudut Membulat (`[border-accent-on-rounded]`)**: Dilarang memasang garis aksen bawah (`border-b-2`) pada elemen yang memiliki sudut membulat (`rounded-t-xl`). Garis bawah tab interaktif wajib menyatu secara presisi (`-mb-px border-b-2`) dengan garis batas wadah, atau berbentuk pil bersih tanpa garis aksen berbenturan.
+  - **Konsistensi Navigasi Bebas Tab Pelangi (Rainbow Tabs)**: Seluruh tab aktif (penelitian, pengabdian, pengguna, dan navigasi tahun) dilarang berganti-ganti warna acak (kuning, ungu, hijau, abu-abu). Seluruh tab aktif wajib mengunci warna primer institusi `bg-[#0B2A59] text-white` demi ketenangan visual dan kewibawaan portal institusi.
+  - **Bebas Gradien Neon & Kartu Melayang Liar**: Dilarang menggunakan bayangan neon tebal, gradien ungu/cyan khas template AI generik, atau kartu melayang yang mengaburkan konten akademik.
+  - **Larangan Keras Eyebrow Pill / Badge AI-Slop di Atas Judul Halaman & Seksi (`[ai-eyebrow-pill]`)**: Larangan keras memasang elemen pil melayang (*floating pill badge / pill tags*) berbentuk kapsul lonjong (`rounded-full` atau `rounded`) dengan latar warna muda dan aksen titik berwarna (*colored dot indicator*) tepat di atas judul utama halaman (`h1`) atau judul seksi (`h2`). Pola ini merupakan klise generik "AI slop" tipikal template SaaS yang merusak wibawa formal institusi kedinasan Kementerian Perhubungan. Judul halaman institusional (`h1`) dan judul seksi (`h2`) harus tampil percaya diri, lugas, tegas, dan berwibawa langsung di bawah breadcrumb navigasi tanpa diimbuhi pil dekoratif palsu di atasnya. *(Pengecualian fungsional: Badge status operasional di dalam baris/sel tabel data seperti status proposal 'Diterima/Revisi', badge jumlah data pada tab filter, atau badge penanda prodi pada item katalog tetap diperbolehkan karena memiliki fungsi operasional langsung).*
 - **Institusional & Kredibel**: Tampilan mencerminkan wibawa perguruan tinggi kedinasan di bawah Kementerian Perhubungan.
 - **Mandat Bebas Emoji (Strict Zero-Emoji Mandate)**:
   - **Dilarang keras menggunakan emoji di mana pun**: baik pada kode program, template blade, halaman publik/admin, maupun dokumen markdown proyek.
@@ -229,7 +238,7 @@ Seluruh dimensi antarmuka (margin, padding, gap, tinggi elemen, lebar elemen, hi
 - Memberikan penutup visual yang kokoh, berwibawa, dan formal khas institusi pemerintah.
 - Menampilkan:
   - Logo PKTJ, identitas kampus Politeknik Keselamatan Transportasi Jalan Tegal.
-  - Alamat lengkap, kontak email institusi P3M, nomor telepon/layanan.
+  - Alamat lengkap (mendukung 2 kampus PKTJ: Kampus 1 & Kampus 2), surel kedinasan P3M, nomor telepon/layanan dinas.
   - Tautan regulasi & link eksternal (Jurnal OJS, Kemenhub, SINTA).
   - Garis aksen kuning emas (`border-yellow-500/40`) pada divider hak cipta.
 
@@ -364,6 +373,8 @@ Untuk menjaga alur kerja yang efisien, tidak menginterupsi lingkungan kerja peng
    - Seluruh inspeksi tampilan visual di browser (baik via desktop, tablet, maupun simulasi responsive mobile inspect) adalah **sepenuhnya tugas dan wewenang pengguna (user)**.
 3. **Tanggung Jawab AI Agent**:
    - Menghasilkan kode Blade, Alpine.js, Tailwind CSS, dan PHP/Laravel yang bersih, rapi, dan mematuhi seluruh spesifikasi desain di atas.
+   - Menjalankan deteksi anti-slop otomatis Impeccable (`npx impeccable detect --no-advisory resources/views/`) untuk memastikan 0 anti-pattern pada seluruh berkas tampilan Blade.
+   - Memastikan kepatuhan terhadap token spasial, warna, dan tipografi pada YAML frontmatter `design.md` serta konteks batasan pada [PRODUCT.md](PRODUCT.md).
    - Menjalankan build aset frontend (`npm run build`) setelah modifikasi styling/template.
    - Menjalankan pengujian fitur otomatis melalui terminal (`php artisan test`) untuk memastikan integritas data dan logika rute.
    - Memperbarui dokumentasi proyek dan menunggu instruksi/umpan balik hasil pengecekan visual dari pengguna.
@@ -422,4 +433,29 @@ Seluruh halaman publik wajib menampilkan susunan menu navigasi yang seragam tanp
 
 ### E. Konsistensi Mobile Navigation Drawer
 - Drawer mobile pada layar `< 1024px` wajib terstruktur dengan pengelompokan sub-header yang jelas (*Profil Kelembagaan*, *Publikasi & Riset*, *Layanan Dokumen*), tinggi tap target minimal 44px–48px, dan tombol aksi Login SIM P3M di bagian bawah.
+
+---
+
+## 13. Ekosistem Kemampuan Desain & Pencegahan Slop (Design Skills & Tools)
+Untuk menjaga agar antarmuka tidak mengalami degradasi visual atau regresi *AI slop*, proyek ini dilengkapi pustaka kemampuan (*skills*) terintegrasi pada direktori `.agents/skills/`:
+
+### A. Impeccable (`.agents/skills/impeccable`)
+- **Peran**: Sistem desain komprehensif dari Paul Bakaus khusus untuk AI coding assistant yang menegakkan standar keahlian visual (*craft floor*) dan mengikis pola-pola generik AI.
+- **Pemeriksaan Deterministik**: Memeriksa 62 aturan deteksi otomatis (font overused, border samping, kontras warna sekunder, tombol pelangi, benturan border-radius).
+- **Perintah Pemeriksaan**:
+  - `npx impeccable detect --no-advisory resources/views/` : Memindai seluruh tampilan Blade untuk memastikan 0 anti-pattern.
+  - `npx impeccable detect resources/views/` : Memindai seluruh tampilan dengan evaluasi penyesuaian skala token tipografi dan spasi.
+- **Alur Kerja Khusus**:
+  - `audit`: Evaluasi visual sistematis terhadap antarmuka.
+  - `critique`: Ulasan mendalam terhadap hierarki dan tujuan halaman.
+  - `polish`: Penghalusan ritme visual, spasi, dan mikro-interaksi.
+  - `harden`: Penguatan ketahanan terhadap kasus ekstrem (konten panjang, kontras, zoom).
+
+### B. Antislop Core & Modules (`.agents/skills/antislop*`)
+- **antislop (Core)**: Filter utama anti-slop kode dan antarmuka.
+- **antislop-ui**: Pengaturan warna institusi, hierarki visual, komponen, dan gerakan.
+- **antislop-human**: Aksesibilitas, kontras warna (rasio 4.5:1 untuk teks normal, 3:1 untuk teks besar), dan fokus keyboard.
+- **antislop-layoutmobile**: Tata letak fleksibel tanpa overflow horizontal, tap target $\ge 44\text{px}$, dan navigasi adaptif.
+- **antislop-copywriting**: Bahasa lugas, sopan, tanpa istilah teknis IT rumit.
+- **antislop-code**: Kebersihan komentar kode, menghapus komentar basa-basi AI.
 

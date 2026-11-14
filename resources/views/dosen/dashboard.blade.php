@@ -69,21 +69,21 @@
             <a href="{{ route('dosen.dashboard', ['tab' => 'semua']) }}"
                class="whitespace-nowrap py-3 px-4 border-b-2 font-semibold text-xs leading-4 transition-colors flex items-center gap-2 {{ $selectedTab === 'semua' ? 'border-[#0B2A59] text-[#0B2A59]' : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300' }}">
                 <span>Semua Usulan</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold {{ $selectedTab === 'semua' ? 'bg-blue-100 text-[#0B2A59]' : 'bg-slate-100 text-slate-600' }}">
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold {{ $selectedTab === 'semua' ? 'bg-blue-100 text-[#0B2A59]' : 'bg-slate-100 text-slate-600' }}">
                     {{ $tabCounts['semua'] }}
                 </span>
             </a>
             <a href="{{ route('dosen.dashboard', ['tab' => 'penelitian']) }}"
                class="whitespace-nowrap py-3 px-4 border-b-2 font-semibold text-xs leading-4 transition-colors flex items-center gap-2 {{ $selectedTab === 'penelitian' ? 'border-[#0B2A59] text-[#0B2A59]' : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300' }}">
                 <span>Penelitian</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold {{ $selectedTab === 'penelitian' ? 'bg-blue-100 text-[#0B2A59]' : 'bg-slate-100 text-slate-600' }}">
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold {{ $selectedTab === 'penelitian' ? 'bg-blue-100 text-[#0B2A59]' : 'bg-slate-100 text-slate-600' }}">
                     {{ $tabCounts['penelitian'] }}
                 </span>
             </a>
             <a href="{{ route('dosen.dashboard', ['tab' => 'pengabdian']) }}"
                class="whitespace-nowrap py-3 px-4 border-b-2 font-semibold text-xs leading-4 transition-colors flex items-center gap-2 {{ $selectedTab === 'pengabdian' ? 'border-[#0B2A59] text-[#0B2A59]' : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300' }}">
                 <span>Pengabdian kepada Masyarakat</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold {{ $selectedTab === 'pengabdian' ? 'bg-blue-100 text-[#0B2A59]' : 'bg-slate-100 text-slate-600' }}">
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold {{ $selectedTab === 'pengabdian' ? 'bg-blue-100 text-[#0B2A59]' : 'bg-slate-100 text-slate-600' }}">
                     {{ $tabCounts['pengabdian'] }}
                 </span>
             </a>
@@ -132,19 +132,19 @@
                     <tbody class="divide-y divide-slate-100">
                         @foreach($proposals as $prop)
                             <tr class="hover:bg-slate-50/80 transition-colors">
-                                <td class="py-3.5 px-4 font-bold text-[#0B2A59] whitespace-nowrap">{{ $prop->kode_usulan }}</td>
-                                <td class="py-3.5 px-4 font-medium text-slate-900 max-w-xs">
+                                <td class="py-4 px-4 font-bold text-[#0B2A59] whitespace-nowrap">{{ $prop->kode_usulan }}</td>
+                                <td class="py-4 px-4 font-medium text-slate-900 max-w-xs">
                                     <div class="line-clamp-2 leading-4">{{ $prop->judul }}</div>
-                                    <div class="text-[11px] text-slate-500 mt-1 leading-3">{{ $prop->skema }}</div>
+                                    <div class="text-xs text-slate-500 mt-1 leading-4">{{ $prop->skema }}</div>
                                 </td>
-                                <td class="py-3.5 px-4 capitalize whitespace-nowrap">
-                                    <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider {{ $prop->jenis === 'penelitian' ? 'bg-blue-50 text-[#0B2A59]' : 'bg-yellow-50 text-yellow-800' }}">
+                                <td class="py-4 px-4 capitalize whitespace-nowrap">
+                                    <span class="inline-block px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider {{ $prop->jenis === 'penelitian' ? 'bg-blue-50 text-[#0B2A59]' : 'bg-yellow-50 text-yellow-800' }}">
                                         {{ $prop->jenis }}
                                     </span>
                                 </td>
-                                <td class="py-3.5 px-4 whitespace-nowrap">{{ $prop->tahun_anggaran }}</td>
-                                <td class="py-3.5 px-4 font-semibold text-slate-800 whitespace-nowrap">Rp {{ number_format($prop->total_anggaran, 0, ',', '.') }}</td>
-                                <td class="py-3.5 px-4 whitespace-nowrap">
+                                <td class="py-4 px-4 whitespace-nowrap">{{ $prop->tahun_anggaran }}</td>
+                                <td class="py-4 px-4 font-semibold text-slate-800 whitespace-nowrap">Rp {{ number_format($prop->total_anggaran, 0, ',', '.') }}</td>
+                                <td class="py-4 px-4 whitespace-nowrap">
                                     @php
                                         $badgeClasses = match($prop->status) {
                                             'draft' => 'bg-slate-100 text-slate-700 border-slate-200',
@@ -166,14 +166,14 @@
                                             'ditolak' => 'Belum Lolos',
                                         ];
                                     @endphp
-                                    <span class="inline-block px-2.5 py-1 rounded-full text-[10px] font-semibold border {{ $badgeClasses }} leading-3">
+                                    <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold border {{ $badgeClasses }} leading-4">
                                         {{ $statusLabels[$prop->status] ?? ucfirst($prop->status) }}
                                     </span>
                                 </td>
-                                <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                                <td class="py-4 px-4 text-right whitespace-nowrap">
                                     <a href="{{ route('dosen.proposals.show', $prop) }}" class="inline-flex items-center gap-1 text-[#0B2A59] hover:underline font-semibold leading-4">
                                         <span>Buka Usulan</span>
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                                     </a>
                                 </td>
                             </tr>

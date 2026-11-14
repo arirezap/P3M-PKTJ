@@ -6,6 +6,7 @@ use App\Models\Output;
 use App\Models\Prodi;
 use App\Models\Research;
 use App\Models\User;
+use App\Support\LecturerCanonicalizer;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
@@ -52,20 +53,16 @@ class Output2025Seeder extends Seeder
             }
             $seenKeys[$dedupKey] = true;
 
-            $primaryDosen = trim($item['primary_dosen'] ?? 'Tim Peneliti PKTJ');
-            $prodiCode = $item['prodi_code'] ?? 'RSTJ';
+            $rawPrimaryDosen = trim($item['primary_dosen'] ?? 'Tim Peneliti PKTJ');
+            $canonical = LecturerCanonicalizer::resolve($rawPrimaryDosen);
+
+            $primaryDosen = $canonical ? $canonical['name'] : $rawPrimaryDosen;
+            $email = $canonical ? $canonical['email'] : Str::slug($primaryDosen, '.').'@pktj.ac.id';
+            $prodiCode = $canonical ? $canonical['prodi'] : ($item['prodi_code'] ?? 'RSTJ');
             $prodi = $prodis->get($prodiCode) ?? $prodis->first();
 
-            // Sinkronkan akun user dosen internal tanpa duplikasi
-            $slugName = Str::slug($primaryDosen, '.');
-            if (empty($slugName)) {
-                $slugName = 'dosen.pktj.'.($idx + 1);
-            }
-            $email = $slugName.'@pktj.ac.id';
-
-            $user = $existingUsers->get($email);
+            $user = $existingUsers->get($email) ?? User::where('email', $email)->first();
             if (! $user) {
-                $nidnNip = '06'.str_pad((string) (200000 + $idx + 1), 8, '0', STR_PAD_LEFT);
                 $user = User::create([
                     'name' => $primaryDosen,
                     'email' => $email,
@@ -73,16 +70,11 @@ class Output2025Seeder extends Seeder
                     'role' => 'dosen',
                     'roles' => ['dosen'],
                     'prodi_id' => $prodi?->id,
-                    'nidn_nip' => $nidnNip,
-                    'keahlian' => 'Keselamatan Transportasi Jalan & Rekayasa Vokasi',
+                    'nidn_nip' => $canonical['nidn'] ?? '06'.str_pad((string) (200000 + $idx + 1), 8, '0', STR_PAD_LEFT),
+                    'keahlian' => $canonical['keahlian'] ?? 'Keselamatan Transportasi Jalan & Rekayasa Vokasi',
                     'status_aktif' => true,
                 ]);
                 $existingUsers->put($email, $user);
-            } elseif (! $user->prodi_id && $prodi) {
-                $user->update([
-                    'prodi_id' => $prodi->id,
-                    'status_aktif' => true,
-                ]);
             }
 
             $batchInsert[] = [
@@ -91,7 +83,7 @@ class Output2025Seeder extends Seeder
                 'prodi_id' => $prodi?->id,
                 'user_id' => $user->id,
                 'author_inventor' => $item['author_inventor'] ?: $primaryDosen,
-                'penulis_korespondensi' => $item['penulis_korespondensi'] ?? $primaryDosen,
+                'penulis_korespondensi' => $primaryDosen,
                 'anggota_dosen' => $item['anggota_dosen'] ?? null,
                 'anggota_taruna' => $item['anggota_taruna'] ?? null,
                 'tahun' => (int) ($item['tahun'] ?? 2025),
@@ -135,16 +127,22 @@ class Output2025Seeder extends Seeder
                 $exists = Output::where('judul', $pub['judul'])->exists();
                 if (! $exists) {
                     $relatedResearch = Research::where('kode_penelitian', $pub['kode_penelitian'])->first();
+                    $rawAuthor = $relatedResearch?->ketua_peneliti ?? 'Tim Peneliti PKTJ';
+                    $canonAuthor = LecturerCanonicalizer::resolve($rawAuthor);
+                    $authorName = $canonAuthor ? $canonAuthor['name'] : $rawAuthor;
+                    $authorUser = $canonAuthor ? User::where('email', $canonAuthor['email'])->first() : null;
+
                     Output::create([
                         'kategori' => 'publikasi',
                         'judul' => $pub['judul'],
                         'prodi_id' => $relatedResearch?->prodi_id ?? $prodis->first()?->id,
-                        'user_id' => $relatedResearch?->user_id,
-                        'author_inventor' => $relatedResearch?->ketua_peneliti ?? 'Tim Peneliti PKTJ',
+                        'user_id' => $authorUser?->id ?? $relatedResearch?->user_id,
+                        'author_inventor' => $authorName,
+                        'penulis_korespondensi' => $authorName,
                         'tahun' => (string) $pub['tahun'],
                         'nama_jurnal_penerbit' => 'Jurnal Ilmiah Terakreditasi Nasional / Internasional',
                         'link_dokumen' => $pub['doi'] ?: null,
-                        'status_publikasi' => 'published',
+                        'status_publikasi' => 'terbit',
                     ]);
                 }
             }

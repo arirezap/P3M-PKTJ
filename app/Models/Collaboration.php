@@ -17,9 +17,11 @@ class Collaboration extends Model
         'jenis_kegiatan',
         'kategori_mitra',
         'prodi_id',
+        'proposal_id',
         'nomor_mou_pks',
         'tahun',
         'status_kerjasama',
+        'nilai_anggaran',
         'deskripsi',
         'tanggal_mulai',
         'tanggal_berakhir',
@@ -28,6 +30,7 @@ class Collaboration extends Model
 
     protected $casts = [
         'tahun' => 'integer',
+        'nilai_anggaran' => 'decimal:2',
         'tanggal_mulai' => 'date',
         'tanggal_berakhir' => 'date',
     ];
@@ -35,6 +38,11 @@ class Collaboration extends Model
     public function prodi(): BelongsTo
     {
         return $this->belongsTo(Prodi::class);
+    }
+
+    public function proposal(): BelongsTo
+    {
+        return $this->belongsTo(Proposal::class);
     }
 
     public function getKategoriLabelAttribute(): string

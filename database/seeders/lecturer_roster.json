@@ -1,0 +1,817 @@
+[
+    {
+        "name": "Prof. Dr. Ir. Bambang Suhardi, M.Sc.",
+        "slug": "bambang-suhardi",
+        "email": "reviewer@pktj.ac.id",
+        "prodi": "RSTJ",
+        "nidn": "0625087502",
+        "role": "reviewer",
+        "roles": [
+            "dosen",
+            "reviewer"
+        ],
+        "keahlian": "Manajemen Rekayasa Lalu Lintas & Audit Daerah Rawan Kecelakaan",
+        "aliases": [
+            "bambang suhardi",
+            "prof dr ir bambang suhardi m sc"
+        ]
+    },
+    {
+        "name": "Budi Santoso, S.T., M.Sc.",
+        "slug": "budi-santoso",
+        "email": "budi.santoso@pktj.ac.id",
+        "prodi": "RSTJ",
+        "nidn": "0615028501",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Geometrik Jalan, Black Spot & Keselamatan Infrastruktur",
+        "aliases": [
+            "budi santoso",
+            "budi santoso s t m sc"
+        ]
+    },
+    {
+        "name": "Ir. Bambang Istiyanto, M.T.",
+        "slug": "bambang-istiyanto",
+        "email": "bambang.istiyanto@pktj.ac.id",
+        "prodi": "RSTJ",
+        "nidn": "196803121994031001",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Perencanaan Prasarana Transportasi Jalan & Kebijakan Keselamatan",
+        "aliases": [
+            "bambang istiyanto",
+            "bambang istyanto",
+            "ir bambang istiyanto m t"
+        ]
+    },
+    {
+        "name": "Anton Budiharjo, S.Si.T., M.T.",
+        "slug": "anton-budiharjo",
+        "email": "anton.budiharjo@pktj.ac.id",
+        "prodi": "RSTJ",
+        "nidn": "0614058301",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Manajemen Angkutan Massal, Terminal Penumpang & Andalalin",
+        "aliases": [
+            "anton budiharjo",
+            "anton budiharji",
+            "anton budiharj o",
+            "anton budiharjo s si t m t",
+            "anton budiharjo s sit m t",
+            "anton budiharjo s sit mt"
+        ]
+    },
+    {
+        "name": "Brasie Pradana S.B.R.A, S.Pd., M.Pd.",
+        "slug": "brasie-pradana",
+        "email": "brasie.pradana@pktj.ac.id",
+        "prodi": "RSTJ",
+        "nidn": "0621098801",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Laboratorium Virtual Reality & Simulasi Transportasi",
+        "aliases": [
+            "brasie pradana",
+            "brasie pradana s b r a",
+            "brasie pradana s b r a s pd m pd",
+            "brasie pradana sela bunga riska ayu",
+            "brasie pradana sela bunga dan inas fadiyah hanin"
+        ]
+    },
+    {
+        "name": "Dani Fitria Brilianti, M.Pd.",
+        "slug": "dani-fitria-brilianti",
+        "email": "dani.brilianti@pktj.ac.id",
+        "prodi": "RSTJ",
+        "nidn": "0605118701",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Rekayasa Perkerasan Jalan & E-Learning Rekayasa Transportasi",
+        "aliases": [
+            "dani f brilianti",
+            "dani f brilianti m pd",
+            "dani fitria brilianti"
+        ]
+    },
+    {
+        "name": "Frans Tohom, S.T., M.T.",
+        "slug": "frans-tohom",
+        "email": "frans.tohom@pktj.ac.id",
+        "prodi": "RSTJ",
+        "nidn": "0618078601",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Analisis Daerah Rawan Kecelakaan & Pemodelan Vissim Simpang",
+        "aliases": [
+            "frans tohom",
+            "frans tohom s t m t"
+        ]
+    },
+    {
+        "name": "Joko Siswanto, S.Kom., M.Cs.",
+        "slug": "joko-siswanto",
+        "email": "joko.siswanto@pktj.ac.id",
+        "prodi": "RSTJ",
+        "nidn": "0629088401",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Deep Learning, LSTM-Transformer & Prediksi Kecelakaan Lalu Lintas",
+        "aliases": [
+            "joko siswanto",
+            "j siswanto",
+            "joko siswanto dan suprapto hadi",
+            "warto; anas azhimi qalban; joko siswanto; siti shofiah; muhammad iman nur hakim; yusuf heriyanto"
+        ]
+    },
+    {
+        "name": "Muhammad Reza Artha N., S.ST., M.Sc.",
+        "slug": "muhammad-reza-artha",
+        "email": "muhammad.reza.artha@pktj.ac.id",
+        "prodi": "RSTJ",
+        "nidn": "0603048901",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Inspeksi Keselamatan Jalan & Audit Kelaikan Prasarana",
+        "aliases": [
+            "muhammad reza artha",
+            "muhammad reza artha n",
+            "muhammad reza artha n s st m sc"
+        ]
+    },
+    {
+        "name": "Naomi Srie Kusumastutie, S.T., M.T.",
+        "slug": "naomi-srie-kusumastutie",
+        "email": "naomi.kusumastutie@pktj.ac.id",
+        "prodi": "RSTJ",
+        "nidn": "0612108101",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Keselamatan Pengendara Sepeda Motor & Perilaku Pengemudi",
+        "aliases": [
+            "naomi srie kusumastutie",
+            "naomi srie kusumastutie s t m t"
+        ]
+    },
+    {
+        "name": "Nurul Fitriani, S.Pd., M.T.",
+        "slug": "nurul-fitriani",
+        "email": "nurul.fitriani@pktj.ac.id",
+        "prodi": "RSTJ",
+        "nidn": "0624068501",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Perencanaan Transportasi Publik & Kinerja Angkutan Umum",
+        "aliases": [
+            "nurul fitriani",
+            "nurul fitriani s pd m t",
+            "nurul fitriani m t"
+        ]
+    },
+    {
+        "name": "Reza Yoga Anindita, S.Si., M.Si.",
+        "slug": "reza-yoga-anindita",
+        "email": "reza.yoga.anindita@pktj.ac.id",
+        "prodi": "RSTJ",
+        "nidn": "0617038801",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Rute Angkutan Bahan Berbahaya (B3) & Logika Fuzzy",
+        "aliases": [
+            "reza yoga anindita",
+            "reza yoga anindita s si m si",
+            "reza yoga a",
+            "reza yoga a m si",
+            "reza yoga anindita m si"
+        ]
+    },
+    {
+        "name": "Riza Phahlevi Marwanto, M.T.",
+        "slug": "riza-phahlevi-marwanto",
+        "email": "riza.phahlevi@pktj.ac.id",
+        "prodi": "RSTJ",
+        "nidn": "0608028701",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Kapasitas Jalan Arteri, Simpang Bersinyal & Rekayasa Arus",
+        "aliases": [
+            "riza phahlevi marwanto",
+            "riza phalevi marwanto",
+            "riza phahlevi",
+            "riza pahlevi",
+            "riza phahlevi marwanto m t"
+        ]
+    },
+    {
+        "name": "Rizal Aprianto, S.T., M.T.",
+        "slug": "rizal-aprianto",
+        "email": "rizal.aprianto@pktj.ac.id",
+        "prodi": "RSTJ",
+        "nidn": "0619018601",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Tata Ruang Transportasi, Jalan Tol & Keselamatan Geometrik Simpang",
+        "aliases": [
+            "rizal aprianto",
+            "rizal aprianto s t m t"
+        ]
+    },
+    {
+        "name": "Suprapto Hadi, S.Pd., M.T.",
+        "slug": "suprapto-hadi",
+        "email": "suprapto.hadi@pktj.ac.id",
+        "prodi": "RSTJ",
+        "nidn": "0611048001",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Karakteristik Lalu Lintas Vokasi & Keselamatan Jalan Daerah",
+        "aliases": [
+            "suprapto hadi",
+            "suprato hadi",
+            "suprapto hadi s pd m t",
+            "suprapto hadi s pd"
+        ]
+    },
+    {
+        "name": "Yogi Oktopianto, S.T., M.T.",
+        "slug": "yogi-oktopianto",
+        "email": "yogi.oktopianto@pktj.ac.id",
+        "prodi": "RSTJ",
+        "nidn": "0630108601",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Geometrik Jalan, Skid Resistance & Fasilitas Shelter Angkutan",
+        "aliases": [
+            "yogi oktopianto",
+            "yogi oktopianto s t m t"
+        ]
+    },
+    {
+        "name": "Agus Budi Purwantoro, M.T.",
+        "slug": "agus-budi-purwantoro",
+        "email": "agus.budi.purwantoro@pktj.ac.id",
+        "prodi": "RSTJ",
+        "nidn": "0602058101",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Material Perkerasan Lentur & Kelaikan Prasarana Transportasi",
+        "aliases": [
+            "agus budi purwantoro"
+        ]
+    },
+    {
+        "name": "Ahmad Basuki, M.T.",
+        "slug": "ahmad-basuki",
+        "email": "ahmad.basuki@pktj.ac.id",
+        "prodi": "RSTJ",
+        "nidn": "0615068201",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Struktur Jembatan Timbang & Analisis Beban Gandar Kendaraan",
+        "aliases": [
+            "ahmad basuki"
+        ]
+    },
+    {
+        "name": "Ainun Rahmawati, S.T., M.Eng.",
+        "slug": "ainun-rahmawati",
+        "email": "ainun.rahmawati@pktj.ac.id",
+        "prodi": "RSTJ",
+        "nidn": "0622088901",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Manajemen Lalu Lintas Perkotaan & Pemodelan Transportasi Berkelanjutan",
+        "aliases": [
+            "ainun rahmawati",
+            "ainun rahmawati st m eng"
+        ]
+    },
+    {
+        "name": "Alfan Baharuddin, M.T.",
+        "slug": "alfan-baharuddin",
+        "email": "alfan.baharuddin@pktj.ac.id",
+        "prodi": "RSTJ",
+        "nidn": "0614098701",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Sistem Informasi Geografis Transportasi & Pemetaan Kerusakan Jalan",
+        "aliases": [
+            "alfan baharuddin",
+            "alfan baharudin"
+        ]
+    },
+    {
+        "name": "Edi Purwanto, S.T., M.T.",
+        "slug": "edi-purwanto",
+        "email": "edi.purwanto@pktj.ac.id",
+        "prodi": "RSTJ",
+        "nidn": "0609128301",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Fasilitas Perlengkapan Jalan, Rambu & Marka Keselamatan Lalu Lintas",
+        "aliases": [
+            "edi purwanto"
+        ]
+    },
+    {
+        "name": "Setia Hadi Pramudi, M.T.",
+        "slug": "setia-hadi-pramudi",
+        "email": "setia.hadi.pramudi@pktj.ac.id",
+        "prodi": "RSTJ",
+        "nidn": "0627048501",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Audit Keselamatan Infrastruktur Jalan & Pengawasan Konstruksi",
+        "aliases": [
+            "setia hadi pramudi"
+        ]
+    },
+    {
+        "name": "Dr. Ir. Hendro Wibowo, M.T.",
+        "slug": "hendro-wibowo",
+        "email": "dosen@pktj.ac.id",
+        "prodi": "TRO",
+        "nidn": "0612048001",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Keselamatan Kendaraan, Otomasi & Sistem Pengereman Cerdas",
+        "aliases": [
+            "hendro wibowo",
+            "dr ir hendro wibowo m t"
+        ]
+    },
+    {
+        "name": "Agus Setiawan, M.T.",
+        "slug": "agus-setiawan",
+        "email": "agus.setiawan@pktj.ac.id",
+        "prodi": "TRO",
+        "nidn": "0619038201",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Dinamika Kendaraan, Sistem Kemudi & Chasis Transportasi Jalan",
+        "aliases": [
+            "agus setiawan",
+            "agus setiawan m t"
+        ]
+    },
+    {
+        "name": "Destria Rahmita, M.T.",
+        "slug": "destria-rahmita",
+        "email": "destria.rahmita@pktj.ac.id",
+        "prodi": "TRO",
+        "nidn": "0626019001",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Ergonomi Pengemudi, Getaran Kendaraan & Kenyamanan Penumpang",
+        "aliases": [
+            "destria rahmita",
+            "destria rachmita"
+        ]
+    },
+    {
+        "name": "Dr. Ery Muthoriq, S.T., M.T.",
+        "slug": "ery-muthoriq",
+        "email": "ery.muthoriq@pktj.ac.id",
+        "prodi": "TRO",
+        "nidn": "0610087901",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Side Slip Tester & Alat Uji Kelaikan Kendaraan",
+        "aliases": [
+            "ery muthoriq",
+            "dr ery muthoriq s t m t"
+        ]
+    },
+    {
+        "name": "Dr. Setya Wijayanta, M.T.",
+        "slug": "setya-wijayanta",
+        "email": "setya.wijayanta@pktj.ac.id",
+        "prodi": "TRO",
+        "nidn": "0604067801",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Sistem Pendingin Termoelektrik & Reduksi Emisi Kendaraan",
+        "aliases": [
+            "setya wijayanta",
+            "dr setya wijayanta",
+            "dr setya wijayanta m t",
+            "dr setya wijayanta mt"
+        ]
+    },
+    {
+        "name": "Drs. Gunawan, M.T.",
+        "slug": "gunawan",
+        "email": "gunawan@pktj.ac.id",
+        "prodi": "TRO",
+        "nidn": "0613076801",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Konstruksi Bodi Kendaraan & Sistem Proteksi Pasif Tabrakan",
+        "aliases": [
+            "gunawan",
+            "drs gunawan",
+            "drs gunawan mt"
+        ]
+    },
+    {
+        "name": "Dwi Wahyu Hidayat, S.T., M.T.",
+        "slug": "dwi-wahyu-hidayat",
+        "email": "dwi.wahyu.hidayat@pktj.ac.id",
+        "prodi": "TRO",
+        "nidn": "0608058401",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Drainase Jalan, Perkerasan & Volume Lalu Lintas",
+        "aliases": [
+            "dwi wahyu hidayat",
+            "dwi wahyu hidayat s t m t",
+            "dwi wahyu hidayat m t"
+        ]
+    },
+    {
+        "name": "Faris Humami, M.Eng.",
+        "slug": "faris-humami",
+        "email": "faris.humami@pktj.ac.id",
+        "prodi": "TRO",
+        "nidn": "0616118801",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Mekatronika Otomotif, ECU Tuning & Sistem Sensor Kendaraan",
+        "aliases": [
+            "faris humami",
+            "faris humami m eng"
+        ]
+    },
+    {
+        "name": "Langgeng Asmoro, M.T.",
+        "slug": "langgeng-asmoro",
+        "email": "langgeng.asmoro@pktj.ac.id",
+        "prodi": "TRO",
+        "nidn": "0623038301",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Aerodinamika Kendaraan Berat & Efisiensi Hambatan Udara Drag",
+        "aliases": [
+            "langgeng asmoro"
+        ]
+    },
+    {
+        "name": "Mokhammad Rifqi Tsani, M.Kom.",
+        "slug": "mokhammad-rifqi-tsani",
+        "email": "mokhammad.rifqi.tsani@pktj.ac.id",
+        "prodi": "TRO",
+        "nidn": "0617098601",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Kendaraan Listrik, Sistem Cerdas & Case Base Reasoning",
+        "aliases": [
+            "mokhammad rifqi tsani",
+            "m rifqi tsani",
+            "mokhammad rifqi tsani m kom",
+            "edo panda mesakh silaban; muhammad heru dwi nugroho; mokhammad rifqi tsani"
+        ]
+    },
+    {
+        "name": "Muhammad Iman Nur Hakim, M.T.",
+        "slug": "muhammad-iman-nur-hakim",
+        "email": "muhammad.iman.nur.hakim@pktj.ac.id",
+        "prodi": "TRO",
+        "nidn": "0605028901",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Powertrain Kendaraan Listrik, Battery Management System & Inverter",
+        "aliases": [
+            "muhammad iman nur hakim",
+            "m iman nur hakim",
+            "m iman nur hakim m t"
+        ]
+    },
+    {
+        "name": "Raka Pratindy, M.T.",
+        "slug": "raka-pratindy",
+        "email": "raka.pratindy@pktj.ac.id",
+        "prodi": "TRO",
+        "nidn": "0612088801",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Sistem Suspensi Aktif & Stabilitas Belok Kendaraan Komersial",
+        "aliases": [
+            "raka pratindy",
+            "raka pratindy m t"
+        ]
+    },
+    {
+        "name": "Ramadhan Dwi Prasetyo, M.Sc.",
+        "slug": "ramadhan-dwi-prasetyo",
+        "email": "ramadhan.dwi.prasetyo@pktj.ac.id",
+        "prodi": "TRO",
+        "nidn": "0628048701",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Logistik Transportasi, Kebijakan Daerah & Regulasi Angkutan",
+        "aliases": [
+            "ramadhan dwi prasetyo",
+            "ramadhan dwi prasetyo m sc"
+        ]
+    },
+    {
+        "name": "Rifano, S.Pd., M.T.",
+        "slug": "rifano",
+        "email": "rifano@pktj.ac.id",
+        "prodi": "TRO",
+        "nidn": "0601078701",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Perawatan Berkala Kendaraan Bermotor & Manajemen Bengkel Otomotif",
+        "aliases": [
+            "rifano",
+            "rifano s pd m t"
+        ]
+    },
+    {
+        "name": "Srianto, M.Si.",
+        "slug": "srianto",
+        "email": "srianto@pktj.ac.id",
+        "prodi": "TRO",
+        "nidn": "0619087501",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Fisika Terapan Otomotif, Dinamika Tumbukan & Analisis Rekonstruksi",
+        "aliases": [
+            "srianto",
+            "srianto m si"
+        ]
+    },
+    {
+        "name": "Sugiyarto, S.Sos., M.M.",
+        "slug": "sugiyarto",
+        "email": "sugiyarto@pktj.ac.id",
+        "prodi": "TRO",
+        "nidn": "0620067601",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Manajemen Keselamatan Pengemudi, Highway Hypnosis & Faktor Manusia",
+        "aliases": [
+            "sugiyarto",
+            "sugianto",
+            "sugiyarto dan nurul fitriani"
+        ]
+    },
+    {
+        "name": "Siti Rahmawati, S.Si.T., M.T.",
+        "slug": "siti-rahmawati",
+        "email": "siti.rahmawati@pktj.ac.id",
+        "prodi": "TO",
+        "nidn": "0628098702",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Teknologi Motor Bakar, Uji Emisi & Konversi Kendaraan Listrik",
+        "aliases": [
+            "siti rahmawati",
+            "siti rahmawati s si t m t"
+        ]
+    },
+    {
+        "name": "Wahyu Nugroho, M.Sc.",
+        "slug": "wahyu-nugroho",
+        "email": "wahyu.nugroho@pktj.ac.id",
+        "prodi": "TO",
+        "nidn": "0611078601",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Efisiensi Energi, Bahan Bakar Terbarukan & Sistem Transmisi Otomotif",
+        "aliases": [
+            "wahyu nugroho",
+            "wahyu nugroho m sc"
+        ]
+    },
+    {
+        "name": "Aat Eska Fahmadi, S.Pd., M.Pd.",
+        "slug": "aat-eska-fahmadi",
+        "email": "aat.eska.fahmadi@pktj.ac.id",
+        "prodi": "TO",
+        "nidn": "0614038801",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Chasis Kendaraan Niaga & Uji Beban Lebih (Over Dimension Overload)",
+        "aliases": [
+            "aat eska fahmadi",
+            "aat eska fahmadi m pd",
+            "aat eska fahmadi s pd m pd"
+        ]
+    },
+    {
+        "name": "Buang Turasno, A.Td., M.T.",
+        "slug": "buang-turasno",
+        "email": "buang.turasno@pktj.ac.id",
+        "prodi": "TO",
+        "nidn": "0606018101",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Pengujian Berkala Kendaraan Bermotor (KIR) & Standardisasi Alat Uji",
+        "aliases": [
+            "buang turasno",
+            "buang turasno m t",
+            "buang turasno a td mt"
+        ]
+    },
+    {
+        "name": "Ethys Pranoto, S.T., M.T.",
+        "slug": "ethys-pranoto",
+        "email": "ethys.pranoto@pktj.ac.id",
+        "prodi": "TO",
+        "nidn": "0625038301",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Analisis Tegangan Sasis & Konstruksi Kendaraan Barang",
+        "aliases": [
+            "ethys pranoto",
+            "ethys pranoto s t m t"
+        ]
+    },
+    {
+        "name": "Helmi Wibowo, S.Pd., M.T.",
+        "slug": "helmi-wibowo",
+        "email": "helmi.wibowo@pktj.ac.id",
+        "prodi": "TO",
+        "nidn": "0618058701",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Computer Vision, Deteksi Citra YOLO & Sensor Kendaraan",
+        "aliases": [
+            "helmi wibowo",
+            "helmi wibowo s pd m t",
+            "helmi wibowo m t"
+        ]
+    },
+    {
+        "name": "Moch. Aziz Kurniawan, S.Pd., M.T.",
+        "slug": "moch-aziz-kurniawan",
+        "email": "moch.aziz.kurniawan@pktj.ac.id",
+        "prodi": "TO",
+        "nidn": "0607108901",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Diesel Particulate Filter & Termodinamika Mesin Kendaraan",
+        "aliases": [
+            "moch aziz kurniawan",
+            "moch aziz kurniawan s pd m t"
+        ]
+    },
+    {
+        "name": "Nanang Okta Widiandaru, S.Pd., M.Pd.",
+        "slug": "nanang-okta-widiandaru",
+        "email": "nanang.okta.widiandaru@pktj.ac.id",
+        "prodi": "TO",
+        "nidn": "0615108801",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Metodologi Praktik Vokasi Otomotif & Media Pembelajaran Keselamatan",
+        "aliases": [
+            "nanang okta widiandaru",
+            "nanang okta widiandaru s pd m pd"
+        ]
+    },
+    {
+        "name": "R. Arief Novianto, S.T., M.Sc.",
+        "slug": "r-arief-novianto",
+        "email": "r.arief.novianto@pktj.ac.id",
+        "prodi": "TO",
+        "nidn": "0621128501",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Analisis Tabrakan Depan-Belakang & Keparahan Kerusakan Kendaraan",
+        "aliases": [
+            "r arief novianto",
+            "arief novianto",
+            "arif novianto",
+            "r arief novianto st m sc",
+            "r arief novianto m sc"
+        ]
+    },
+    {
+        "name": "Sihar Ambarita, S.H., M.H.",
+        "slug": "sihar-ambarita",
+        "email": "sihar.ambarita@pktj.ac.id",
+        "prodi": "TO",
+        "nidn": "0612037701",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Hukum Transportasi Jalan, Regulasi Kendaraan & Asuransi Kecelakaan",
+        "aliases": [
+            "sihar ambarita",
+            "sihar ambarita s h m h"
+        ]
+    },
+    {
+        "name": "Siti Shofiah, M.Sc.",
+        "slug": "siti-shofiah",
+        "email": "siti.shofiah@pktj.ac.id",
+        "prodi": "TO",
+        "nidn": "0609048801",
+        "role": "dosen",
+        "roles": [
+            "dosen"
+        ],
+        "keahlian": "Sistem Transmisi Otomatis, Kontrol Emisi Katalitik & Perawatan Mesin",
+        "aliases": [
+            "siti shofiah",
+            "siti shofiah m sc"
+        ]
+    }
+]

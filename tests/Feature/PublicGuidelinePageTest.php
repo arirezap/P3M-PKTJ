@@ -202,4 +202,116 @@ class PublicGuidelinePageTest extends TestCase
         $this->assertEquals(200, $response->getStatusCode());
         $this->assertEquals(3, $doc->fresh()->download_count);
     }
+
+    public function test_admin_cms_renders_metric_cards_and_quick_filter_tabs(): void
+    {
+        $admin = User::where('role', 'admin')->first();
+
+        $response = $this->actingAs($admin)->get(route('admin.documents.index'));
+
+        $response->assertStatus(200);
+        $response->assertSee('Total Dokumen');
+        $response->assertSee('4 Pedoman Pokok');
+        $response->assertSee('Dokumen SOP');
+        $response->assertSee('Total Unduhan');
+        $response->assertSee('Semua Dokumen');
+        $response->assertSee('SOP Penelitian & PkM', false);
+        $response->assertSee('Renstra & Roadmap', false);
+    }
+
+    public function test_admin_cms_filter_by_quick_tabs(): void
+    {
+        $admin = User::where('role', 'admin')->first();
+
+        // 1. Filter Tab Pedoman Pokok
+        $responsePedoman = $this->actingAs($admin)->get(route('admin.documents.index', ['kategori' => 'pedoman_pokok']));
+        $responsePedoman->assertStatus(200);
+        $responsePedoman->assertSee('Pedoman Penelitian dan Pengembangan Sumberdaya Manusia');
+        $responsePedoman->assertDontSee('Standar Operasional Prosedur (SOP) Pengusulan Riset DIPA');
+
+        // 2. Filter Tab SOP
+        $responseSop = $this->actingAs($admin)->get(route('admin.documents.index', ['kategori' => 'sop']));
+        $responseSop->assertStatus(200);
+        $responseSop->assertSee('Standar Operasional Prosedur (SOP) Pengusulan Riset DIPA');
+        $responseSop->assertDontSee('Pedoman Penelitian dan Pengembangan Sumberdaya Manusia');
+
+        // 3. Filter Tab Renstra & Roadmap
+        $responseRenstra = $this->actingAs($admin)->get(route('admin.documents.index', ['kategori' => 'renstra_roadmap']));
+        $responseRenstra->assertStatus(200);
+        $responseRenstra->assertSee('Rencana Strategis Penelitian 2026-2031');
+    }
+
+    public function test_public_sop_page_renders_infographic_and_embedded_preview_elements(): void
+    {
+        $response = $this->get(route('layanan.sop'));
+
+        $response->assertStatus(200);
+        $response->assertSee('Tahapan Prosedur Baku Pelaksanaan Tridharma');
+        $response->assertSee('Alur SOP Penelitian');
+        $response->assertSee('Alur SOP Pengabdian (PkM)');
+        $response->assertSee('Pengusulan & Seleksi Administrasi', false);
+        $response->assertSee('Pemetaan & Kesepakatan Mitra', false);
+        $response->assertSee('Penampil Berkas Dokumen SOP');
+        $response->assertSee('Unduh Dokumen PDF');
+    }
+
+    public function test_admin_can_upload_sop_with_pdf_file(): void
+    {
+        Storage::fake('public');
+        $admin = User::where('role', 'admin')->first();
+
+        $pdfFile = UploadedFile::fake()->create('sop_panduan_uji.pdf', 500, 'application/pdf');
+
+        $response = $this->actingAs($admin)->post(route('admin.documents.store'), [
+            'judul' => 'SOP Pengujian Emisi Vokasi PKTJ',
+            'kategori' => 'sop_penelitian',
+            'deskripsi' => 'Standar operasional pengujian emisi gas buang kendaraan berat.',
+            'tahun' => '2026',
+            'file_dokumen' => $pdfFile,
+        ]);
+
+        $response->assertRedirect(route('admin.documents.index'));
+        $this->assertDatabaseHas('documents', [
+            'judul' => 'SOP Pengujian Emisi Vokasi PKTJ',
+            'kategori' => 'sop_penelitian',
+        ]);
+    }
+
+    public function test_admin_cannot_upload_non_pdf_for_sop_category(): void
+    {
+        Storage::fake('public');
+        $admin = User::where('role', 'admin')->first();
+
+        $docxFile = UploadedFile::fake()->create('sop_draft.docx', 500, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+
+        $response = $this->actingAs($admin)->post(route('admin.documents.store'), [
+            'judul' => 'SOP Percobaan Non PDF',
+            'kategori' => 'sop_pengabdian',
+            'deskripsi' => 'Pengujian penolakan berkas docx untuk SOP.',
+            'tahun' => '2026',
+            'file_dokumen' => $docxFile,
+        ]);
+
+        $response->assertSessionHasErrors(['file_dokumen']);
+        $this->assertDatabaseMissing('documents', [
+            'judul' => 'SOP Percobaan Non PDF',
+        ]);
+    }
+
+    public function test_admin_cms_filter_by_individual_sop_categories(): void
+    {
+        $admin = User::where('role', 'admin')->first();
+
+        // 1. Filter Khusus SOP Penelitian
+        $responsePenelitian = $this->actingAs($admin)->get(route('admin.documents.index', ['kategori' => 'sop_penelitian']));
+        $responsePenelitian->assertStatus(200);
+        $responsePenelitian->assertSee('Standar Operasional Prosedur (SOP) Pengusulan Riset DIPA');
+        $responsePenelitian->assertDontSee('Standar Operasional Prosedur (SOP) Pengabdian kepada Masyarakat');
+
+        // 2. Filter Khusus SOP Pengabdian
+        $responsePengabdian = $this->actingAs($admin)->get(route('admin.documents.index', ['kategori' => 'sop_pengabdian']));
+        $responsePengabdian->assertStatus(200);
+        $responsePengabdian->assertSee('Standar Operasional Prosedur (SOP) Pengabdian kepada Masyarakat');
+        $responsePengabdian->assertDontSee('Standar Operasional Prosedur (SOP) Pengusulan Riset DIPA');
+    }
 }

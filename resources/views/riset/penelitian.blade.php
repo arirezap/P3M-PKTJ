@@ -25,7 +25,7 @@
                             <a href="{{ route('beranda') }}" class="hover:text-[#0B2A59] transition-colors">Beranda</a>
                         </li>
                         <li>
-                            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                             </svg>
                         </li>
@@ -33,7 +33,7 @@
                             <span class="text-slate-400">Riset</span>
                         </li>
                         <li>
-                            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                             </svg>
                         </li>
@@ -42,10 +42,6 @@
                 </nav>
 
                 <div class="max-w-3xl space-y-4">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100/70 border border-blue-200 text-[#0B2A59] text-xs font-semibold leading-4">
-                        <span class="w-2 h-2 rounded-full bg-yellow-500"></span>
-                        <span>Tridharma Perguruan Tinggi Vokasi Kemenhub</span>
-                    </div>
                     <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B2A59] tracking-tight leading-tight">
                         Kegiatan & Rekapitulasi Penelitian Terapan
                     </h1>
@@ -114,7 +110,7 @@
                                 </svg>
                             </div>
                         </div>
-                        <div class="flex items-center gap-1.5 pt-1">
+                        <div class="flex items-center gap-2 pt-1">
                             @foreach($prodiStats as $ps)
                                 <span class="px-2 py-0.5 rounded-md bg-blue-50 border border-blue-200 text-[#0B2A59] font-bold text-xs leading-4" title="{{ $ps['nama'] }}: {{ $ps['total_riset'] }} riset">
                                     {{ $ps['kode'] }} ({{ $ps['total_riset'] }})
@@ -134,9 +130,6 @@
                 
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
                     <div>
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#0B2A59] text-xs font-semibold leading-4 mb-2">
-                            <span>Visualisasi Statistik Capaian Riset</span>
-                        </div>
                         <h2 class="text-2xl sm:text-3xl font-bold text-[#0B2A59] tracking-tight leading-8">
                             Grafik Tren Penelitian & Serapan Sumber Dana
                         </h2>
@@ -327,7 +320,7 @@
                                     <p class="text-xs text-slate-500 leading-4">Tersusun sebanyak {{ $itemsInYear->count() }} kegiatan penelitian terapan</p>
                                 </div>
                             </div>
-                            <div class="text-xs font-semibold text-slate-700 bg-white border border-slate-200 px-3 py-1.5 rounded-xl shadow-xs">
+                            <div class="text-xs font-semibold text-slate-700 bg-white border border-slate-200 px-3 py-1 rounded-xl shadow-xs">
                                 Total Alokasi: <span class="font-bold text-[#0B2A59]">Rp {{ number_format($itemsInYear->sum('anggaran'), 0, ',', '.') }}</span>
                             </div>
                         </div>
@@ -337,13 +330,13 @@
                             <table class="w-full text-left border-collapse text-xs">
                                 <thead>
                                     <tr class="bg-slate-50/60 border-b border-slate-200 text-slate-600 font-semibold uppercase tracking-wider leading-4">
-                                        <th class="py-3.5 px-4 w-12 text-center">No</th>
-                                        <th class="py-3.5 px-4 min-w-64">Judul Penelitian & Abstrak</th>
-                                        <th class="py-3.5 px-4 w-28 text-center">Prodi</th>
-                                        <th class="py-3.5 px-4 min-w-44">Tim Peneliti</th>
-                                        <th class="py-3.5 px-4 min-w-36">Sumber Dana</th>
-                                        <th class="py-3.5 px-4 min-w-28">Anggaran</th>
-                                        <th class="py-3.5 px-4 w-32 text-center">Data Pendukung</th>
+                                        <th class="py-3 px-4 w-12 text-center">No</th>
+                                        <th class="py-3 px-4 min-w-64">Judul Penelitian & Abstrak</th>
+                                        <th class="py-3 px-4 w-28 text-center">Prodi</th>
+                                        <th class="py-3 px-4 min-w-44">Tim Peneliti</th>
+                                        <th class="py-3 px-4 min-w-36">Sumber Dana</th>
+                                        <th class="py-3 px-4 min-w-28">Anggaran</th>
+                                        <th class="py-3 px-4 w-32 text-center">Data Pendukung</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-slate-100">
@@ -364,7 +357,7 @@
                                                         </div>
                                                     @endif
                                                     <h4 class="font-bold text-slate-900 leading-5 text-sm hover:text-[#0B2A59] cursor-pointer"
-                                                        @click="openDetail({{ json_encode($r) }})">
+                                                        @click="openDetail(@js($r))">
                                                         {{ $r->judul }}
                                                     </h4>
                                                     @if($r->abstrak)
@@ -384,7 +377,7 @@
 
                                             <!-- Badge Program Studi -->
                                             <td class="py-4 px-4 text-center">
-                                                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider leading-4 bg-blue-50 text-[#0B2A59] border border-blue-200">
+                                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider leading-4 bg-blue-50 text-[#0B2A59] border border-blue-200">
                                                     {{ $r->prodi->kode_prodi }}
                                                 </span>
                                             </td>
@@ -397,7 +390,7 @@
                                                            title="Lihat portofolio riset dan publikasi dosen ini"
                                                            class="font-bold text-[#0B2A59] hover:underline text-sm leading-5 inline-flex items-center gap-1 group">
                                                             <span>{{ $r->ketua_peneliti }}</span>
-                                                            <svg class="w-3.5 h-3.5 text-blue-400 group-hover:text-[#0B2A59] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <svg class="w-4 h-4 text-blue-400 group-hover:text-[#0B2A59] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                                                             </svg>
                                                         </a>
@@ -415,7 +408,7 @@
 
                                             <!-- Sumber Dana -->
                                             <td class="py-4 px-4">
-                                                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold leading-4 {{ str_contains(strtolower($r->sumber_dana), 'dipa') || str_contains(strtolower($r->sumber_dana), 'internal') ? 'bg-blue-100 text-[#0B2A59]' : (str_contains(strtolower($r->sumber_dana), 'kemdik') ? 'bg-yellow-100 text-yellow-900' : (str_contains(strtolower($r->sumber_dana), 'industri') ? 'bg-emerald-100 text-emerald-900' : 'bg-slate-100 text-slate-700')) }}">
+                                                <span class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-semibold leading-4 {{ str_contains(strtolower($r->sumber_dana), 'dipa') || str_contains(strtolower($r->sumber_dana), 'internal') ? 'bg-blue-100 text-[#0B2A59]' : (str_contains(strtolower($r->sumber_dana), 'kemdik') ? 'bg-yellow-100 text-yellow-900' : (str_contains(strtolower($r->sumber_dana), 'industri') ? 'bg-emerald-100 text-emerald-900' : 'bg-slate-100 text-slate-700')) }}">
                                                     {{ $r->sumber_dana }}
                                                 </span>
                                             </td>
@@ -427,11 +420,11 @@
 
                                             <!-- Data Pendukung (Detail Modal & Unduh PDF) -->
                                             <td class="py-4 px-4 text-center">
-                                                <div class="inline-flex flex-col gap-1.5 items-center">
-                                                    <button type="button" @click="openDetail({{ json_encode($r) }})"
-                                                            class="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-semibold text-[#0B2A59] bg-blue-50 hover:bg-blue-100 transition-colors leading-4">
+                                                <div class="inline-flex flex-col gap-2 items-center">
+                                                    <button type="button" @click="openDetail(@js($r))"
+                                                            class="inline-flex items-center gap-2 h-8 px-3 rounded-lg text-xs font-semibold text-[#0B2A59] bg-blue-50 hover:bg-blue-100 transition-colors leading-4">
                                                         <span>Detail</span>
-                                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                                                         </svg>
@@ -441,7 +434,7 @@
                                                         <a href="{{ route('riset.penelitian.unduh', $r) }}" 
                                                            class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:underline leading-4"
                                                            title="Unduh Berkas Laporan PDF">
-                                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                                                             </svg>
                                                             <span>Laporan PDF</span>
@@ -500,7 +493,7 @@
                                   x-text="selectedResearch?.kode_penelitian">
                             </span>
                         </template>
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-50 text-[#0B2A59] border border-blue-200"
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-50 text-[#0B2A59] border border-blue-200"
                               x-text="(selectedResearch?.prodi?.kode_prodi || 'RSTJ') + ' • Tahun ' + selectedResearch?.tahun">
                         </span>
                     </div>
@@ -526,7 +519,7 @@
                             <a :href="'{{ url('profil/peneliti') }}/' + selectedResearch?.user_id" 
                                class="inline-flex items-center gap-1 text-xs font-semibold text-[#0B2A59] hover:underline">
                                 <span>Lihat Profil Dosen</span>
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                                 </svg>
                             </a>
@@ -584,7 +577,7 @@
                     </button>
                     <template x-if="selectedResearch?.berkas_laporan">
                         <a :href="'{{ url('riset/penelitian') }}/' + selectedResearch?.id + '/unduh'"
-                           class="inline-flex items-center gap-1.5 h-10 px-5 rounded-xl font-semibold text-white bg-[#0B2A59] hover:bg-blue-900 transition-colors leading-4">
+                           class="inline-flex items-center gap-2 h-10 px-5 rounded-xl font-semibold text-white bg-[#0B2A59] hover:bg-blue-900 transition-colors leading-4">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                             </svg>
@@ -665,13 +658,13 @@ document.addEventListener('DOMContentLoaded', function () {
                         position: 'top',
                         labels: {
                             boxWidth: 12,
-                            font: { family: 'Inter', size: 11 }
+                            font: { family: "'Poppins', sans-serif", size: 11 }
                         }
                     },
                     tooltip: {
                         backgroundColor: '#0B2A59',
-                        titleFont: { family: 'Inter', size: 12, weight: 'bold' },
-                        bodyFont: { family: 'Inter', size: 11 },
+                        titleFont: { family: "'Poppins', sans-serif", size: 12, weight: 'bold' },
+                        bodyFont: { family: "'Poppins', sans-serif", size: 11 },
                         padding: 12,
                         cornerRadius: 8,
                         callbacks: {
@@ -713,7 +706,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         position: 'bottom',
                         labels: {
                             boxWidth: 12,
-                            font: { family: 'Inter', size: 11 }
+                            font: { family: "'Poppins', sans-serif", size: 11 }
                         }
                     },
                     tooltip: {

@@ -36,7 +36,7 @@ class ProposalController extends Controller
         }
 
         $proposals = $query->paginate(15)->withQueryString();
-        $reviewers = User::where('role', 'reviewer')->where('status_aktif', true)->get();
+        $reviewers = User::activeReviewers()->orderBy('name')->get();
 
         return view('admin.proposals.index', compact('proposals', 'reviewers'));
     }
@@ -67,22 +67,32 @@ class ProposalController extends Controller
             'reviewer_id.required' => 'Pilih penilai (reviewer) yang akan ditugaskan.',
         ]);
 
-        // Cek apakah reviewer sudah ditugaskan sebelumnya
+        // Cek apakah reviewer sudah ditugaskan sebelumnya (kecuali untuk aktivasi penilaian Monev terkirim)
+        $proposal->loadMissing('monev');
+        $hasSubmittedMonev = $proposal->monev
+            && in_array($proposal->monev->status_monev, ['terkirim', 'diajukan'], true);
+
         $existing = ProposalReview::where('proposal_id', $proposal->id)
             ->where('reviewer_id', $validated['reviewer_id'])
             ->first();
 
-        if ($existing) {
+        if ($existing && ! $hasSubmittedMonev) {
             return back()->with('error', 'Reviewer tersebut telah ditugaskan pada proposal ini.');
         }
 
-        ProposalReview::create([
-            'proposal_id' => $proposal->id,
-            'reviewer_id' => $validated['reviewer_id'],
-            'status_review' => 'menunggu',
-        ]);
+        if (! $existing) {
+            ProposalReview::create([
+                'proposal_id' => $proposal->id,
+                'reviewer_id' => $validated['reviewer_id'],
+                'status_review' => 'menunggu',
+            ]);
+        }
 
-        $proposal->update(['status' => 'sedang_direview']);
+        if (in_array($proposal->status, ['draft', 'diajukan', 'verifikasi_administrasi'], true)) {
+            $proposal->update(['status' => 'sedang_direview']);
+        }
+
+        $proposal->monev?->startAssessmentIfSubmitted();
 
         return back()->with('success', "Penugasan reviewer untuk {$proposal->kode_usulan} berhasil disimpan.");
     }

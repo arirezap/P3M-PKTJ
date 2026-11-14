@@ -17,7 +17,9 @@
     </div>
 
     <!-- Formulir Ubah Dokumen -->
-    <form method="POST" action="{{ route('admin.documents.update', $document) }}" enctype="multipart/form-data" class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+    <form method="POST" action="{{ route('admin.documents.update', $document) }}" enctype="multipart/form-data" 
+          x-data="{ kategori: '{{ old('kategori', $document->kategori) }}' }"
+          class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
         @csrf
         @method('PUT')
 
@@ -33,7 +35,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
                 <label for="kategori" class="block text-xs font-semibold text-slate-700 mb-2 leading-4">Kategori Dokumen <span class="text-rose-500">*</span></label>
-                <select id="kategori" name="kategori" required class="w-full h-11 border-slate-300 rounded-xl text-xs leading-4">
+                <select id="kategori" name="kategori" x-model="kategori" required class="w-full h-11 border-slate-300 rounded-xl text-xs leading-4">
                     <option value="pedoman_penelitian" {{ old('kategori', $document->kategori) == 'pedoman_penelitian' ? 'selected' : '' }}>Pedoman Penelitian dan Pengembangan SDM</option>
                     <option value="pedoman_pengabdian" {{ old('kategori', $document->kategori) == 'pedoman_pengabdian' ? 'selected' : '' }}>Pedoman PkM dan Pengembangan Kualitas Kepakaran</option>
                     <option value="proses_pengabdian" {{ old('kategori', $document->kategori) == 'proses_pengabdian' ? 'selected' : '' }}>Dokumen Proses Pengabdian kepada Masyarakat</option>
@@ -63,9 +65,15 @@
             </div>
 
             <label for="file_dokumen" class="block text-xs font-semibold text-slate-700 mb-2 leading-4">Ganti Berkas (Opsional)</label>
-            <input type="file" id="file_dokumen" name="file_dokumen" accept=".pdf,.docx,.xlsx"
-                   class="w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-[#0B2A59] hover:file:bg-slate-200 leading-4">
-            <span class="text-[11px] text-slate-400 mt-1 block">Biarkan kosong jika tidak ingin mengganti file. Maksimal 20 MB.</span>
+            <input type="file" id="file_dokumen" name="file_dokumen" 
+                   :accept="kategori.startsWith('sop') ? '.pdf' : '.pdf,.docx,.xlsx'"
+                   class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-[#0B2A59] hover:file:bg-slate-200 leading-4">
+            <template x-if="kategori.startsWith('sop')">
+                <span class="text-xs text-amber-700 font-semibold mt-1 block leading-4">Khusus Standar Operasional Prosedur (SOP), format berkas wajib PDF. Maksimal 20 MB.</span>
+            </template>
+            <template x-if="!kategori.startsWith('sop')">
+                <span class="text-xs text-slate-400 mt-1 block leading-4">Biarkan kosong jika tidak ingin mengganti file. Format: PDF, DOCX, XLSX. Maksimal 20 MB.</span>
+            </template>
             @error('file_dokumen') <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span> @enderror
         </div>
 

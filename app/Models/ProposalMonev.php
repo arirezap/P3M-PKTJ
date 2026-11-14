@@ -10,6 +10,19 @@ class ProposalMonev extends Model
 {
     use HasFactory;
 
+    /**
+     * Daftar status Monev yang menunggu penilaian penilai PKTJ.
+     *
+     * @var array<int, string>
+     */
+    public const PENDING_ASSESSMENT_STATUSES = [
+        'terkirim',
+        'diajukan',
+        'proses_penilaian',
+        'dalam_penilaian',
+        'revisi',
+    ];
+
     protected $table = 'proposal_monevs';
 
     protected $fillable = [
@@ -53,5 +66,17 @@ class ProposalMonev extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Mengubah status Monev dari Terkirim ke Proses Penilaian saat penilai ditugaskan.
+     */
+    public function startAssessmentIfSubmitted(): bool
+    {
+        if (! in_array($this->status_monev, ['terkirim', 'diajukan'], true)) {
+            return false;
+        }
+
+        return $this->update(['status_monev' => 'proses_penilaian']);
     }
 }

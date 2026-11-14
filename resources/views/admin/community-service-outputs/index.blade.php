@@ -27,7 +27,7 @@
 
     <!-- Filter & Pencarian -->
     <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
-        <form method="GET" action="{{ route('admin.community-service-outputs.index') }}" class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+        <form method="GET" action="{{ route('admin.community-service-outputs.index') }}" class="grid grid-cols-1 sm:grid-cols-5 gap-4">
             <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1 leading-4">Kategori Luaran</label>
                 <select name="kategori" onchange="this.form.submit()" class="w-full h-10 border-slate-300 rounded-lg text-xs leading-4">
@@ -60,11 +60,19 @@
                 </select>
             </div>
             <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1 leading-4">Sumber Data</label>
+                <select name="sumber" onchange="this.form.submit()" class="w-full h-10 border-slate-300 rounded-lg text-xs leading-4">
+                    <option value="semua">Semua Sumber</option>
+                    <option value="sim_p3m" {{ request('sumber') == 'sim_p3m' ? 'selected' : '' }}>Terhubung SIM P3M</option>
+                    <option value="mandiri" {{ request('sumber') == 'mandiri' ? 'selected' : '' }}>Mandiri / Arsip</option>
+                </select>
+            </div>
+            <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1 leading-4">Cari Kata Kunci</label>
                 <div class="flex gap-2">
-                    <input type="text" name="search" value="{{ request('search') }}" placeholder="Judul, pelaksana, mitra..." class="w-full h-10 border-slate-300 rounded-lg text-xs leading-4">
+                    <input type="text" name="search" value="{{ request('search') }}" placeholder="Judul, pelaksana..." class="w-full h-10 border-slate-300 rounded-lg text-xs leading-4">
                     <button type="submit" class="h-10 px-4 bg-[#0B2A59] text-white text-xs font-semibold rounded-lg hover:bg-blue-900 leading-4">Cari</button>
-                    @if(request()->hasAny(['kategori', 'prodi_id', 'tahun', 'search']))
+                    @if(request()->hasAny(['kategori', 'prodi_id', 'tahun', 'sumber', 'search']))
                         <a href="{{ route('admin.community-service-outputs.index') }}" class="h-10 px-3 border border-slate-300 text-slate-600 text-xs font-medium rounded-lg hover:bg-slate-50 flex items-center leading-4">Reset</a>
                     @endif
                 </div>
@@ -78,28 +86,35 @@
             <table class="w-full text-left border-collapse text-xs">
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-slate-700 font-semibold uppercase tracking-wider leading-4">
-                        <th class="py-3.5 px-4">Judul Luaran & Sasaran</th>
-                        <th class="py-3.5 px-4">Kategori</th>
-                        <th class="py-3.5 px-4">Prodi</th>
-                        <th class="py-3.5 px-4">Tim Pelaksana</th>
-                        <th class="py-3.5 px-4">Tahun</th>
-                        <th class="py-3.5 px-4">Capaian & Kepuasan</th>
-                        <th class="py-3.5 px-4 text-center">Berkas</th>
-                        <th class="py-3.5 px-4 text-right">Aksi</th>
+                        <th class="py-4 px-4">Judul Luaran & Sasaran</th>
+                        <th class="py-4 px-4">Kategori</th>
+                        <th class="py-4 px-4">Prodi</th>
+                        <th class="py-4 px-4">Tim Pelaksana</th>
+                        <th class="py-4 px-4">Tahun</th>
+                        <th class="py-4 px-4">Capaian & Kepuasan</th>
+                        <th class="py-4 px-4 text-center">Berkas</th>
+                        <th class="py-4 px-4 text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse($outputs as $item)
                         <tr class="hover:bg-slate-50/80 transition-colors">
-                            <td class="py-3.5 px-4 max-w-xs font-medium text-slate-900 leading-5">
+                            <td class="py-4 px-4 max-w-xs font-medium text-slate-900 leading-5">
                                 <div class="font-semibold text-slate-900">{{ $item->judul }}</div>
+                                @if($item->proposal)
+                                    <div class="mt-1">
+                                        <span class="inline-flex items-center gap-2 px-2 py-1 rounded text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                                            SIM P3M: {{ $item->proposal->kode_usulan }}
+                                        </span>
+                                    </div>
+                                @endif
                                 @if($item->mitra_sasaran || $item->lokasi)
-                                    <div class="text-[11px] text-slate-500 mt-0.5 flex items-center gap-1">
+                                    <div class="text-xs text-slate-500 mt-1 flex items-center gap-2">
                                         <span>Mitra: {{ $item->mitra_sasaran ?? '-' }} ({{ $item->lokasi ?? '-' }})</span>
                                     </div>
                                 @endif
                             </td>
-                            <td class="py-3.5 px-4 whitespace-nowrap">
+                            <td class="py-4 px-4 whitespace-nowrap">
                                 @php
                                     $kategoriLabels = [
                                         'publikasi' => 'Publikasi PkM',
@@ -116,39 +131,39 @@
                                         'desa_binaan' => 'bg-rose-50 text-rose-700 border-rose-200',
                                     ];
                                 @endphp
-                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border {{ $badgeClasses[$item->kategori] ?? 'bg-slate-50 text-slate-700' }}">
+                                <span class="px-2 py-1 rounded-md text-xs font-bold border {{ $badgeClasses[$item->kategori] ?? 'bg-slate-50 text-slate-700' }}">
                                     {{ $kategoriLabels[$item->kategori] ?? ucfirst($item->kategori) }}
                                 </span>
                             </td>
-                            <td class="py-3.5 px-4 whitespace-nowrap">
-                                <span class="px-2 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200">
+                            <td class="py-4 px-4 whitespace-nowrap">
+                                <span class="px-2 py-1 rounded text-xs font-bold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200">
                                     {{ $item->prodi->kode_prodi }}
                                 </span>
                             </td>
-                            <td class="py-3.5 px-4 text-slate-700">{{ $item->pelaksana }}</td>
-                            <td class="py-3.5 px-4 text-slate-600 font-semibold">{{ $item->tahun }}</td>
-                            <td class="py-3.5 px-4">
+                            <td class="py-4 px-4 text-slate-700">{{ $item->pelaksana }}</td>
+                            <td class="py-4 px-4 text-slate-600 font-semibold">{{ $item->tahun }}</td>
+                            <td class="py-4 px-4">
                                 @if($item->indikator_keberhasilan)
-                                    <div class="font-medium text-slate-800 text-[11px] max-w-[200px] truncate" title="{{ $item->indikator_keberhasilan }}">{{ $item->indikator_keberhasilan }}</div>
+                                    <div class="font-medium text-slate-800 text-xs max-w-xs truncate" title="{{ $item->indikator_keberhasilan }}">{{ $item->indikator_keberhasilan }}</div>
                                 @endif
                                 @if($item->tingkat_kepuasan_mitra)
-                                    <span class="inline-block mt-0.5 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">
+                                    <span class="inline-block mt-1 text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded">
                                         {{ $item->tingkat_kepuasan_mitra }}
                                     </span>
                                 @endif
                             </td>
-                            <td class="py-3.5 px-4 text-center whitespace-nowrap">
+                            <td class="py-4 px-4 text-center whitespace-nowrap">
                                 @if($item->berkas_luaran)
                                     <a href="{{ route('pengabdian.luaran.unduh', $item) }}" target="_blank"
-                                       class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors">
-                                        <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                       class="inline-flex items-center gap-2 px-3 py-1 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors">
+                                        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                                         <span>PDF</span>
                                     </a>
                                 @else
-                                    <span class="text-slate-400 text-[11px]">-</span>
+                                    <span class="text-slate-400 text-xs">-</span>
                                 @endif
                             </td>
-                            <td class="py-3.5 px-4 text-right space-x-2 whitespace-nowrap">
+                            <td class="py-4 px-4 text-right space-x-2 whitespace-nowrap">
                                 <a href="{{ route('admin.community-service-outputs.edit', $item) }}" class="text-[#0B2A59] hover:underline font-semibold">Ubah</a>
                                 <form method="POST" action="{{ route('admin.community-service-outputs.destroy', $item) }}" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data luaran pengabdian ini?');">
                                     @csrf
@@ -187,14 +202,14 @@
             </div>
             <p class="text-xs text-slate-500 leading-5">
                 Gunakan format kolom CSV: <br>
-                <code class="bg-slate-100 px-2 py-0.5 rounded text-[11px] text-slate-800 break-all">Kategori, Judul, KodeProdi, Pelaksana, Tahun, Mitra, Lokasi, Manfaat, Indikator, Kepuasan, LinkDokumen</code>
+                <code class="bg-slate-100 px-2 py-1 rounded text-xs text-slate-800 break-all">Kategori, Judul, KodeProdi, Pelaksana, Tahun, Mitra, Lokasi, Manfaat, Indikator, Kepuasan, LinkDokumen</code>
                 <br>Contoh Kategori: <strong>publikasi</strong>, <strong>ttg</strong>, <strong>modul</strong>, <strong>hki</strong>, <strong>desa_binaan</strong>.
             </p>
             <form method="POST" action="{{ route('admin.community-service-outputs.import') }}" enctype="multipart/form-data" class="space-y-4">
                 @csrf
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-2 leading-4">Pilih Berkas CSV</label>
-                    <input type="file" name="file_csv" required accept=".csv,.txt" class="w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-[#0B2A59] hover:file:bg-slate-200">
+                    <input type="file" name="file_csv" required accept=".csv,.txt" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-[#0B2A59] hover:file:bg-slate-200">
                 </div>
                 <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-3">
                     <button type="button" @click="importModalOpen = false" class="h-10 px-4 border border-slate-300 text-xs font-semibold text-slate-700 rounded-xl hover:bg-slate-50">Batal</button>

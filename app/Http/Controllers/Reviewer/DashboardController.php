@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Reviewer;
 
 use App\Http\Controllers\Controller;
+use App\Models\ProposalMonev;
 use App\Models\ProposalReview;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -32,7 +33,10 @@ class DashboardController extends Controller
             'total_penugasan' => $allReviews->count(),
             'menunggu' => $allReviews->where('status_review', 'menunggu')->count(),
             'selesai' => $allReviews->where('status_review', 'selesai')->count(),
-            'monev_antrean' => $allReviews->filter(fn ($r) => $r->proposal && $r->proposal->monev && $r->proposal->monev->status_monev !== 'dinilai')->count(),
+            'monev_antrean' => $allReviews->filter(fn ($r) => $r->proposal
+                && $r->proposal->monev
+                && in_array($r->proposal->monev->status_monev, ProposalMonev::PENDING_ASSESSMENT_STATUSES, true)
+            )->count(),
             'laporan_antrean' => $allReviews->filter(fn ($r) => $r->proposal && $r->proposal->finalReport && $r->proposal->finalReport->status_laporan !== 'diterima')->count(),
         ];
 

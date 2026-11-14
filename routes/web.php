@@ -15,10 +15,14 @@ use App\Http\Controllers\Admin\ResearchProposalController as AdminResearchPropos
 use App\Http\Controllers\Admin\SettingController as AdminSettingController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RoleSwitchController;
 use App\Http\Controllers\Dosen\DashboardController as DosenDashboardController;
 use App\Http\Controllers\Dosen\FinalReportController as DosenFinalReportController;
 use App\Http\Controllers\Dosen\MonevController as DosenMonevController;
+use App\Http\Controllers\Dosen\MonevProgressController as DosenMonevProgressController;
 use App\Http\Controllers\Dosen\ProposalController as DosenProposalController;
+use App\Http\Controllers\Dosen\ProposalProgressController as DosenProposalProgressController;
+use App\Http\Controllers\Dosen\ProposalRevisionController as DosenProposalRevisionController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicCollaborationController;
@@ -26,6 +30,7 @@ use App\Http\Controllers\PublicCommunityServiceCollaborationController;
 use App\Http\Controllers\PublicCommunityServiceController;
 use App\Http\Controllers\PublicCommunityServiceOutputController;
 use App\Http\Controllers\PublicGuidelineController;
+use App\Http\Controllers\PublicJournalController;
 use App\Http\Controllers\PublicOutputController;
 use App\Http\Controllers\PublicResearchController;
 use App\Http\Controllers\Reviewer\DashboardController as ReviewerDashboardController;
@@ -82,6 +87,9 @@ Route::prefix('layanan')->name('layanan.')->group(function () {
     Route::get('/panduan-pedoman/{document}/unduh', [PublicGuidelineController::class, 'download'])->name('panduan-pedoman.unduh');
 });
 
+// Tautan Menu Jurnal (Pengalihan Langsung ke Portal Jurnal OJS PKTJ)
+Route::get('/jurnal', [PublicJournalController::class, 'index'])->name('jurnal');
+
 // Unduh Dokumen Publik
 Route::get('/dokumen/{document}/unduh', [ProfileController::class, 'downloadDocument'])->name('documents.download');
 
@@ -95,7 +103,10 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [LoginController::class, 'login'])->middleware('throttle:15,1')->name('login.post');
 });
 
-Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->name('logout');
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+    Route::match(['GET', 'POST'], '/switch-role/{role}', [RoleSwitchController::class, 'switch'])->name('role.switch');
+});
 
 /*
 |--------------------------------------------------------------------------
@@ -113,6 +124,7 @@ Route::prefix('admin')->middleware(['auth', 'role:admin'])->name('admin.')->grou
         Route::post('{proposal}/assign-reviewer', [AdminResearchProposalController::class, 'assignReviewer'])->name('assign-reviewer');
         Route::patch('{proposal}/update-status', [AdminResearchProposalController::class, 'updateStatus'])->name('update-status');
         Route::post('{proposal}/archive', [AdminResearchProposalController::class, 'archive'])->name('archive');
+        Route::post('{proposal}/restore', [AdminResearchProposalController::class, 'restore'])->name('restore');
     });
 
     // Sub-Menu 2: Modul Pengabdian kepada Masyarakat (Siklus Submission s.d. Archive & Penugasan Reviewer)
@@ -122,6 +134,7 @@ Route::prefix('admin')->middleware(['auth', 'role:admin'])->name('admin.')->grou
         Route::post('{proposal}/assign-reviewer', [AdminCommunityServiceProposalController::class, 'assignReviewer'])->name('assign-reviewer');
         Route::patch('{proposal}/update-status', [AdminCommunityServiceProposalController::class, 'updateStatus'])->name('update-status');
         Route::post('{proposal}/archive', [AdminCommunityServiceProposalController::class, 'archive'])->name('archive');
+        Route::post('{proposal}/restore', [AdminCommunityServiceProposalController::class, 'restore'])->name('restore');
     });
 
     // CMS Berita & Pengumuman
@@ -153,8 +166,9 @@ Route::prefix('admin')->middleware(['auth', 'role:admin'])->name('admin.')->grou
     Route::patch('proposals/{proposal}/status', [AdminProposalController::class, 'updateStatus'])->name('proposals.update-status');
     Route::post('proposals/{proposal}/assign-reviewer', [AdminProposalController::class, 'assignReviewer'])->name('proposals.assign-reviewer');
 
-    // Manajemen Pengguna (Dosen & Reviewer)
+    // Manajemen Pengguna & Pengaturan User & Roles (Admin, Reviewer, Peneliti)
     Route::get('users', [AdminUserController::class, 'index'])->name('users.index');
+    Route::get('settings/users', [AdminUserController::class, 'index'])->name('settings.users');
     Route::post('users', [AdminUserController::class, 'store'])->name('users.store');
     Route::get('users/{user}/edit', [AdminUserController::class, 'edit'])->name('users.edit');
     Route::put('users/{user}', [AdminUserController::class, 'update'])->name('users.update');
@@ -204,10 +218,32 @@ Route::prefix('dosen')->middleware(['auth', 'role:dosen'])->name('dosen.')->grou
     Route::post('proposals/{proposal}/submit', [DosenProposalController::class, 'submit'])->name('proposals.submit');
     Route::post('proposals/{proposal}/revision', [DosenProposalController::class, 'uploadRevision'])->name('proposals.upload-revision');
 
-    // Pemantauan & Evaluasi (Monev - PDF Hal. 10–12)
+    // Review Proposal -> Sub Menu 1: Progres Proposal (PDF Hal. 7-8 & PRD Hal. 12-13)
+    Route::get('review-proposal/progres', [DosenProposalProgressController::class, 'index'])->name('proposals.progress');
+    Route::get('review-proposal/progres/{proposal}', [DosenProposalProgressController::class, 'show'])->name('proposals.progress.show');
+    Route::post('review-proposal/progres/{proposal}/upload-revisi', [DosenProposalProgressController::class, 'uploadRevision'])->name('proposals.progress.upload-revision');
+
+    // Review Proposal -> Sub Menu 2: Revisi Proposal (PDF Hal. 7-8 & PRD Hal. 12-13)
+    Route::get('review-proposal/revisi', [DosenProposalRevisionController::class, 'index'])->name('proposals.revisi.index');
+    Route::get('review-proposal/revisi/{proposal}', [DosenProposalRevisionController::class, 'show'])->name('proposals.revisi.show');
+    Route::post('review-proposal/revisi/{proposal}', [DosenProposalRevisionController::class, 'store'])->name('proposals.revisi.store');
+
+    // Modul 3: Pemantauan dan Evaluasi (Monev - PDF Hal. 7-8 & 12)
+    Route::get('monev', [DosenMonevController::class, 'index'])->name('monev.index');
+    Route::get('monev/{proposal}', [DosenMonevController::class, 'create'])->name('monev.create');
+    Route::post('monev/{proposal}/identitas', [DosenMonevController::class, 'updateIdentitas'])->name('monev.update-identitas');
+    Route::post('monev/{proposal}/laporan', [DosenMonevController::class, 'updateLaporan'])->name('monev.update-laporan');
+    Route::post('monev/{proposal}', [DosenMonevController::class, 'store'])->name('monev.store');
+    Route::get('monev/{proposal}/detail', [DosenMonevController::class, 'show'])->name('monev.show');
+
+    // Kompatibilitas Rute Usulan Monev
     Route::get('proposals/{proposal}/monev', [DosenMonevController::class, 'create'])->name('proposals.monev.create');
     Route::post('proposals/{proposal}/monev', [DosenMonevController::class, 'store'])->name('proposals.monev.store');
     Route::get('proposals/{proposal}/monev/detail', [DosenMonevController::class, 'show'])->name('proposals.monev.show');
+
+    // Modul 4: Review Monev — Submenu Tunggal: 1. Progres Monev
+    Route::get('review-monev/progres', [DosenMonevProgressController::class, 'index'])->name('monev.progress');
+    Route::get('review-monev/progres/{proposal}', [DosenMonevProgressController::class, 'show'])->name('monev.progress.show');
 
     // Pelaporan Akhir Kegiatan (Laporan Akhir - PDF Hal. 13–14)
     Route::get('proposals/{proposal}/laporan-akhir', [DosenFinalReportController::class, 'create'])->name('proposals.final-report.create');

@@ -83,11 +83,14 @@ class LoginController extends Controller
      */
     protected function redirectBasedOnRole($user): RedirectResponse
     {
-        if ($user->isAdmin()) {
+        $activeRole = $user->getActiveRole();
+        $user->setActiveRole($activeRole);
+
+        if ($activeRole === 'admin') {
             return redirect()->intended('/admin/dashboard');
         }
 
-        if ($user->isReviewer()) {
+        if ($activeRole === 'reviewer') {
             return redirect()->intended('/reviewer/dashboard');
         }
 

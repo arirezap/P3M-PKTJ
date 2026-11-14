@@ -22,7 +22,7 @@ class PublicCollaborationController extends Controller
         $prodis = Prodi::where('status_aktif', true)->orderBy('id')->get();
 
         // 2. Query Kerjasama Penelitian
-        $query = Collaboration::with('prodi')
+        $query = Collaboration::with(['prodi', 'proposal.ketua'])
             ->penelitian()
             ->orderByDesc('tahun')
             ->latest('id');
@@ -86,6 +86,7 @@ class PublicCollaborationController extends Controller
         $totalAktif = $allPenelitian->where('status_kerjasama', 'aktif')->count();
         $totalIndustriBumn = $allPenelitian->whereIn('kategori_mitra', ['industri', 'bumn'])->count();
         $totalDokumen = $allPenelitian->filter(fn ($c) => ! empty($c->file_dokumen))->count();
+        $totalAnggaranKerjasama = (float) $allPenelitian->sum('nilai_anggaran');
 
         // 6. Hitung Kategori untuk Filter Tabs / Badges
         $kategoriCounts = [
@@ -109,6 +110,7 @@ class PublicCollaborationController extends Controller
             'totalAktif' => $totalAktif,
             'totalIndustriBumn' => $totalIndustriBumn,
             'totalDokumen' => $totalDokumen,
+            'totalAnggaranKerjasama' => $totalAnggaranKerjasama,
             'kategoriCounts' => $kategoriCounts,
         ]);
     }

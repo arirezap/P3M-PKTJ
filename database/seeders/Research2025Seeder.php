@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Prodi;
 use App\Models\Research;
 use App\Models\User;
+use App\Support\LecturerCanonicalizer;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
@@ -54,61 +55,30 @@ class Research2025Seeder extends Seeder
         Research::where('tahun', 2025)->delete();
         Research::whereNotNull('kode_penelitian')->delete();
 
-        // 2. Kumpulan pemetaan keahlian dosen ketua peneliti
-        $keahlianMap = [
-            'Brasie Pradana' => 'Laboratorium Virtual Reality & Simulasi Transportasi',
-            'Dani F. Brilianti' => 'Rekayasa Perkerasan Jalan & E-Learning Rekayasa Transportasi',
-            'Dwi Wahyu Hidayat' => 'Drainase Jalan, Perkerasan & Volume Lalu Lintas',
-            'Ethys Pranoto' => 'Analisis Tegangan Sasis & Konstruksi Kendaraan Barang',
-            'Setya Wijayanta' => 'Sistem Pendingin Termoelektrik & Reduksi Emisi Kendaraan',
-            'Nurul Fitriani' => 'Perencanaan Transportasi Publik & Kinerja Angkutan Umum',
-            'Yogi Oktopianto' => 'Geometrik Jalan, Skid Resistance & Fasilitas Shelter Angkutan',
-            'Mokhammad Rifqi Tsani' => 'Kendaraan Listrik, Sistem Cerdas & Case Base Reasoning',
-            'Ramadhan Dwi Prasetyo' => 'Logistik Transportasi, Kebijakan Daerah & Regulasi Angkutan',
-            'Aat Eska Fahmadi' => 'Chasis Kendaraan Niaga & Uji Beban Lebih (Over Dimension Overload)',
-            'Moch. Aziz Kurniawan' => 'Diesel Particulate Filter & Termodinamika Mesin Kendaraan',
-            'Frans Tohom' => 'Analisis Daerah Rawan Kecelakaan & Pemodelan Vissim Simpang',
-            'Helmi Wibowo' => 'Computer Vision, Deteksi Citra YOLO & Sensor Kendaraan',
-            'Joko Siswanto' => 'Deep Learning, LSTM-Transformer & Prediksi Kecelakaan Lalu Lintas',
-            'Reza Yoga Anindita' => 'Rute Angkutan Bahan Berbahaya (B3) & Logika Fuzzy',
-            'Ery Muthoriq' => 'Side Slip Tester & Alat Uji Kelaikan Kendaraan',
-            'Rizal Aprianto' => 'Tata Ruang Transportasi, Jalan Tol & Keselamatan Geometrik Simpang',
-            'Anton Budiharjo' => 'Manajemen Angkutan Massal, Terminal Penumpang & Andalalin',
-            'Naomi Srie Kusumastutie' => 'Keselamatan Pengendara Sepeda Motor & Perilaku Pengemudi',
-            'Arief Novianto' => 'Analisis Tabrakan Depan-Belakang & Keparahan Kerusakan Kendaraan',
-            'Muhammad Reza Artha' => 'Inspeksi Keselamatan Jalan & Audit Kelaikan Prasarana',
-        ];
-
-        // 3. Masukkan 56 data penelitian riil dari master Excel P3M PKTJ
+        // 2. Masukkan 56 data penelitian riil dari master Excel P3M PKTJ
         $defaultPasswordHash = Hash::make('password');
         $importedCount = 0;
 
         foreach ($items as $idx => $item) {
-            $ketua = trim($item['ketua_peneliti'] ?? ($item['ketua'] ?? 'Tim Peneliti PKTJ'));
-            $prodiCode = $item['prodi_code'] ?? 'RSTJ';
+            $rawKetua = trim($item['ketua_peneliti'] ?? ($item['ketua'] ?? 'Tim Peneliti PKTJ'));
+            $canonical = LecturerCanonicalizer::resolve($rawKetua);
+
+            $ketua = $canonical ? $canonical['name'] : $rawKetua;
+            $email = $canonical ? $canonical['email'] : Str::slug($ketua, '.').'@pktj.ac.id';
+            $prodiCode = $canonical ? $canonical['prodi'] : ($item['prodi_code'] ?? 'RSTJ');
             $prodi = $prodis->get($prodiCode) ?? $prodis->first();
 
-            // Sinkronkan akun user dosen internal
-            $email = Str::slug($ketua, '.').'@pktj.ac.id';
-            $nidnNip = '06'.str_pad((string) (100000 + $idx + 1), 8, '0', STR_PAD_LEFT);
-
-            $user = User::firstOrCreate(
-                ['email' => $email],
-                [
+            $user = User::where('email', $email)->first();
+            if (! $user) {
+                $user = User::create([
                     'name' => $ketua,
+                    'email' => $email,
                     'password' => $defaultPasswordHash,
                     'role' => 'dosen',
                     'roles' => ['dosen'],
                     'prodi_id' => $prodi?->id,
-                    'nidn_nip' => $nidnNip,
-                    'keahlian' => $keahlianMap[$ketua] ?? 'Keselamatan Transportasi Jalan & Rekayasa Vokasi',
-                    'status_aktif' => true,
-                ]
-            );
-
-            if ($user->prodi_id !== $prodi?->id || ! $user->status_aktif) {
-                $user->update([
-                    'prodi_id' => $prodi?->id,
+                    'nidn_nip' => $canonical['nidn'] ?? '06'.str_pad((string) (100000 + $idx + 1), 8, '0', STR_PAD_LEFT),
+                    'keahlian' => $canonical['keahlian'] ?? 'Keselamatan Transportasi Jalan & Rekayasa Vokasi',
                     'status_aktif' => true,
                 ]);
             }
@@ -139,14 +109,18 @@ class Research2025Seeder extends Seeder
             $importedCount++;
         }
 
-        $this->command?->info("Sukses menyinkronkan {$importedCount} data kegiatan penelitian riil dari master Excel.");
+        $this->command?->info("Berhasil mengimpor {$importedCount} data penelitian master riil P3M PKTJ.");
     }
 
-    private function normalizeString(string $str): string
+    /**
+     * Helper normalisasi string untuk pencocokan judul.
+     */
+    private function normalizeString(?string $str): string
     {
-        $cleaned = preg_replace('/[^a-zA-Z0-9\s]/', '', strtolower($str));
-        $cleaned = str_replace('metode', '', (string) $cleaned);
+        if (! $str) {
+            return '';
+        }
 
-        return trim(preg_replace('/\s+/', ' ', (string) $cleaned));
+        return strtolower(trim(preg_replace('/[^a-zA-Z0-9]/', '', $str)));
     }
 }

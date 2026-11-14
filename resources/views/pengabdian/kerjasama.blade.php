@@ -20,9 +20,6 @@
             </nav>
 
             <div class="space-y-3 max-w-4xl">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-blue-950/60 border border-yellow-500/30 text-yellow-400 text-xs font-semibold leading-4">
-                    <span>Sinergi & Kemitraan Pengabdian Masyarakat</span>
-                </div>
                 <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-8 sm:leading-10">
                     Kerjasama Pengabdian kepada Masyarakat
                 </h1>
@@ -36,22 +33,22 @@
                 <div class="bg-white/10 backdrop-blur-xs border border-white/10 rounded-xl p-4 space-y-1">
                     <span class="text-xs text-slate-300 font-medium leading-4 block">Total Kemitraan PkM</span>
                     <div class="text-2xl sm:text-3xl font-extrabold text-white leading-8">{{ $totalKerjasama }}</div>
-                    <span class="text-[11px] text-yellow-400 font-medium leading-3 block">Pengabdian Terpadu</span>
+                    <span class="text-xs text-yellow-400 font-medium leading-4 block">Pengabdian Terpadu</span>
                 </div>
                 <div class="bg-white/10 backdrop-blur-xs border border-white/10 rounded-xl p-4 space-y-1">
                     <span class="text-xs text-slate-300 font-medium leading-4 block">Kerjasama Aktif</span>
                     <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400 leading-8">{{ $totalAktif }}</div>
-                    <span class="text-[11px] text-slate-300 font-medium leading-3 block">Program Berjalan</span>
+                    <span class="text-xs text-slate-300 font-medium leading-4 block">Program Berjalan</span>
                 </div>
                 <div class="bg-white/10 backdrop-blur-xs border border-white/10 rounded-xl p-4 space-y-1">
                     <span class="text-xs text-slate-300 font-medium leading-4 block">Pemerintah & BUMN</span>
                     <div class="text-2xl sm:text-3xl font-extrabold text-yellow-400 leading-8">{{ $totalPemerintahBumn }}</div>
-                    <span class="text-[11px] text-slate-300 font-medium leading-3 block">Mitra Sektor Publik</span>
+                    <span class="text-xs text-slate-300 font-medium leading-4 block">Mitra Sektor Publik</span>
                 </div>
                 <div class="bg-white/10 backdrop-blur-xs border border-white/10 rounded-xl p-4 space-y-1">
-                    <span class="text-xs text-slate-300 font-medium leading-4 block">Dokumen Legalitas</span>
-                    <div class="text-2xl sm:text-3xl font-extrabold text-white leading-8">{{ $totalDokumen }}</div>
-                    <span class="text-[11px] text-slate-300 font-medium leading-3 block">Berkas MoU / PKS Sah</span>
+                    <span class="text-xs text-slate-300 font-medium leading-4 block">Komitmen Pendanaan PkM</span>
+                    <div class="text-lg sm:text-2xl font-extrabold text-white leading-8">Rp {{ number_format($totalNilaiAnggaran, 0, ',', '.') }}</div>
+                    <span class="text-xs text-yellow-400 font-medium leading-4 block">{{ $totalDokumen }} Berkas MoU / PKS Sah</span>
                 </div>
             </div>
 
@@ -74,7 +71,7 @@
                                value="{{ request('q') }}" 
                                placeholder="Cari nama mitra, topik kerjasama, atau no. MoU/PKS..." 
                                class="w-full h-11 pl-10 pr-4 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0B2A59] focus:bg-white transition-colors leading-5">
-                        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-4 top-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                         </svg>
                     </div>
@@ -117,52 +114,52 @@
                         <span class="text-xs font-semibold text-slate-500 mr-1 leading-4">Kategori Mitra:</span>
                         
                         <a href="{{ route('pengabdian.kerjasama', array_merge(request()->query(), ['kategori' => 'semua'])) }}" 
-                           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors {{ $selectedKategori === 'semua' ? 'bg-[#0B2A59] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
+                           class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors {{ $selectedKategori === 'semua' ? 'bg-[#0B2A59] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
                             <span>Semua Kategori</span>
-                            <span class="text-[10px] px-1.5 py-0.2 rounded-full {{ $selectedKategori === 'semua' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600' }}">{{ $kategoriCounts['semua'] }}</span>
+                            <span class="text-xs px-2 py-1 rounded-full {{ $selectedKategori === 'semua' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600' }}">{{ $kategoriCounts['semua'] }}</span>
                         </a>
 
                         <a href="{{ route('pengabdian.kerjasama', array_merge(request()->query(), ['kategori' => 'pemerintah'])) }}" 
-                           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors {{ $selectedKategori === 'pemerintah' ? 'bg-[#0B2A59] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
+                           class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors {{ $selectedKategori === 'pemerintah' ? 'bg-[#0B2A59] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
                             <span>Pemerintah</span>
-                            <span class="text-[10px] px-1.5 py-0.2 rounded-full {{ $selectedKategori === 'pemerintah' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600' }}">{{ $kategoriCounts['pemerintah'] }}</span>
+                            <span class="text-xs px-2 py-1 rounded-full {{ $selectedKategori === 'pemerintah' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600' }}">{{ $kategoriCounts['pemerintah'] }}</span>
                         </a>
 
                         <a href="{{ route('pengabdian.kerjasama', array_merge(request()->query(), ['kategori' => 'bumn'])) }}" 
-                           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors {{ $selectedKategori === 'bumn' ? 'bg-[#0B2A59] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
+                           class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors {{ $selectedKategori === 'bumn' ? 'bg-[#0B2A59] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
                             <span>BUMN / BUMD</span>
-                            <span class="text-[10px] px-1.5 py-0.2 rounded-full {{ $selectedKategori === 'bumn' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600' }}">{{ $kategoriCounts['bumn'] }}</span>
+                            <span class="text-xs px-2 py-1 rounded-full {{ $selectedKategori === 'bumn' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600' }}">{{ $kategoriCounts['bumn'] }}</span>
                         </a>
 
                         <a href="{{ route('pengabdian.kerjasama', array_merge(request()->query(), ['kategori' => 'industri'])) }}" 
-                           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors {{ $selectedKategori === 'industri' ? 'bg-[#0B2A59] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
+                           class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors {{ $selectedKategori === 'industri' ? 'bg-[#0B2A59] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
                             <span>Industri & Bengkel</span>
-                            <span class="text-[10px] px-1.5 py-0.2 rounded-full {{ $selectedKategori === 'industri' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600' }}">{{ $kategoriCounts['industri'] }}</span>
+                            <span class="text-xs px-2 py-1 rounded-full {{ $selectedKategori === 'industri' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600' }}">{{ $kategoriCounts['industri'] }}</span>
                         </a>
 
                         <a href="{{ route('pengabdian.kerjasama', array_merge(request()->query(), ['kategori' => 'perguruan_tinggi'])) }}" 
-                           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors {{ $selectedKategori === 'perguruan_tinggi' ? 'bg-[#0B2A59] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
+                           class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors {{ $selectedKategori === 'perguruan_tinggi' ? 'bg-[#0B2A59] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
                             <span>Perguruan Tinggi</span>
-                            <span class="text-[10px] px-1.5 py-0.2 rounded-full {{ $selectedKategori === 'perguruan_tinggi' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600' }}">{{ $kategoriCounts['perguruan_tinggi'] }}</span>
+                            <span class="text-xs px-2 py-1 rounded-full {{ $selectedKategori === 'perguruan_tinggi' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600' }}">{{ $kategoriCounts['perguruan_tinggi'] }}</span>
                         </a>
 
                         <a href="{{ route('pengabdian.kerjasama', array_merge(request()->query(), ['kategori' => 'lainnya'])) }}" 
-                           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors {{ $selectedKategori === 'lainnya' ? 'bg-[#0B2A59] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
+                           class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors {{ $selectedKategori === 'lainnya' ? 'bg-[#0B2A59] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
                             <span>Komunitas & Desa Binaan</span>
-                            <span class="text-[10px] px-1.5 py-0.2 rounded-full {{ $selectedKategori === 'lainnya' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600' }}">{{ $kategoriCounts['lainnya'] }}</span>
+                            <span class="text-xs px-2 py-1 rounded-full {{ $selectedKategori === 'lainnya' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600' }}">{{ $kategoriCounts['lainnya'] }}</span>
                         </a>
                     </div>
 
                     <!-- Navigasi Tab Tahun -->
-                    <div class="flex items-center gap-1.5 flex-wrap">
+                    <div class="flex items-center gap-2 flex-wrap">
                         <span class="text-xs font-semibold text-slate-500 mr-1 leading-4">Tahun:</span>
                         <a href="{{ route('pengabdian.kerjasama', array_merge(request()->query(), ['tahun' => 'semua'])) }}" 
-                           class="px-2.5 py-1 rounded text-xs font-semibold transition-colors {{ $selectedYear === 'semua' ? 'bg-[#0B2A59] text-white font-bold' : 'text-slate-600 hover:bg-slate-100' }}">
+                           class="px-3 py-1 rounded text-xs font-semibold transition-colors {{ $selectedYear === 'semua' ? 'bg-[#0B2A59] text-white font-bold' : 'text-slate-600 hover:bg-slate-100' }}">
                             Semua
                         </a>
                         @foreach ($availableYears as $yr)
                             <a href="{{ route('pengabdian.kerjasama', array_merge(request()->query(), ['tahun' => $yr])) }}" 
-                               class="px-2.5 py-1 rounded text-xs font-semibold transition-colors {{ $selectedYear == $yr ? 'bg-[#0B2A59] text-white font-bold' : 'text-slate-600 hover:bg-slate-100' }}">
+                               class="px-3 py-1 rounded text-xs font-semibold transition-colors {{ $selectedYear == $yr ? 'bg-[#0B2A59] text-white font-bold' : 'text-slate-600 hover:bg-slate-100' }}">
                                 {{ $yr }}
                             </a>
                         @endforeach
@@ -206,7 +203,7 @@
                     <!-- Header Kelompok Tahun -->
                     <div class="flex items-center justify-between border-b-2 border-slate-200 pb-3">
                         <div class="flex items-center gap-3">
-                            <span class="inline-flex items-center justify-center h-9 px-3.5 rounded-lg bg-[#0B2A59] text-white text-base font-bold tracking-tight">
+                            <span class="inline-flex items-center justify-center h-9 px-4 rounded-lg bg-[#0B2A59] text-white text-base font-bold tracking-tight">
                                 Tahun {{ $tahun }}
                             </span>
                             <h2 class="text-lg sm:text-xl font-bold text-slate-900 leading-7">
@@ -228,7 +225,7 @@
                                     <!-- Badge Header: Kategori Mitra & Status Kerjasama -->
                                     <div class="flex items-center justify-between gap-2 flex-wrap">
                                         <div class="flex items-center gap-2">
-                                            <span class="px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider
+                                            <span class="px-3 py-1 rounded text-xs font-bold uppercase tracking-wider
                                                 @if ($collab->kategori_mitra === 'pemerintah') bg-blue-100 text-blue-900
                                                 @elseif ($collab->kategori_mitra === 'bumn') bg-amber-100 text-amber-900
                                                 @elseif ($collab->kategori_mitra === 'industri') bg-emerald-100 text-emerald-900
@@ -237,15 +234,21 @@
                                             </span>
 
                                             @if ($collab->prodi)
-                                                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-slate-100 text-slate-700">
+                                                <span class="px-2 py-1 rounded text-xs font-bold bg-slate-100 text-slate-700">
                                                     {{ $collab->prodi->jenjang }} {{ $collab->prodi->kode_prodi }}
+                                                </span>
+                                            @endif
+
+                                            @if ($collab->proposal)
+                                                <span class="px-2 py-1 rounded text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                                                    SIM P3M: {{ $collab->proposal->kode_usulan }}
                                                 </span>
                                             @endif
                                         </div>
 
-                                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold flex items-center gap-1.5
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-2
                                             {{ $collab->status_kerjasama === 'aktif' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-600' }}">
-                                            <span class="w-1.5 h-1.5 rounded-full {{ $collab->status_kerjasama === 'aktif' ? 'bg-emerald-500' : 'bg-slate-400' }}"></span>
+                                            <span class="w-2 h-2 rounded-full {{ $collab->status_kerjasama === 'aktif' ? 'bg-emerald-500' : 'bg-slate-400' }}"></span>
                                             <span>{{ $collab->status_kerjasama === 'aktif' ? 'Kerjasama Aktif' : 'Selesai' }}</span>
                                         </span>
                                     </div>
@@ -270,7 +273,7 @@
                                     @endif
 
                                     <!-- Data Pendukung: Nomor MoU & Periode Pelaksanaan -->
-                                    <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 space-y-1.5 text-xs">
+                                    <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 space-y-2 text-xs">
                                         <div class="flex items-start justify-between gap-2">
                                             <span class="text-slate-500 font-medium">Nomor Perjanjian:</span>
                                             <span class="font-bold text-slate-800 text-right">{{ $collab->nomor_mou_pks ?? 'Dalam Proses Penomoran' }}</span>
@@ -288,6 +291,16 @@
                                                 <span class="text-slate-700 font-medium text-right">Tahun Anggaran {{ $collab->tahun }}</span>
                                             </div>
                                         @endif
+                                        <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200">
+                                            <span class="text-slate-500 font-medium">Komitmen Pendanaan:</span>
+                                            <span class="font-bold text-[#0B2A59] text-right">
+                                                @if ($collab->nilai_anggaran > 0)
+                                                    Rp {{ number_format($collab->nilai_anggaran, 0, ',', '.') }}
+                                                @else
+                                                    In-Kind / Fasilitasi Lapangan
+                                                @endif
+                                            </span>
+                                        </div>
                                     </div>
 
                                 </div>
@@ -296,7 +309,7 @@
                                 <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                                     <button type="button"
                                             @click="activeCollab = {{ json_encode($collab) }}; detailModalOpen = true"
-                                            class="inline-flex items-center gap-1.5 h-11 px-3.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-[#0B2A59] hover:bg-slate-100 transition-colors leading-4">
+                                            class="inline-flex items-center gap-2 h-11 px-4 rounded-lg text-xs font-semibold text-slate-700 hover:text-[#0B2A59] hover:bg-slate-100 transition-colors leading-4">
                                         <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -306,14 +319,14 @@
 
                                     @if ($collab->file_dokumen)
                                         <a href="{{ route('pengabdian.kerjasama.unduh', $collab->id) }}" 
-                                           class="inline-flex items-center gap-1.5 h-11 px-4 rounded-lg text-xs font-semibold text-[#0B2A59] bg-blue-50 hover:bg-[#0B2A59] hover:text-white border border-blue-200 transition-colors leading-4">
+                                           class="inline-flex items-center gap-2 h-11 px-4 rounded-lg text-xs font-semibold text-[#0B2A59] bg-blue-50 hover:bg-[#0B2A59] hover:text-white border border-blue-200 transition-colors leading-4">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                                             </svg>
                                             <span>Unduh Dokumen MoU / PKS</span>
                                         </a>
                                     @else
-                                        <span class="inline-flex items-center gap-1.5 h-11 px-3 text-xs text-slate-400 bg-slate-100 rounded-lg cursor-not-allowed leading-4">
+                                        <span class="inline-flex items-center gap-2 h-11 px-3 text-xs text-slate-400 bg-slate-100 rounded-lg cursor-not-allowed leading-4">
                                             <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
                                             </svg>
@@ -391,21 +404,31 @@
                             <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-3">
                                 <div class="grid grid-cols-2 gap-3">
                                     <div>
-                                        <span class="text-slate-500 block leading-3 text-[11px]">Nomor Dokumen Perjanjian (MoU/PKS)</span>
-                                        <span class="font-bold text-slate-900 leading-4 block mt-0.5" x-text="activeCollab.nomor_mou_pks || '-'"></span>
+                                        <span class="text-slate-500 block leading-4 text-xs">Nomor Dokumen Perjanjian (MoU/PKS)</span>
+                                        <span class="font-bold text-slate-900 leading-4 block mt-1" x-text="activeCollab.nomor_mou_pks || '-'"></span>
                                     </div>
                                     <div>
-                                        <span class="text-slate-500 block leading-3 text-[11px]">Tahun Pelaksanaan</span>
-                                        <span class="font-bold text-slate-900 leading-4 block mt-0.5" x-text="'Tahun Anggaran ' + activeCollab.tahun"></span>
+                                        <span class="text-slate-500 block leading-4 text-xs">Tahun Pelaksanaan</span>
+                                        <span class="font-bold text-slate-900 leading-4 block mt-1" x-text="'Tahun Anggaran ' + activeCollab.tahun"></span>
                                     </div>
                                     <div>
-                                        <span class="text-slate-500 block leading-3 text-[11px]">Status Kemitraan</span>
-                                        <span class="font-bold leading-4 block mt-0.5" :class="activeCollab.status_kerjasama === 'aktif' ? 'text-emerald-700' : 'text-slate-600'" x-text="activeCollab.status_kerjasama === 'aktif' ? 'Kerjasama Aktif Berjalan' : 'Selesai / Terarsip'"></span>
+                                        <span class="text-slate-500 block leading-4 text-xs">Status Kemitraan</span>
+                                        <span class="font-bold leading-4 block mt-1" :class="activeCollab.status_kerjasama === 'aktif' ? 'text-emerald-700' : 'text-slate-600'" x-text="activeCollab.status_kerjasama === 'aktif' ? 'Kerjasama Aktif Berjalan' : 'Selesai / Terarsip'"></span>
                                     </div>
                                     <div>
-                                        <span class="text-slate-500 block leading-3 text-[11px]">Klasifikasi Program</span>
-                                        <span class="font-bold text-slate-900 leading-4 block mt-0.5" x-text="activeCollab.jenis_kegiatan === 'keduanya' ? 'Riset & Pengabdian' : 'Pengabdian kepada Masyarakat'"></span>
+                                        <span class="text-slate-500 block leading-4 text-xs">Klasifikasi Program</span>
+                                        <span class="font-bold text-slate-900 leading-4 block mt-1" x-text="activeCollab.jenis_kegiatan === 'keduanya' ? 'Riset & Pengabdian' : 'Pengabdian kepada Masyarakat'"></span>
                                     </div>
+                                    <div class="col-span-2 pt-2 border-t border-slate-200">
+                                        <span class="text-slate-500 block leading-4 text-xs">Komitmen Pendanaan Mitra</span>
+                                        <span class="font-bold text-slate-900 leading-4 block mt-1" x-text="activeCollab.nilai_anggaran > 0 ? 'Rp ' + Number(activeCollab.nilai_anggaran).toLocaleString('id-ID') : 'In-Kind / Fasilitasi Lapangan'"></span>
+                                    </div>
+                                    <template x-if="activeCollab.proposal">
+                                        <div class="col-span-2 pt-2 border-t border-slate-200">
+                                            <span class="text-slate-500 block leading-4 text-xs">Kaitan Usulan Terverifikasi SIM P3M</span>
+                                            <span class="font-bold text-indigo-900 leading-4 block mt-1" x-text="activeCollab.proposal.kode_usulan + ' - ' + activeCollab.proposal.judul"></span>
+                                        </div>
+                                    </template>
                                 </div>
                             </div>
 
@@ -413,13 +436,13 @@
 
                         <!-- Footer Modal -->
                         <div class="bg-slate-100 p-4 flex items-center justify-between gap-3 border-t border-slate-200">
-                            <span class="text-[11px] text-slate-500 leading-4">P3M PKTJ Tegal</span>
+                            <span class="text-xs text-slate-500 leading-4">P3M PKTJ Tegal</span>
                             <div class="flex items-center gap-2">
                                 <button type="button" @click="detailModalOpen = false" class="h-10 px-4 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">
                                     Tutup
                                 </button>
                                 <template x-if="activeCollab.file_dokumen">
-                                    <a :href="'/pengabdian/kerjasama/' + activeCollab.id + '/unduh'" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg bg-[#0B2A59] hover:bg-blue-900 text-white text-xs font-semibold shadow-xs">
+                                    <a :href="'/pengabdian/kerjasama/' + activeCollab.id + '/unduh'" class="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-[#0B2A59] hover:bg-blue-900 text-white text-xs font-semibold shadow-xs">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                                         </svg>
@@ -439,7 +462,7 @@
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
         <div class="bg-gradient-to-r from-[#0B2A59] to-blue-900 rounded-2xl p-6 sm:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6 border border-yellow-500/30">
             <div class="space-y-2 max-w-2xl">
-                <div class="inline-flex items-center gap-1.5 text-yellow-400 text-xs font-bold uppercase tracking-wider">
+                <div class="inline-flex items-center gap-2 text-yellow-400 text-xs font-bold uppercase tracking-wider">
                     <span>Inisiasi Kerjasama Pengabdian Baru</span>
                 </div>
                 <h3 class="text-xl sm:text-2xl font-bold leading-7">

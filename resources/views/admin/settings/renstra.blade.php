@@ -44,20 +44,10 @@
             <div class="border-b border-slate-100 pb-4">
                 <span class="text-xs font-bold uppercase tracking-wider text-yellow-600 leading-4">Bagian 1</span>
                 <h2 class="text-lg font-bold text-[#0B2A59] leading-6">Identitas & Narasi Pengantar</h2>
-                <p class="text-xs text-slate-500 mt-1 leading-4">Kustomisasi badge, judul utama, deskripsi pengantar, dan konten HTML tambahan.</p>
+                <p class="text-xs text-slate-500 mt-1 leading-4">Kustomisasi judul utama, deskripsi pengantar, dan konten HTML tambahan.</p>
             </div>
 
             <div class="space-y-4">
-                <div>
-                    <label for="renstra_badge" class="block text-xs font-semibold text-slate-700 mb-2 leading-4">
-                        Label Lencana (Badge)
-                    </label>
-                    <input type="text" id="renstra_badge" name="renstra_badge" value="{{ old('renstra_badge', $settings['renstra_badge'] ?? '') }}"
-                           placeholder="Contoh: Arah Kebijakan Kelembagaan 2026 - 2031"
-                           class="w-full h-11 px-4 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] leading-5">
-                    @error('renstra_badge') <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span> @enderror
-                </div>
-
                 <div>
                     <label for="renstra_title" class="block text-xs font-semibold text-slate-700 mb-2 leading-4">
                         Judul Utama Halaman <span class="text-rose-500">*</span>

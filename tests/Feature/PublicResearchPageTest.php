@@ -216,4 +216,52 @@ class PublicResearchPageTest extends TestCase
         $this->assertDatabaseMissing('researches', ['id' => $updatedResearch->id]);
         Storage::disk('public')->assertMissing($updatedResearch->berkas_laporan);
     }
+
+    public function test_kegiatan_penelitian_fulfills_stakeholder_requirements_from_excel(): void
+    {
+        $response = $this->get(route('riset.penelitian'));
+        $response->assertStatus(200);
+
+        // 1. Dokumen Excel Row 10: "Daftar kegiatan bidang penelitian beserta data pendukungnya berdasarkan sumber dana, tersusun per tahun."
+        // Verifikasi 5 Tab Sumber Dana dengan count badge
+        $response->assertSee('Semua Sumber Dana');
+        $response->assertSee('DIPA PKTJ / Kemenhub');
+        $response->assertSee('Kemdiktisaintek / Nasional');
+        $response->assertSee('Mitra Industri / Eksternal');
+        $response->assertSee('Mandiri / Swadana');
+
+        // Verifikasi blok tersusun per tahun
+        $latestYear = Research::max('tahun');
+        $response->assertSee('Tahun Anggaran '.$latestYear);
+        $response->assertSee('Total Alokasi:');
+
+        // Verifikasi data pendukung (Detail modal & Unduh berkas)
+        $response->assertSee('Detail');
+        $response->assertSee('openDetail', false);
+        $response->assertSee('Abstrak / Ringkasan Penelitian:');
+        $response->assertSee('Target Luaran Penelitian:');
+
+        // 2. Pemenuhan Excel: "terdapat tampilan statistik grafik dan tabel yang bisa difilter per prodi dan per tahun"
+        // Verifikasi kanvas grafik interaktif
+        $response->assertSee('id="researchTrendChart"', false);
+        $response->assertSee('id="prodiDistributionChart"', false);
+        $response->assertSee('Tren Kuantitas Riset per Sumber Pendanaan');
+        $response->assertSee('Proporsi 3 Program Studi');
+
+        // Verifikasi form filter prodi dan tahun
+        $response->assertSee('name="prodi"', false);
+        $response->assertSee('name="tahun"', false);
+        $response->assertSee('name="q"', false);
+        $response->assertSee('Semua Program Studi');
+        $response->assertSee('Semua Tahun');
+
+        // Verifikasi 3 prodi PKTJ
+        $response->assertSee('D4 RSTJ');
+        $response->assertSee('D4 TRO');
+        $response->assertSee('D3 TO');
+
+        // Verifikasi Zero-Resmi dan Zero-Emoji
+        $html = $response->getContent();
+        $this->assertStringNotContainsStringIgnoringCase('resmi', $html);
+    }
 }

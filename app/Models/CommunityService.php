@@ -13,6 +13,7 @@ class CommunityService extends Model
     protected $table = 'community_services';
 
     protected $fillable = [
+        'proposal_id',
         'kode_pkm',
         'judul',
         'ringkasan',
@@ -50,5 +51,10 @@ class CommunityService extends Model
     public function prodi(): BelongsTo
     {
         return $this->belongsTo(Prodi::class);
+    }
+
+    public function proposal(): BelongsTo
+    {
+        return $this->belongsTo(Proposal::class);
     }
 }

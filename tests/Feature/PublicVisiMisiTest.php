@@ -62,7 +62,6 @@ class PublicVisiMisiTest extends TestCase
         $admin = User::where('role', 'admin')->first();
 
         $updateResponse = $this->actingAs($admin)->put(route('admin.settings.visi-misi.update'), [
-            'visi_badge' => 'Arah Haluan Riset & Pengabdian PKTJ 2026 - 2031',
             'page_title' => 'Visi, Misi & Tujuan P3M Kustom',
             'page_lead' => 'Landasan strategis pelaksanaan riset terapan dan pengabdian vokasi kustom.',
             'visi_title' => 'Visi Unggulan Riset Vokasi Keselamatan Transportasi 2031',

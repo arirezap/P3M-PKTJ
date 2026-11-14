@@ -15,6 +15,7 @@ class CommunityServiceOutput extends Model
     protected $fillable = [
         'kategori',
         'judul',
+        'proposal_id',
         'community_service_id',
         'prodi_id',
         'user_id',
@@ -42,5 +43,10 @@ class CommunityServiceOutput extends Model
     public function communityService(): BelongsTo
     {
         return $this->belongsTo(CommunityService::class);
+    }
+
+    public function proposal(): BelongsTo
+    {
+        return $this->belongsTo(Proposal::class);
     }
 }

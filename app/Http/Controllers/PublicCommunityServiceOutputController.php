@@ -22,7 +22,7 @@ class PublicCommunityServiceOutputController extends Controller
         $prodis = Prodi::where('status_aktif', true)->orderBy('id')->get();
 
         // 2. Query Utama Luaran Pengabdian
-        $query = CommunityServiceOutput::with(['prodi', 'communityService'])->orderByDesc('tahun')->latest('id');
+        $query = CommunityServiceOutput::with(['prodi', 'communityService', 'proposal'])->orderByDesc('tahun')->latest('id');
 
         // Filter Tab Kategori Luaran
         $activeTab = $request->query('kategori', 'semua');

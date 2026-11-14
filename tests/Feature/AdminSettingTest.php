@@ -35,7 +35,6 @@ class AdminSettingTest extends TestCase
         $admin = User::where('role', 'admin')->first();
 
         $response = $this->actingAs($admin)->put(route('admin.settings.profile.update'), [
-            'hero_badge' => 'Pusat Riset Unggulan Keselamatan Jalan',
             'hero_title' => 'Inovasi Riset Berkelanjutan Transportasi Vokasi',
             'about_title' => 'Profil Lengkap Lembaga P3M PKTJ',
             'about_lead' => 'Narasi baru pengantar unit P3M PKTJ.',
@@ -44,7 +43,6 @@ class AdminSettingTest extends TestCase
             'video_profile_title' => 'Video Riset Inovasi PKTJ Terbaru 2026',
             'video_profile_desc' => 'Dokumentasi riset keselamatan terapan oleh civitas akademika PKTJ.',
             'video_profile_active' => '1',
-            'news_badge' => 'Kabar & Diseminasi Terbaru',
             'news_title' => 'Warta Terkini Civitas Akademika PKTJ',
             'news_desc' => 'Informasi terhangat seputar hibah dan publikasi ilmiah.',
         ]);
@@ -70,13 +68,11 @@ class AdminSettingTest extends TestCase
         // Verifikasi homepage langsung menampilkan seluruh data baru dari CMS
         $homeResponse = $this->get('/');
         $homeResponse->assertStatus(200);
-        $homeResponse->assertSee('Pusat Riset Unggulan Keselamatan Jalan');
         $homeResponse->assertSee('Inovasi Riset Berkelanjutan Transportasi Vokasi');
         $homeResponse->assertSee('Profil Lengkap Lembaga P3M PKTJ');
         $homeResponse->assertSee('Narasi baru pengantar unit P3M PKTJ.');
         $homeResponse->assertSee('Video Riset Inovasi PKTJ Terbaru 2026');
         $homeResponse->assertSee('https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ', false);
-        $homeResponse->assertSee('Kabar & Diseminasi Terbaru');
         $homeResponse->assertSee('Warta Terkini Civitas Akademika PKTJ');
     }
 
@@ -129,6 +125,7 @@ class AdminSettingTest extends TestCase
             'footer_brand_subtitle' => 'Politeknik Keselamatan Transportasi Jalan',
             'footer_about_text' => 'Unit pengelola riset keselamatan transportasi darat dan inovasi vokasi terdepan di Indonesia.',
             'footer_address' => 'Jl. Semeru No. 3 Tegal Jawa Tengah 52125 Gedung A Lt. 2',
+            'footer_address_2' => 'Kampus 2: Jl. Abdul Syukur No. 17 Margadana Tegal',
             'footer_email' => 'layanan.p3m@pktj.ac.id',
             'footer_phone' => '(0283) 351508 / 0811-2233-4455',
             'footer_nav_title' => 'Menu Utama Portal',
@@ -164,6 +161,10 @@ class AdminSettingTest extends TestCase
             'key' => 'footer_email',
             'value' => 'layanan.p3m@pktj.ac.id',
         ]);
+        $this->assertDatabaseHas('settings', [
+            'key' => 'footer_address_2',
+            'value' => 'Kampus 2: Jl. Abdul Syukur No. 17 Margadana Tegal',
+        ]);
 
         // Verifikasi halaman publik tamu langsung memuat data kustom navbar & footer
         $this->post(route('logout'));
@@ -182,6 +183,7 @@ class AdminSettingTest extends TestCase
         $homeResponse->assertSee('Portal BPSDMP');
         $homeResponse->assertSee('Masuk Portal SIM');
         $homeResponse->assertSee('layanan.p3m@pktj.ac.id');
+        $homeResponse->assertSee('Kampus 2: Jl. Abdul Syukur No. 17 Margadana Tegal');
         $homeResponse->assertSee('Pranala Luar Lembaga');
         $homeResponse->assertSee('Mitra Industri Transportasi');
         $homeResponse->assertSee('Badan Pengembangan SDM Perhubungan');
@@ -217,7 +219,6 @@ class AdminSettingTest extends TestCase
         $pdfPengabdian = UploadedFile::fake()->create('renstra_pengabdian_baru.pdf', 1024, 'application/pdf');
 
         $response = $this->actingAs($admin)->put(route('admin.settings.renstra.update'), [
-            'renstra_badge' => 'Kebijakan Riset & PKM PKTJ 2026-2031',
             'renstra_title' => 'Rencana Strategis Mandiri Berkelanjutan',
             'renstra_lead' => 'Dokumen panduan arah kebijakan riset dan pengabdian terpadu.',
             'renstra_custom_html' => '<div class="alert-info">Maklumat Rencana Strategis PKTJ Terpadu</div>',
@@ -236,7 +237,6 @@ class AdminSettingTest extends TestCase
         // Verifikasi halaman publik langsung memuat judul dan HTML kustom dari CMS
         $publicResponse = $this->get(route('profil.rencana-strategis'));
         $publicResponse->assertStatus(200);
-        $publicResponse->assertSee('Kebijakan Riset & PKM PKTJ 2026-2031');
         $publicResponse->assertSee('Rencana Strategis Mandiri Berkelanjutan');
         $publicResponse->assertSee('Dokumen panduan arah kebijakan riset dan pengabdian terpadu.');
         $publicResponse->assertSee('Maklumat Rencana Strategis PKTJ Terpadu', false);
@@ -270,7 +270,6 @@ class AdminSettingTest extends TestCase
         $pdfRoadmap = UploadedFile::fake()->create('roadmap_baru.pdf', 1024, 'application/pdf');
 
         $response = $this->actingAs($admin)->put(route('admin.settings.roadmap.update'), [
-            'roadmap_badge' => 'Peta Jalan Riset Unggulan PKTJ',
             'roadmap_title' => 'Roadmap Riset Keselamatan Jalan 2026-2031',
             'roadmap_lead' => 'Haluan riset terpadu sivitas akademika PKTJ.',
             'roadmap_custom_html' => '<div class="alert-info">Maklumat Roadmap Riset PKTJ</div>',
@@ -288,7 +287,6 @@ class AdminSettingTest extends TestCase
         // Verifikasi halaman publik langsung memuat judul dan HTML kustom dari CMS
         $publicResponse = $this->get(route('profil.roadmap-penelitian'));
         $publicResponse->assertStatus(200);
-        $publicResponse->assertSee('Peta Jalan Riset Unggulan PKTJ');
         $publicResponse->assertSee('Roadmap Riset Keselamatan Jalan 2026-2031');
         $publicResponse->assertSee('Haluan riset terpadu sivitas akademika PKTJ.');
         $publicResponse->assertSee('Maklumat Roadmap Riset PKTJ', false);

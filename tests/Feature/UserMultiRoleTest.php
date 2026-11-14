@@ -51,11 +51,25 @@ class UserMultiRoleTest extends TestCase
         $response = $this->actingAs($this->admin)->get(route('admin.users.index'));
 
         $response->assertStatus(200);
-        $response->assertSee('Manajemen Akun Dosen & Reviewer', false);
+        $response->assertSee('Pengaturan User &amp; Roles (Peran Pengguna)', false);
         $response->assertSee('Semua Pengguna');
-        $response->assertSee('Admin');
-        $response->assertSee('Reviewer');
-        $response->assertSee('Peneliti');
+        $response->assertSee('1. Admin');
+        $response->assertSee('2. Reviewer');
+        $response->assertSee('3. Peneliti');
+        $response->assertSee('Email / Nama Pengguna');
+        $response->assertSee('Penetapan Roles (Multi-Role)');
+        $response->assertSee('Simpan');
+    }
+
+    public function test_admin_can_access_user_management_via_settings_alias_route(): void
+    {
+        $response = $this->actingAs($this->admin)->get(route('admin.settings.users'));
+
+        $response->assertStatus(200);
+        $response->assertSee('Pengaturan User &amp; Roles (Peran Pengguna)', false);
+        $response->assertSee('1. Admin');
+        $response->assertSee('2. Reviewer');
+        $response->assertSee('3. Peneliti');
     }
 
     public function test_admin_can_update_user_roles_via_checkbox_table(): void
@@ -92,6 +106,17 @@ class UserMultiRoleTest extends TestCase
 
         $this->admin->refresh();
         $this->assertTrue($this->admin->hasRole('admin'));
+    }
+
+    public function test_admin_cannot_deactivate_own_account(): void
+    {
+        $response = $this->actingAs($this->admin)->patch(route('admin.users.toggle-status', $this->admin));
+
+        $response->assertRedirect();
+        $response->assertSessionHas('error', 'Anda tidak dapat menonaktifkan akun sendiri.');
+
+        $this->admin->refresh();
+        $this->assertTrue($this->admin->status_aktif);
     }
 
     public function test_multi_role_user_can_access_both_dosen_and_reviewer_dashboards(): void

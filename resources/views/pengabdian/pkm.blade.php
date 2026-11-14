@@ -54,7 +54,7 @@
 
                         <li>
 
-                            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
 
@@ -70,7 +70,7 @@
 
                         <li>
 
-                            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
 
@@ -87,15 +87,6 @@
 
 
                 <div class="max-w-3xl space-y-4">
-
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100/70 border border-blue-200 text-[#0B2A59] text-xs font-semibold leading-4">
-
-                        <span class="w-2 h-2 rounded-full bg-[#C5A55D]"></span>
-
-                        <span>Tridharma Perguruan Tinggi Vokasi Kemenhub</span>
-
-                    </div>
-
                     <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B2A59] tracking-tight leading-tight">
 
                         Pengabdian Kepada Masyarakat
@@ -142,7 +133,7 @@
 
                         </div>
 
-                        <p class="text-[11px] text-slate-500 leading-4">Terdaftar dalam repositori PkM P3M</p>
+                        <p class="text-xs text-slate-500 leading-4">Terdaftar dalam repositori PkM P3M</p>
 
                     </div>
 
@@ -174,7 +165,7 @@
 
                         </div>
 
-                        <p class="text-[11px] text-slate-500 leading-4">DIPA PKTJ, Kemdiktisaintek, Industri & Mandiri</p>
+                        <p class="text-xs text-slate-500 leading-4">DIPA PKTJ, Kemdiktisaintek, Industri & Mandiri</p>
 
                     </div>
 
@@ -206,7 +197,7 @@
 
                         </div>
 
-                        <p class="text-[11px] text-slate-500 leading-4">Rata-rata alokasi dana per kegiatan</p>
+                        <p class="text-xs text-slate-500 leading-4">Rata-rata alokasi dana per kegiatan</p>
 
                     </div>
 
@@ -240,7 +231,7 @@
 
                         </div>
 
-                        <p class="text-[11px] text-slate-500 leading-4">Desa binaan, sekolah & bengkel UMKM</p>
+                        <p class="text-xs text-slate-500 leading-4">Desa binaan, sekolah & bengkel UMKM</p>
 
                     </div>
 
@@ -265,13 +256,6 @@
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
 
                     <div>
-
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#0B2A59] text-xs font-semibold leading-4 mb-2">
-
-                            <span>Visualisasi Statistik Capaian</span>
-
-                        </div>
-
                         <h2 class="text-2xl sm:text-3xl font-bold text-[#0B2A59] tracking-tight leading-8">
 
                             Grafik Tren Pengabdian & Serapan Sumber Dana
@@ -304,13 +288,13 @@
 
                             <div class="flex items-center gap-3 text-xs text-slate-600 flex-wrap">
 
-                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#0B2A59]"></span> DIPA PKTJ</span>
+                                <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-[#0B2A59]"></span> DIPA PKTJ</span>
 
-                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-yellow-500"></span> Kemdiktisaintek</span>
+                                <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-yellow-500"></span> Kemdiktisaintek</span>
 
-                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-600"></span> Mitra Industri</span>
+                                <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-emerald-600"></span> Mitra Industri</span>
 
-                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-slate-400"></span> Mandiri</span>
+                                <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-slate-400"></span> Mandiri</span>
 
                             </div>
 
@@ -368,7 +352,7 @@
 
                                         @if($stat['dipa'] > 0)
 
-                                            <div style="width: {{ $dipaPct }}%" class="h-full bg-[#0B2A59] text-white text-[10px] font-bold flex items-center justify-center transition-all" title="DIPA PKTJ: {{ $stat['dipa'] }} kegiatan">
+                                            <div style="width: {{ $dipaPct }}%" class="h-full bg-[#0B2A59] text-white text-xs font-bold flex items-center justify-center transition-all" title="DIPA PKTJ: {{ $stat['dipa'] }} kegiatan">
 
                                                 {{ $stat['dipa'] }}
 
@@ -378,7 +362,7 @@
 
                                         @if($stat['kemdiktisaintek'] > 0)
 
-                                            <div style="width: {{ $kemdikPct }}%" class="h-full bg-yellow-500 text-slate-900 text-[10px] font-bold flex items-center justify-center transition-all" title="Kemdiktisaintek: {{ $stat['kemdiktisaintek'] }} kegiatan">
+                                            <div style="width: {{ $kemdikPct }}%" class="h-full bg-yellow-500 text-slate-900 text-xs font-bold flex items-center justify-center transition-all" title="Kemdiktisaintek: {{ $stat['kemdiktisaintek'] }} kegiatan">
 
                                                 {{ $stat['kemdiktisaintek'] }}
 
@@ -388,7 +372,7 @@
 
                                         @if($stat['industri'] > 0)
 
-                                            <div style="width: {{ $industriPct }}%" class="h-full bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center transition-all" title="Mitra Industri: {{ $stat['industri'] }} kegiatan">
+                                            <div style="width: {{ $industriPct }}%" class="h-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center transition-all" title="Mitra Industri: {{ $stat['industri'] }} kegiatan">
 
                                                 {{ $stat['industri'] }}
 
@@ -398,7 +382,7 @@
 
                                         @if($stat['mandiri'] > 0)
 
-                                            <div style="width: {{ $mandiriPct }}%" class="h-full bg-slate-400 text-white text-[10px] font-bold flex items-center justify-center transition-all" title="Mandiri: {{ $stat['mandiri'] }} kegiatan">
+                                            <div style="width: {{ $mandiriPct }}%" class="h-full bg-slate-400 text-white text-xs font-bold flex items-center justify-center transition-all" title="Mandiri: {{ $stat['mandiri'] }} kegiatan">
 
                                                 {{ $stat['mandiri'] }}
 
@@ -412,7 +396,7 @@
 
                                     <!-- Breakdown per 3 Program Studi PKTJ -->
 
-                                    <div class="flex items-center gap-4 text-[11px] text-slate-500 pl-14">
+                                    <div class="flex items-center gap-4 text-xs text-slate-500 pl-14">
 
                                         <span>D4 RSTJ: <strong class="text-slate-800">{{ $stat['rstj'] }}</strong></span>
 
@@ -450,7 +434,7 @@
 
                         <div class="border-b border-slate-100 pb-3">
 
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-yellow-600 leading-4">Distribusi Keilmuan</span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-yellow-600 leading-4">Distribusi Keilmuan</span>
 
                             <h3 class="text-base font-bold text-[#0B2A59] leading-6">Capaian 3 Program Studi</h3>
 
@@ -478,7 +462,7 @@
 
                                             <span class="font-bold text-[#0B2A59] text-sm leading-5">{{ $ps['kode'] }}</span>
 
-                                            <p class="text-[11px] text-slate-500 leading-4">{{ $ps['nama'] }}</p>
+                                            <p class="text-xs text-slate-500 leading-4">{{ $ps['nama'] }}</p>
 
                                         </div>
 
@@ -486,7 +470,7 @@
 
                                             <span class="font-extrabold text-slate-900 text-sm leading-5">{{ $ps['total_kegiatan'] }} Kegiatan</span>
 
-                                            <p class="text-[11px] font-semibold text-emerald-700 leading-4">Rp {{ number_format($ps['total_dana'] / 1000000, 1, ',', '.') }} Jt</p>
+                                            <p class="text-xs font-semibold text-emerald-700 leading-4">Rp {{ number_format($ps['total_dana'] / 1000000, 1, ',', '.') }} Jt</p>
 
                                         </div>
 
@@ -506,7 +490,7 @@
 
 
 
-                        <div class="pt-2 text-[11px] text-slate-400 text-center leading-4">
+                        <div class="pt-2 text-xs text-slate-400 text-center leading-4">
 
                             Sumber Data: Sistem Informasi Manajemen SIM P3M PKTJ Tegal
 
@@ -564,7 +548,7 @@
 
                             <button @click="viewMode = 'table'" type="button" 
 
-                                    class="h-9 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all"
+                                    class="h-9 px-3 rounded-lg text-xs font-semibold flex items-center gap-2 transition-all"
 
                                     :class="viewMode === 'table' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'">
 
@@ -576,7 +560,7 @@
 
                             <button @click="viewMode = 'card'" type="button" 
 
-                                    class="h-9 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all"
+                                    class="h-9 px-3 rounded-lg text-xs font-semibold flex items-center gap-2 transition-all"
 
                                     :class="viewMode === 'card' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'">
 
@@ -602,7 +586,7 @@
 
                 <div class="bg-white border border-slate-200 rounded-2xl p-2 shadow-sm overflow-x-auto">
 
-                    <div class="flex items-center gap-1.5 min-w-max">
+                    <div class="flex items-center gap-2 min-w-max">
 
                         <a href="{{ route('pengabdian.pkm', array_merge(request()->except('sumber_dana'), ['sumber_dana' => 'semua'])) }}"
 
@@ -610,7 +594,7 @@
 
                             <span>Semua Sumber Dana</span>
 
-                            <span class="px-2 py-0.5 rounded-full text-[10px] {{ $activeTab === 'semua' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
+                            <span class="px-2 py-0.5 rounded-full text-xs {{ $activeTab === 'semua' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
 
                                 {{ $tabCounts['semua'] }}
 
@@ -626,7 +610,7 @@
 
                             <span>DIPA PKTJ / Internal</span>
 
-                            <span class="px-2 py-0.5 rounded-full text-[10px] {{ $activeTab === 'dipa' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
+                            <span class="px-2 py-0.5 rounded-full text-xs {{ $activeTab === 'dipa' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
 
                                 {{ $tabCounts['dipa'] }}
 
@@ -642,7 +626,7 @@
 
                             <span>Kemdiktisaintek / DRTPM</span>
 
-                            <span class="px-2 py-0.5 rounded-full text-[10px] {{ $activeTab === 'kemdiktisaintek' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
+                            <span class="px-2 py-0.5 rounded-full text-xs {{ $activeTab === 'kemdiktisaintek' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
 
                                 {{ $tabCounts['kemdiktisaintek'] }}
 
@@ -658,7 +642,7 @@
 
                             <span>Mitra Industri / CSR</span>
 
-                            <span class="px-2 py-0.5 rounded-full text-[10px] {{ $activeTab === 'industri' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
+                            <span class="px-2 py-0.5 rounded-full text-xs {{ $activeTab === 'industri' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
 
                                 {{ $tabCounts['industri'] }}
 
@@ -674,7 +658,7 @@
 
                             <span>Mandiri / Swadana</span>
 
-                            <span class="px-2 py-0.5 rounded-full text-[10px] {{ $activeTab === 'mandiri' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
+                            <span class="px-2 py-0.5 rounded-full text-xs {{ $activeTab === 'mandiri' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
 
                                 {{ $tabCounts['mandiri'] }}
 
@@ -764,7 +748,7 @@
 
                                 <button type="submit" 
 
-                                        class="h-11 px-5 bg-[#0B2A59] hover:bg-blue-900 text-white text-xs font-semibold rounded-xl transition-all shadow-sm flex items-center gap-1.5 leading-4 flex-shrink-0">
+                                        class="h-11 px-5 bg-[#0B2A59] hover:bg-blue-900 text-white text-xs font-semibold rounded-xl transition-all shadow-sm flex items-center gap-2 leading-4 flex-shrink-0">
 
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 
@@ -816,7 +800,7 @@
 
                                 <div class="flex items-center gap-3">
 
-                                    <span class="px-3.5 py-1.5 rounded-xl bg-[#0B2A59] text-white font-extrabold text-sm leading-5 shadow-xs">
+                                    <span class="px-4 py-2 rounded-xl bg-[#0B2A59] text-white font-extrabold text-sm leading-5 shadow-xs">
 
                                         Tahun Anggaran {{ $year }}
 
@@ -852,23 +836,23 @@
 
                                             <tr class="bg-slate-50 border-b border-slate-200 text-slate-700 font-semibold uppercase tracking-wider leading-4">
 
-                                                <th class="py-3.5 px-4 w-12 text-center">No</th>
+                                                <th class="py-4 px-4 w-12 text-center">No</th>
 
-                                                <th class="py-3.5 px-4 min-w-[280px]">Judul Kegiatan & Lokasi Sasaran</th>
+                                                <th class="py-4 px-4 min-w-72">Judul Kegiatan & Lokasi Sasaran</th>
 
-                                                <th class="py-3.5 px-4">Prodi</th>
+                                                <th class="py-4 px-4">Prodi</th>
 
-                                                <th class="py-3.5 px-4 min-w-[160px]">Ketua & Tim Pelaksana</th>
+                                                <th class="py-4 px-4 min-w-40">Ketua & Tim Pelaksana</th>
 
-                                                <th class="py-3.5 px-4 min-w-[150px]">Mitra Kerjasama</th>
+                                                <th class="py-4 px-4 min-w-40">Mitra Kerjasama</th>
 
-                                                <th class="py-3.5 px-4">Sumber Dana</th>
+                                                <th class="py-4 px-4">Sumber Dana</th>
 
-                                                <th class="py-3.5 px-4 text-right">Anggaran</th>
+                                                <th class="py-4 px-4 text-right">Anggaran</th>
 
-                                                <th class="py-3.5 px-4 text-center">Berkas Laporan</th>
+                                                <th class="py-4 px-4 text-center">Berkas Laporan</th>
 
-                                                <th class="py-3.5 px-4 text-center">Rincian</th>
+                                                <th class="py-4 px-4 text-center">Rincian</th>
 
                                             </tr>
 
@@ -890,6 +874,13 @@
                                                                     {{ $item->kode_pkm }}
                                                                 </span>
                                                             </div>
+                                                        @elseif($item->proposal)
+                                                            <div class="mb-1">
+                                                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-mono font-bold bg-blue-50 text-[#0B2A59] border border-blue-200">
+                                                                    <svg class="w-3 h-3 text-[#0B2A59]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                                                                    <span>SIM: {{ $item->proposal->kode_usulan ?? 'Usulan #'.$item->proposal->id }}</span>
+                                                                </span>
+                                                            </div>
                                                         @endif
 
                                                         <div class="font-bold text-slate-900 leading-snug hover:text-[#0B2A59] transition-colors cursor-pointer"
@@ -902,9 +893,9 @@
 
                                                         @if($item->lokasi_kegiatan)
 
-                                                            <div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+                                                            <div class="text-xs text-slate-500 mt-1 flex items-center gap-1">
 
-                                                                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                                                <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
 
                                                                 <span>{{ $item->lokasi_kegiatan }}</span>
 
@@ -914,7 +905,7 @@
 
                                                         @if($item->skema)
 
-                                                            <div class="text-[10px] text-slate-400 mt-0.5">
+                                                            <div class="text-xs text-slate-400 mt-0.5">
 
                                                                 Skema: {{ $item->skema }}
 
@@ -926,7 +917,7 @@
 
                                                     <td class="py-4 px-4 whitespace-nowrap">
 
-                                                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200">
+                                                        <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200">
 
                                                             {{ $item->prodi->kode_prodi }}
 
@@ -940,7 +931,7 @@
 
                                                         @if($item->anggota)
 
-                                                            <div class="text-[11px] text-slate-400 mt-0.5 line-clamp-1" title="{{ $item->anggota }}">{{ $item->anggota }}</div>
+                                                            <div class="text-xs text-slate-400 mt-0.5 line-clamp-1" title="{{ $item->anggota }}">{{ $item->anggota }}</div>
 
                                                         @endif
 
@@ -976,7 +967,7 @@
 
                                                         @endphp
 
-                                                        <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold border {{ $badgeClass }}">
+                                                        <span class="px-2 py-0.5 rounded-md text-xs font-semibold border {{ $badgeClass }}">
 
                                                             {{ $item->sumber_dana }}
 
@@ -996,11 +987,11 @@
 
                                                             <a href="{{ route('pengabdian.pkm.unduh', $item) }}" 
 
-                                                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors leading-4"
+                                                               class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors leading-4"
 
                                                                title="Unduh Berkas Laporan Pengabdian PDF">
 
-                                                                <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 
                                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
 
@@ -1012,7 +1003,7 @@
 
                                                         @else
 
-                                                            <span class="text-slate-400 text-[11px]">-</span>
+                                                            <span class="text-slate-400 text-xs">-</span>
 
                                                         @endif
 
@@ -1022,7 +1013,7 @@
 
                                                         <button @click="openDetail({{ json_encode($item) }})" type="button"
 
-                                                                class="h-8 px-2.5 rounded-lg text-xs font-semibold text-[#0B2A59] bg-blue-50 hover:bg-blue-100 transition-colors leading-4">
+                                                                class="h-8 px-3 rounded-lg text-xs font-semibold text-[#0B2A59] bg-blue-50 hover:bg-blue-100 transition-colors leading-4">
 
                                                             Detail
 
@@ -1058,13 +1049,13 @@
 
                                             <div class="flex items-center justify-between gap-2 flex-wrap">
 
-                                                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200">
+                                                <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200">
 
                                                     {{ $item->prodi->kode_prodi }}
 
                                                 </span>
 
-                                                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-blue-50 text-blue-800 border border-blue-200">
+                                                <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200">
 
                                                     {{ $item->sumber_dana }}
 
@@ -1080,6 +1071,13 @@
                                                 <div class="mb-1">
                                                     <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200">
                                                         {{ $item->kode_pkm }}
+                                                    </span>
+                                                </div>
+                                            @elseif($item->proposal)
+                                                <div class="mb-1">
+                                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-mono font-bold bg-blue-50 text-[#0B2A59] border border-blue-200">
+                                                        <svg class="w-3 h-3 text-[#0B2A59]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                                                        <span>SIM: {{ $item->proposal->kode_usulan ?? 'Usulan #'.$item->proposal->id }}</span>
                                                     </span>
                                                 </div>
                                             @endif
@@ -1098,7 +1096,7 @@
 
                                             @if($item->lokasi_kegiatan)
 
-                                                <div class="text-xs text-slate-600 flex items-center gap-1.5">
+                                                <div class="text-xs text-slate-600 flex items-center gap-2">
 
                                                     <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
 
@@ -1134,7 +1132,7 @@
 
                                             <div>
 
-                                                <span class="text-[10px] text-slate-400 block leading-3">Anggaran</span>
+                                                <span class="text-xs text-slate-400 block leading-3">Anggaran</span>
 
                                                 <span class="font-extrabold text-[#0B2A59] text-xs leading-4">
 
@@ -1154,7 +1152,7 @@
 
                                                        title="Unduh Berkas PDF">
 
-                                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
 
                                                         <span>PDF</span>
 
@@ -1297,15 +1295,20 @@
                                   x-text="selectedService?.kode_pkm"></span>
                         </template>
 
-                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200"
+                        <template x-if="selectedService?.proposal?.kode_usulan">
+                            <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-blue-50 text-[#0B2A59] border border-blue-200"
+                                  x-text="'SIM: ' + selectedService.proposal.kode_usulan"></span>
+                        </template>
+
+                        <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200"
 
                               x-text="selectedService?.prodi?.kode_prodi"></span>
 
-                        <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-blue-50 text-[#0B2A59] border border-blue-200"
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-[#0B2A59] border border-blue-200"
 
                               x-text="'Tahun Anggaran ' + selectedService?.tahun"></span>
 
-                        <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-700"
+                        <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700"
 
                               x-text="selectedService?.sumber_dana"></span>
 
@@ -1357,7 +1360,7 @@
 
                     <div class="space-y-1">
 
-                        <span class="text-slate-400 block text-[11px] leading-4">Ketua Pelaksana</span>
+                        <span class="text-slate-400 block text-xs leading-4">Ketua Pelaksana</span>
 
                         <span class="font-semibold text-slate-800 text-xs leading-4" x-text="selectedService?.ketua_pelaksana"></span>
 
@@ -1365,7 +1368,7 @@
 
                     <div class="space-y-1">
 
-                        <span class="text-slate-400 block text-[11px] leading-4">Anggota Tim</span>
+                        <span class="text-slate-400 block text-xs leading-4">Anggota Tim</span>
 
                         <span class="text-slate-700 text-xs leading-4" x-text="selectedService?.anggota || '-'"></span>
 
@@ -1373,7 +1376,7 @@
 
                     <div class="space-y-1">
 
-                        <span class="text-slate-400 block text-[11px] leading-4">Lokasi Sasaran / Desa Binaan</span>
+                        <span class="text-slate-400 block text-xs leading-4">Lokasi Sasaran / Desa Binaan</span>
 
                         <span class="font-medium text-slate-800 text-xs leading-4" x-text="selectedService?.lokasi_kegiatan || '-'"></span>
 
@@ -1381,7 +1384,7 @@
 
                     <div class="space-y-1">
 
-                        <span class="text-slate-400 block text-[11px] leading-4">Mitra Kerjasama</span>
+                        <span class="text-slate-400 block text-xs leading-4">Mitra Kerjasama</span>
 
                         <span class="text-slate-700 text-xs leading-4" x-text="selectedService?.mitra || '-'"></span>
 
@@ -1389,7 +1392,7 @@
 
                     <div class="space-y-1">
 
-                        <span class="text-slate-400 block text-[11px] leading-4">Skema Pengabdian</span>
+                        <span class="text-slate-400 block text-xs leading-4">Skema Pengabdian</span>
 
                         <span class="text-slate-700 text-xs leading-4" x-text="selectedService?.skema || 'PkM Kemitraan'"></span>
 
@@ -1397,7 +1400,7 @@
 
                     <div class="space-y-1">
 
-                        <span class="text-slate-400 block text-[11px] leading-4">Alokasi Anggaran</span>
+                        <span class="text-slate-400 block text-xs leading-4">Alokasi Anggaran</span>
 
                         <span class="font-bold text-[#0B2A59] text-xs leading-4" x-text="'Rp ' + (new Intl.NumberFormat('id-ID').format(selectedService?.anggaran || 0))"></span>
 

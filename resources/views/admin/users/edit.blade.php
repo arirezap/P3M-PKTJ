@@ -29,7 +29,7 @@
                 <span class="block text-xs font-bold text-slate-900 leading-4">{{ $user->name }}</span>
                 <div class="flex flex-wrap gap-1 mt-1">
                     @foreach($user->getRolesList() as $r)
-                        <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider {{ $r === 'admin' ? 'bg-purple-100 text-purple-800' : ($r === 'reviewer' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800') }}">
+                        <span class="px-2 py-1 rounded text-xs font-bold uppercase tracking-wider {{ $r === 'admin' ? 'bg-purple-100 text-purple-800' : ($r === 'reviewer' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-[#0B2A59]') }}">
                             {{ $r === 'peneliti' ? 'Peneliti' : ucfirst($r) }}
                         </span>
                     @endforeach
@@ -42,7 +42,7 @@
     @if ($errors->any())
         <div class="p-4 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 text-xs space-y-1">
             <div class="font-bold">Mohon periksa kembali formulir berikut:</div>
-            <ul class="list-disc pl-5 space-y-0.5">
+            <ul class="list-disc pl-5 space-y-1">
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
                 @endforeach
@@ -121,7 +121,7 @@
                             <span class="text-xs font-semibold text-slate-800">Administrator P3M</span>
                         </label>
                     </div>
-                    <p class="text-[11px] text-slate-400 mt-1 leading-4">Satu pengguna dapat memegang beberapa peran sekaligus (contoh: Dosen Peneliti yang juga ditugaskan sebagai Reviewer atau Admin).</p>
+                    <p class="text-xs text-slate-400 mt-1 leading-4">Satu pengguna dapat memegang beberapa peran sekaligus (contoh: Dosen Peneliti yang juga ditugaskan sebagai Reviewer atau Admin).</p>
                 </div>
 
                 <div class="sm:col-span-2">
@@ -149,7 +149,7 @@
                     <input type="text" id="keahlian" name="keahlian" value="{{ old('keahlian', $user->keahlian) }}"
                            class="w-full h-11 border-slate-300 rounded-xl text-xs focus:ring-[#0B2A59] focus:border-[#0B2A59] leading-4"
                            placeholder="Contoh: Keselamatan Kendaraan, Otomasi & Sistem Pengereman Cerdas">
-                    <p class="text-[11px] text-slate-400 mt-1 leading-4">Fokus keilmuan ini akan ditampilkan pada kartu profil peneliti di portal publik.</p>
+                    <p class="text-xs text-slate-400 mt-1 leading-4">Fokus keilmuan ini akan ditampilkan pada kartu profil peneliti di portal publik.</p>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -186,8 +186,8 @@
                         Unggah Foto Profil Dosen (Avatar)
                     </label>
                     <input type="file" id="avatar" name="avatar" accept="image/png,image/jpeg,image/webp"
-                           class="w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-[#0B2A59] hover:file:bg-blue-100">
-                    <p class="text-[11px] text-slate-400 mt-1 leading-4">Format: JPG, JPEG, PNG, atau WEBP. Ukuran berkas maksimal 2 MB.</p>
+                           class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-[#0B2A59] hover:file:bg-blue-100">
+                    <p class="text-xs text-slate-400 mt-1 leading-4">Format: JPG, JPEG, PNG, atau WEBP. Ukuran berkas maksimal 2 MB.</p>
                 </div>
             </div>
         </div>
@@ -242,14 +242,14 @@
             <div class="p-4 rounded-xl border border-slate-100 bg-slate-50/70 space-y-2">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold text-slate-800 leading-4">Riset Terapan Terhubung</span>
-                    <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-[#0B2A59]">
+                    <span class="px-2 py-1 rounded text-xs font-bold bg-blue-100 text-[#0B2A59]">
                         {{ $user->researches->count() }} Kegiatan
                     </span>
                 </div>
                 @if($user->researches->isNotEmpty())
                     <ul class="text-xs text-slate-600 divide-y divide-slate-100 mt-2">
                         @foreach($user->researches->take(3) as $r)
-                            <li class="py-1.5 leading-4">
+                            <li class="py-2 leading-4">
                                 <span class="font-semibold text-slate-800">{{ $r->tahun }}</span> - {{ Str::limit($r->judul, 70) }}
                             </li>
                         @endforeach
@@ -258,7 +258,7 @@
                     <p class="text-xs text-slate-400 italic">Belum ada riset yang terhubung langsung ke akun ini.</p>
                 @endif
                 <div class="pt-2">
-                    <a href="{{ route('admin.researches.index') }}" class="text-[11px] font-semibold text-[#0B2A59] hover:underline leading-4">
+                    <a href="{{ route('admin.researches.index') }}" class="text-xs font-semibold text-[#0B2A59] hover:underline leading-4">
                         Kelola di Data Riset per Prodi &rarr;
                     </a>
                 </div>
@@ -268,15 +268,15 @@
             <div class="p-4 rounded-xl border border-slate-100 bg-slate-50/70 space-y-2">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold text-slate-800 leading-4">Publikasi & HKI Terdaftar</span>
-                    <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-100 text-emerald-800">
+                    <span class="px-2 py-1 rounded text-xs font-bold bg-emerald-100 text-emerald-800">
                         {{ $user->outputs->count() }} Luaran
                     </span>
                 </div>
                 @if($user->outputs->isNotEmpty())
                     <ul class="text-xs text-slate-600 divide-y divide-slate-100 mt-2">
                         @foreach($user->outputs->take(3) as $o)
-                            <li class="py-1.5 leading-4">
-                                <span class="font-semibold text-slate-800 uppercase text-[10px]">[{{ $o->kategori }}]</span> {{ Str::limit($o->judul, 65) }}
+                            <li class="py-2 leading-4">
+                                <span class="font-semibold text-slate-800 uppercase text-xs">[{{ $o->kategori }}]</span> {{ Str::limit($o->judul, 65) }}
                             </li>
                         @endforeach
                     </ul>

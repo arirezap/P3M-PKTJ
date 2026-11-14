@@ -59,9 +59,37 @@
                             SIM P3M PKTJ
                         </h1>
                         <p class="text-xs text-slate-500 mt-1 leading-4">
-                            Sistem Informasi Manajemen Penelitian & Pengabdian Masyarakat
+                            Sistem Informasi Manajemen Penelitian dan Pengabdian kepada Masyarakat (SIM P3M)
                         </p>
                     </div>
+                </div>
+
+                <!-- Navigasi Sub Menu: Masuk (Sesuai Dokumen Kebutuhan SIM P3M) -->
+                <div class="border-b border-slate-200 pb-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#0B2A59] text-white text-xs font-semibold leading-4 shadow-xs">
+                            <svg class="w-4 h-4 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
+                            </svg>
+                            <span>Sub Menu: Masuk</span>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500 leading-4">
+                            Role Dosen Peneliti
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Panduan Akses Khusus Dosen Internal PKTJ -->
+                <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4 text-xs text-slate-700 space-y-2 leading-5">
+                    <div class="flex items-center gap-2 font-semibold text-[#0B2A59]">
+                        <svg class="w-4 h-4 text-[#0B2A59] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span>Akses Khusus Dosen Internal PKTJ</span>
+                    </div>
+                    <p class="text-slate-600">
+                        Sistem hanya bisa diakses oleh dosen internal PKTJ (Program Studi D4 RSTJ, D4 TRO, dan D3 TO) yang terdaftar aktif untuk pengajuan usulan, monev, dan pelaporan kegiatan.
+                    </p>
                 </div>
 
                 <!-- Notifikasi Status / Pesan -->
@@ -154,26 +182,26 @@
                 <div class="pt-4 border-t border-slate-100 space-y-3">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold text-slate-600 leading-4">Pintasan Akun Uji Coba:</span>
-                        <span class="text-[10px] text-slate-400 leading-3">Klik untuk mengisi otomatis</span>
+                        <span class="text-xs text-slate-400 leading-4">Klik untuk isi otomatis</span>
                     </div>
                     <div class="grid grid-cols-3 gap-2">
                         <button type="button" 
                                 @click="fillAccount('admin@pktj.ac.id', 'password')"
-                                class="h-11 px-2 rounded-lg border border-slate-200 hover:border-[#0B2A59] hover:bg-slate-50 text-xs font-medium text-slate-700 transition-colors flex flex-col items-center justify-center leading-4">
-                            <span class="font-bold text-[#0B2A59]">Admin</span>
-                            <span class="text-slate-500 text-[10px] leading-3">P3M</span>
+                                class="h-12 px-2 rounded-xl border border-slate-200 hover:border-[#0B2A59] hover:bg-slate-50 text-xs font-medium text-slate-700 transition-colors flex flex-col items-center justify-center leading-4">
+                            <span class="font-bold text-[#0B2A59] text-xs">Admin</span>
+                            <span class="text-slate-500 text-xs">P3M</span>
                         </button>
                         <button type="button" 
                                 @click="fillAccount('dosen@pktj.ac.id', 'password')"
-                                class="h-11 px-2 rounded-lg border border-slate-200 hover:border-[#0B2A59] hover:bg-slate-50 text-xs font-medium text-slate-700 transition-colors flex flex-col items-center justify-center leading-4">
-                            <span class="font-bold text-[#0B2A59]">Dosen</span>
-                            <span class="text-slate-500 text-[10px] leading-3">Pengusul</span>
+                                class="h-12 px-2 rounded-xl border border-slate-200 hover:border-[#0B2A59] hover:bg-slate-50 text-xs font-medium text-slate-700 transition-colors flex flex-col items-center justify-center leading-4">
+                            <span class="font-bold text-[#0B2A59] text-xs">Dosen</span>
+                            <span class="text-slate-500 text-xs">Pengusul</span>
                         </button>
                         <button type="button" 
                                 @click="fillAccount('reviewer@pktj.ac.id', 'password')"
-                                class="h-11 px-2 rounded-lg border border-slate-200 hover:border-[#0B2A59] hover:bg-slate-50 text-xs font-medium text-slate-700 transition-colors flex flex-col items-center justify-center leading-4">
-                            <span class="font-bold text-[#0B2A59]">Reviewer</span>
-                            <span class="text-slate-500 text-[10px] leading-3">Penilai</span>
+                                class="h-12 px-2 rounded-xl border border-slate-200 hover:border-[#0B2A59] hover:bg-slate-50 text-xs font-medium text-slate-700 transition-colors flex flex-col items-center justify-center leading-4">
+                            <span class="font-bold text-[#0B2A59] text-xs">Reviewer</span>
+                            <span class="text-slate-500 text-xs">Penilai</span>
                         </button>
                     </div>
                 </div>

@@ -137,9 +137,6 @@
     <!-- Header Halaman & Tombol Aksi -->
     <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#0B2A59] text-xs font-semibold leading-4 mb-2">
-                <span>Profil Kelembagaan PKTJ</span>
-            </div>
             <h1 class="text-2xl font-bold text-[#0B2A59] tracking-tight leading-8">Struktur Organisasi & Sumber Daya Manusia</h1>
             <p class="text-xs text-slate-500 mt-1 leading-5">Kelola bagan visual, legalitas SK Direktur PKTJ, dan susunan pejabat struktural pengelola P3M secara dinamis.</p>
         </div>
@@ -461,9 +458,9 @@
     <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
             <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-yellow-600 leading-4">Pratinjau Langsung</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-yellow-600 leading-4">Pratinjau & Edit Langsung</span>
                 <h2 class="text-lg font-bold text-[#0B2A59] leading-6">Pohon Struktur Organisasi Dinamis</h2>
-                <p class="text-xs text-slate-500 mt-0.5 leading-4">Pratinjau visual susunan hierarki yang akan ditampilkan secara otomatis pada halaman publik.</p>
+                <p class="text-xs text-slate-500 mt-0.5 leading-4">Susunan hierarki pengurus P3M. Klik pada kartu mana saja untuk mengubah data personil secara langsung.</p>
             </div>
             <button @click="showTreePreview = !showTreePreview" type="button" 
                     class="inline-flex items-center gap-2 h-9 px-3 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors leading-4">
@@ -478,7 +475,11 @@
                 <div x-show="pengarahMembers.length > 0" class="flex flex-col items-center">
                     <div class="flex flex-wrap justify-center gap-4 w-full">
                         <template x-for="p in pengarahMembers" :key="p.id">
-                            <div class="bg-[#0B2A59] text-white border-2 border-yellow-400 rounded-2xl p-4 shadow-sm w-full max-w-sm text-center space-y-1">
+                            <div @click="openEdit(p)" 
+                                 class="group relative bg-[#0B2A59] text-white border-2 border-yellow-400 rounded-2xl p-4 shadow-sm w-full max-w-sm text-center space-y-1 cursor-pointer hover:shadow-md hover:ring-2 hover:ring-yellow-400/50 transition-all">
+                                <div class="absolute top-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity bg-white/20 hover:bg-white/30 rounded-lg p-1 text-white" title="Ubah data pengurus">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                </div>
                                 <span class="text-xs font-bold uppercase tracking-wider text-yellow-300" x-text="p.jabatan"></span>
                                 <h3 class="text-sm font-bold text-white leading-5" x-text="p.nama"></h3>
                                 <p x-show="p.nip_nidn" class="text-xs text-blue-200 leading-4 font-mono" x-text="'NIP: ' + p.nip_nidn"></p>
@@ -492,7 +493,11 @@
                 <div x-show="penanggungJawabMembers.length > 0" class="flex flex-col items-center">
                     <div class="flex flex-wrap justify-center gap-4 w-full">
                         <template x-for="p in penanggungJawabMembers" :key="p.id">
-                            <div class="bg-white border-2 border-[#0B2A59] rounded-2xl p-4 shadow-sm w-full max-w-sm text-center space-y-1">
+                            <div @click="openEdit(p)" 
+                                 class="group relative bg-white border-2 border-[#0B2A59] rounded-2xl p-4 shadow-sm w-full max-w-sm text-center space-y-1 cursor-pointer hover:shadow-md hover:ring-2 hover:ring-[#0B2A59]/20 transition-all">
+                                <div class="absolute top-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-100 hover:bg-slate-200 rounded-lg p-1 text-slate-700" title="Ubah data pengurus">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                </div>
                                 <span class="text-xs font-bold uppercase tracking-wider text-blue-700" x-text="p.jabatan"></span>
                                 <h3 class="text-sm font-bold text-[#0B2A59] leading-5" x-text="p.nama"></h3>
                                 <p x-show="p.nip_nidn" class="text-xs text-slate-500 leading-4 font-mono" x-text="'NIP: ' + p.nip_nidn"></p>
@@ -506,7 +511,11 @@
                 <div x-show="pimpinanMembers.length > 0" class="flex flex-col items-center">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl w-full">
                         <template x-for="p in pimpinanMembers" :key="p.id">
-                            <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 text-center space-y-1">
+                            <div @click="openEdit(p)" 
+                                 class="group relative bg-blue-50 border border-blue-200 rounded-2xl p-4 text-center space-y-1 cursor-pointer hover:bg-blue-100/60 hover:shadow-md hover:border-blue-400 transition-all">
+                                <div class="absolute top-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity bg-white rounded-lg p-1 text-[#0B2A59] shadow-xs" title="Ubah data pengurus">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                </div>
                                 <span class="text-xs font-bold uppercase tracking-wider text-[#0B2A59]" x-text="p.jabatan"></span>
                                 <h3 class="text-sm font-bold text-[#0B2A59] leading-5" x-text="p.nama"></h3>
                                 <p x-show="p.nip_nidn" class="text-xs text-slate-600 leading-4 font-mono" x-text="'NIP: ' + p.nip_nidn"></p>
@@ -520,7 +529,11 @@
                 <div x-show="koordinatorMembers.length > 0" class="flex flex-col items-center">
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full">
                         <template x-for="p in koordinatorMembers" :key="p.id">
-                            <div class="bg-white border border-slate-200 rounded-2xl p-4 text-center space-y-1 shadow-xs">
+                            <div @click="openEdit(p)" 
+                                 class="group relative bg-white border border-slate-200 rounded-2xl p-4 text-center space-y-1 shadow-xs cursor-pointer hover:border-amber-400 hover:shadow-md transition-all">
+                                <div class="absolute top-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-100 hover:bg-slate-200 rounded-lg p-1 text-slate-700" title="Ubah data pengurus">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                </div>
                                 <span class="text-xs font-bold uppercase tracking-wider text-amber-600" x-text="p.jabatan"></span>
                                 <h3 class="text-xs font-bold text-slate-900 leading-4" x-text="p.nama"></h3>
                                 <p x-show="p.nip_nidn" class="text-xs text-slate-500 leading-4 font-mono" x-text="'NIP: ' + p.nip_nidn"></p>
@@ -534,7 +547,11 @@
                 <div x-show="stafMembers.length > 0" class="flex flex-col items-center">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl w-full">
                         <template x-for="p in stafMembers" :key="p.id">
-                            <div class="bg-slate-100 border border-slate-200 rounded-2xl p-3 text-center space-y-0.5">
+                            <div @click="openEdit(p)" 
+                                 class="group relative bg-slate-100 border border-slate-200 rounded-2xl p-3 text-center space-y-0.5 cursor-pointer hover:border-slate-400 hover:bg-slate-200/70 hover:shadow-md transition-all">
+                                <div class="absolute top-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity bg-white rounded-lg p-1 text-slate-600" title="Ubah data pengurus">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                </div>
                                 <span class="text-xs font-bold uppercase tracking-wider text-slate-500" x-text="p.jabatan"></span>
                                 <h3 class="text-xs font-bold text-slate-800 leading-4" x-text="p.nama"></h3>
                                 <p x-show="p.nip_nidn" class="text-xs text-slate-500 leading-4 font-mono" x-text="'NIP: ' + p.nip_nidn"></p>

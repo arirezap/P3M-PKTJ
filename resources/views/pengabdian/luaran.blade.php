@@ -54,7 +54,7 @@
 
                         <li>
 
-                            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
 
@@ -70,7 +70,7 @@
 
                         <li>
 
-                            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
 
@@ -87,15 +87,6 @@
 
 
                 <div class="max-w-3xl space-y-4">
-
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100/70 border border-blue-200 text-[#0B2A59] text-xs font-semibold leading-4">
-
-                        <span class="w-2 h-2 rounded-full bg-[#C5A55D]"></span>
-
-                        <span>Evaluasi Dampak & Kemanfaatan Vokasi Kemenhub</span>
-
-                    </div>
-
                     <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B2A59] tracking-tight leading-tight">
 
                         Hasil Analisis Luaran Pengabdian
@@ -142,7 +133,7 @@
 
                         </div>
 
-                        <p class="text-[11px] text-slate-500 leading-4">Terdaftar & terevaluasi P3M</p>
+                        <p class="text-xs text-slate-500 leading-4">Terdaftar & terevaluasi P3M</p>
 
                     </div>
 
@@ -174,7 +165,7 @@
 
                         </div>
 
-                        <p class="text-[11px] text-slate-500 leading-4">Indeks survei kepuasan mitra sasaran</p>
+                        <p class="text-xs text-slate-500 leading-4">Indeks survei kepuasan mitra sasaran</p>
 
                     </div>
 
@@ -208,7 +199,7 @@
 
                         </div>
 
-                        <p class="text-[11px] text-slate-500 leading-4">{{ $totalDesaBinaan }} wilayah binaan keselamatan</p>
+                        <p class="text-xs text-slate-500 leading-4">{{ $totalDesaBinaan }} wilayah binaan keselamatan</p>
 
                     </div>
 
@@ -242,7 +233,7 @@
 
                         </div>
 
-                        <p class="text-[11px] text-slate-500 leading-4">Alat bantu praktis & SOP terapan</p>
+                        <p class="text-xs text-slate-500 leading-4">Alat bantu praktis & SOP terapan</p>
 
                     </div>
 
@@ -267,13 +258,6 @@
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
 
                     <div>
-
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#0B2A59] text-xs font-semibold leading-4 mb-2">
-
-                            <span>Visualisasi Hasil Analisis</span>
-
-                        </div>
-
                         <h2 class="text-2xl sm:text-3xl font-bold text-[#0B2A59] tracking-tight leading-8">
 
                             Grafik Capaian Luaran per Tahun & Sebaran Keilmuan
@@ -306,15 +290,15 @@
 
                             <div class="flex items-center gap-3 text-xs text-slate-600 flex-wrap">
 
-                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#0B2A59]"></span> Publikasi</span>
+                                <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-[#0B2A59]"></span> Publikasi</span>
 
-                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-600"></span> TTG</span>
+                                <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-emerald-600"></span> TTG</span>
 
-                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-500"></span> Modul</span>
+                                <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-amber-500"></span> Modul</span>
 
-                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-purple-600"></span> HKI</span>
+                                <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-purple-600"></span> HKI</span>
 
-                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-rose-500"></span> Desa Binaan</span>
+                                <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-rose-500"></span> Desa Binaan</span>
 
                             </div>
 
@@ -368,7 +352,7 @@
 
                                         @if($stat['publikasi'] > 0)
 
-                                            <div style="width: {{ $pubPct }}%" class="h-full bg-[#0B2A59] text-white text-[10px] font-bold flex items-center justify-center transition-all" title="Publikasi: {{ $stat['publikasi'] }}">
+                                            <div style="width: {{ $pubPct }}%" class="h-full bg-[#0B2A59] text-white text-xs font-bold flex items-center justify-center transition-all" title="Publikasi: {{ $stat['publikasi'] }}">
 
                                                 {{ $stat['publikasi'] }}
 
@@ -378,7 +362,7 @@
 
                                         @if($stat['ttg'] > 0)
 
-                                            <div style="width: {{ $ttgPct }}%" class="h-full bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center transition-all" title="Teknologi TTG: {{ $stat['ttg'] }}">
+                                            <div style="width: {{ $ttgPct }}%" class="h-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center transition-all" title="Teknologi TTG: {{ $stat['ttg'] }}">
 
                                                 {{ $stat['ttg'] }}
 
@@ -388,7 +372,7 @@
 
                                         @if($stat['modul'] > 0)
 
-                                            <div style="width: {{ $modPct }}%" class="h-full bg-amber-500 text-white text-[10px] font-bold flex items-center justify-center transition-all" title="Modul SOP: {{ $stat['modul'] }}">
+                                            <div style="width: {{ $modPct }}%" class="h-full bg-amber-500 text-white text-xs font-bold flex items-center justify-center transition-all" title="Modul SOP: {{ $stat['modul'] }}">
 
                                                 {{ $stat['modul'] }}
 
@@ -398,7 +382,7 @@
 
                                         @if($stat['hki'] > 0)
 
-                                            <div style="width: {{ $hkiPct }}%" class="h-full bg-purple-600 text-white text-[10px] font-bold flex items-center justify-center transition-all" title="HKI: {{ $stat['hki'] }}">
+                                            <div style="width: {{ $hkiPct }}%" class="h-full bg-purple-600 text-white text-xs font-bold flex items-center justify-center transition-all" title="HKI: {{ $stat['hki'] }}">
 
                                                 {{ $stat['hki'] }}
 
@@ -408,7 +392,7 @@
 
                                         @if($stat['desa_binaan'] > 0)
 
-                                            <div style="width: {{ $desaPct }}%" class="h-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center transition-all" title="Desa Binaan: {{ $stat['desa_binaan'] }}">
+                                            <div style="width: {{ $desaPct }}%" class="h-full bg-rose-500 text-white text-xs font-bold flex items-center justify-center transition-all" title="Desa Binaan: {{ $stat['desa_binaan'] }}">
 
                                                 {{ $stat['desa_binaan'] }}
 
@@ -422,7 +406,7 @@
 
                                     <!-- Breakdown per 3 Program Studi PKTJ -->
 
-                                    <div class="flex items-center gap-4 text-[11px] text-slate-500 pl-14">
+                                    <div class="flex items-center gap-4 text-xs text-slate-500 pl-14">
 
                                         <span>D4 RSTJ: <strong class="text-slate-800">{{ $stat['rstj'] }}</strong></span>
 
@@ -460,11 +444,11 @@
 
                         <div class="border-b border-slate-100 pb-3">
 
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-yellow-600 leading-4">Distribusi Keilmuan</span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-yellow-600 leading-4">Distribusi Keilmuan</span>
 
                             <h3 class="text-base font-bold text-[#0B2A59] leading-6">Capaian 3 Program Studi</h3>
 
-                            <p class="text-xs text-slate-500 mt-0.5 leading-4">Proporsi kontribusi luaran pengabdian PKTJ.</p>
+                            <p class="text-xs text-slate-500 mt-1 leading-4">Proporsi kontribusi luaran pengabdian PKTJ.</p>
 
                         </div>
 
@@ -488,7 +472,7 @@
 
                                             <span class="font-bold text-[#0B2A59] text-sm leading-5">{{ $ps['kode'] }}</span>
 
-                                            <p class="text-[11px] text-slate-500 leading-4">{{ $ps['nama'] }}</p>
+                                            <p class="text-xs text-slate-500 leading-4">{{ $ps['nama'] }}</p>
 
                                         </div>
 
@@ -496,7 +480,7 @@
 
                                             <span class="font-extrabold text-slate-900 text-sm leading-5">{{ $ps['total'] }} Luaran</span>
 
-                                            <p class="text-[11px] font-semibold text-blue-700 leading-4">
+                                            <p class="text-xs font-semibold text-blue-700 leading-4">
 
                                                 {{ $ps['publikasi'] }} Pub / {{ $ps['ttg'] + $ps['modul'] }} TTG
 
@@ -520,7 +504,7 @@
 
 
 
-                        <div class="pt-2 text-[11px] text-slate-400 text-center leading-4">
+                        <div class="pt-2 text-xs text-slate-400 text-center leading-4">
 
                             Sumber Data: Sistem Informasi Manajemen SIM P3M PKTJ Tegal
 
@@ -576,7 +560,7 @@
 
                             <button @click="viewMode = 'table'" type="button" 
 
-                                    class="h-9 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all"
+                                    class="h-9 px-3 rounded-lg text-xs font-semibold flex items-center gap-2 transition-all"
 
                                     :class="viewMode === 'table' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'">
 
@@ -588,7 +572,7 @@
 
                             <button @click="viewMode = 'card'" type="button" 
 
-                                    class="h-9 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all"
+                                    class="h-9 px-3 rounded-lg text-xs font-semibold flex items-center gap-2 transition-all"
 
                                     :class="viewMode === 'card' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'">
 
@@ -614,7 +598,7 @@
 
                 <div class="bg-white border border-slate-200 rounded-2xl p-2 shadow-sm overflow-x-auto">
 
-                    <div class="flex items-center gap-1.5 min-w-max">
+                    <div class="flex items-center gap-2 min-w-max">
 
                         <a href="{{ route('pengabdian.luaran', array_merge(request()->except('kategori'), ['kategori' => 'semua'])) }}"
 
@@ -622,7 +606,7 @@
 
                             <span>Semua Luaran</span>
 
-                            <span class="px-2 py-0.5 rounded-full text-[10px] {{ $activeTab === 'semua' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
+                            <span class="px-2 py-1 rounded-full text-xs {{ $activeTab === 'semua' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
 
                                 {{ $tabCounts['semua'] }}
 
@@ -638,7 +622,7 @@
 
                             <span>Publikasi Pengabdian</span>
 
-                            <span class="px-2 py-0.5 rounded-full text-[10px] {{ $activeTab === 'publikasi' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
+                            <span class="px-2 py-1 rounded-full text-xs {{ $activeTab === 'publikasi' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
 
                                 {{ $tabCounts['publikasi'] }}
 
@@ -654,7 +638,7 @@
 
                             <span>Teknologi TTG</span>
 
-                            <span class="px-2 py-0.5 rounded-full text-[10px] {{ $activeTab === 'ttg' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
+                            <span class="px-2 py-1 rounded-full text-xs {{ $activeTab === 'ttg' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
 
                                 {{ $tabCounts['ttg'] }}
 
@@ -670,7 +654,7 @@
 
                             <span>Modul & SOP Mitra</span>
 
-                            <span class="px-2 py-0.5 rounded-full text-[10px] {{ $activeTab === 'modul' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
+                            <span class="px-2 py-1 rounded-full text-xs {{ $activeTab === 'modul' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
 
                                 {{ $tabCounts['modul'] }}
 
@@ -686,7 +670,7 @@
 
                             <span>Hak Cipta / HKI</span>
 
-                            <span class="px-2 py-0.5 rounded-full text-[10px] {{ $activeTab === 'hki' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
+                            <span class="px-2 py-1 rounded-full text-xs {{ $activeTab === 'hki' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
 
                                 {{ $tabCounts['hki'] }}
 
@@ -702,7 +686,7 @@
 
                             <span>Dampak Desa Binaan</span>
 
-                            <span class="px-2 py-0.5 rounded-full text-[10px] {{ $activeTab === 'desa_binaan' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
+                            <span class="px-2 py-1 rounded-full text-xs {{ $activeTab === 'desa_binaan' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
 
                                 {{ $tabCounts['desa_binaan'] }}
 
@@ -728,7 +712,7 @@
 
                         <!-- Filter Program Studi -->
 
-                        <div class="lg:col-span-4 space-y-1.5">
+                        <div class="lg:col-span-4 space-y-2">
 
                             <label class="block text-xs font-semibold text-slate-700 leading-4">Program Studi</label>
 
@@ -754,7 +738,7 @@
 
                         <!-- Filter Tahun Anggaran -->
 
-                        <div class="lg:col-span-3 space-y-1.5">
+                        <div class="lg:col-span-3 space-y-2">
 
                             <label class="block text-xs font-semibold text-slate-700 leading-4">Tahun Capaian</label>
 
@@ -780,7 +764,7 @@
 
                         <!-- Pencarian Kata Kunci -->
 
-                        <div class="lg:col-span-5 space-y-1.5">
+                        <div class="lg:col-span-5 space-y-2">
 
                             <label class="block text-xs font-semibold text-slate-700 leading-4">Cari Judul / Pelaksana / Mitra / Dampak</label>
 
@@ -792,7 +776,7 @@
 
                                 <button type="submit" 
 
-                                        class="h-11 px-5 bg-[#0B2A59] hover:bg-blue-900 text-white text-xs font-semibold rounded-xl transition-all shadow-sm flex items-center gap-1.5 leading-4 flex-shrink-0">
+                                        class="h-11 px-5 bg-[#0B2A59] hover:bg-blue-900 text-white text-xs font-semibold rounded-xl transition-all shadow-sm flex items-center gap-2 leading-4 flex-shrink-0">
 
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 
@@ -844,7 +828,7 @@
 
                                 <div class="flex items-center gap-3">
 
-                                    <span class="px-3.5 py-1.5 rounded-xl bg-[#0B2A59] text-white font-extrabold text-sm leading-5 shadow-xs">
+                                    <span class="px-4 py-2 rounded-xl bg-[#0B2A59] text-white font-extrabold text-sm leading-5 shadow-xs">
 
                                         Tahun Anggaran {{ $year }}
 
@@ -874,23 +858,23 @@
 
                                             <tr class="bg-slate-50 border-b border-slate-200 text-slate-700 font-semibold uppercase tracking-wider leading-4">
 
-                                                <th class="py-3.5 px-4 w-12 text-center">No</th>
+                                                <th class="py-4 px-4 w-12 text-center">No</th>
 
-                                                <th class="py-3.5 px-4 min-w-[280px]">Judul Luaran & Sasaran Mitra</th>
+                                                <th class="py-4 px-4 min-w-72">Judul Luaran & Sasaran Mitra</th>
 
-                                                <th class="py-3.5 px-4">Kategori</th>
+                                                <th class="py-4 px-4">Kategori</th>
 
-                                                <th class="py-3.5 px-4">Prodi</th>
+                                                <th class="py-4 px-4">Prodi</th>
 
-                                                <th class="py-3.5 px-4 min-w-[150px]">Tim Pelaksana</th>
+                                                <th class="py-4 px-4 min-w-40">Tim Pelaksana</th>
 
-                                                <th class="py-3.5 px-4 min-w-[200px]">Indikator Keberhasilan & Dampak</th>
+                                                <th class="py-4 px-4 min-w-52">Indikator Keberhasilan & Dampak</th>
 
-                                                <th class="py-3.5 px-4 text-center">Kepuasan</th>
+                                                <th class="py-4 px-4 text-center">Kepuasan</th>
 
-                                                <th class="py-3.5 px-4 text-center">Bukti Laporan</th>
+                                                <th class="py-4 px-4 text-center">Bukti Laporan</th>
 
-                                                <th class="py-3.5 px-4 text-center">Rincian</th>
+                                                <th class="py-4 px-4 text-center">Rincian</th>
 
                                             </tr>
 
@@ -914,11 +898,19 @@
 
                                                         </div>
 
+                                                        @if($item->proposal)
+                                                            <div class="mt-1">
+                                                                <span class="inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                                                                    SIM P3M: {{ $item->proposal->kode_usulan }}
+                                                                </span>
+                                                            </div>
+                                                        @endif
+
                                                         @if($item->mitra_sasaran || $item->lokasi)
 
-                                                            <div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+                                                            <div class="text-xs text-slate-500 mt-1 flex items-center gap-1">
 
-                                                                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                                                <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
 
                                                                 <span>{{ $item->mitra_sasaran ?? '-' }} ({{ $item->lokasi ?? '-' }})</span>
 
@@ -962,7 +954,7 @@
 
                                                         @endphp
 
-                                                        <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border {{ $badgeClasses[$item->kategori] ?? 'bg-slate-50 text-slate-700' }}">
+                                                        <span class="px-2 py-1 rounded-md text-xs font-bold border {{ $badgeClasses[$item->kategori] ?? 'bg-slate-50 text-slate-700' }}">
 
                                                             {{ $kategoriLabels[$item->kategori] ?? ucfirst($item->kategori) }}
 
@@ -972,7 +964,7 @@
 
                                                     <td class="py-4 px-4 whitespace-nowrap">
 
-                                                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200">
+                                                        <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200">
 
                                                             {{ $item->prodi->kode_prodi }}
 
@@ -1000,7 +992,7 @@
 
                                                         @if($item->tingkat_kepuasan_mitra)
 
-                                                            <span class="inline-block text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                                                            <span class="inline-block text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-1 rounded-full">
 
                                                                 {{ $item->tingkat_kepuasan_mitra }}
 
@@ -1020,11 +1012,11 @@
 
                                                             <a href="{{ route('pengabdian.luaran.unduh', $item) }}" 
 
-                                                               class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors leading-4"
+                                                               class="inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors leading-4"
 
                                                                title="Unduh Berkas Bukti Laporan PDF">
 
-                                                                <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 
                                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
 
@@ -1038,9 +1030,9 @@
 
                                                             <a href="{{ $item->link_dokumen }}" target="_blank" rel="noopener noreferrer"
 
-                                                               class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors leading-4">
+                                                               class="inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors leading-4">
 
-                                                                <svg class="w-3.5 h-3.5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                                                <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
 
                                                                 <span>Link</span>
 
@@ -1048,7 +1040,7 @@
 
                                                         @else
 
-                                                            <span class="text-slate-400 text-[11px]">-</span>
+                                                            <span class="text-slate-400 text-xs">-</span>
 
                                                         @endif
 
@@ -1058,7 +1050,7 @@
 
                                                         <button @click="openDetail({{ json_encode($item) }})" type="button"
 
-                                                                class="h-8 px-2.5 rounded-lg text-xs font-semibold text-[#0B2A59] bg-blue-50 hover:bg-blue-100 transition-colors leading-4">
+                                                                class="h-8 px-3 rounded-lg text-xs font-semibold text-[#0B2A59] bg-blue-50 hover:bg-blue-100 transition-colors leading-4">
 
                                                             Detail
 
@@ -1094,13 +1086,13 @@
 
                                             <div class="flex items-center justify-between gap-2 flex-wrap">
 
-                                                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200">
+                                                <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200">
 
                                                     {{ $item->prodi->kode_prodi }}
 
                                                 </span>
 
-                                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border {{ $badgeClasses[$item->kategori] ?? 'bg-slate-50 text-slate-700' }}">
+                                                <span class="px-2 py-1 rounded-md text-xs font-bold border {{ $badgeClasses[$item->kategori] ?? 'bg-slate-50 text-slate-700' }}">
 
                                                     {{ $kategoriLabels[$item->kategori] ?? ucfirst($item->kategori) }}
 
@@ -1120,13 +1112,19 @@
 
                                             </h3>
 
-
+                                            @if($item->proposal)
+                                                <div>
+                                                    <span class="inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                                                        SIM P3M: {{ $item->proposal->kode_usulan }}
+                                                    </span>
+                                                </div>
+                                            @endif
 
                                             <!-- Sasaran & Lokasi -->
 
                                             @if($item->mitra_sasaran || $item->lokasi)
 
-                                                <div class="text-xs text-slate-600 flex items-center gap-1.5">
+                                                <div class="text-xs text-slate-600 flex items-center gap-2">
 
                                                     <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
 
@@ -1142,9 +1140,9 @@
 
                                             @if($item->indikator_keberhasilan)
 
-                                                <div class="text-xs text-slate-600 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                                                <div class="text-xs text-slate-600 p-3 rounded-xl bg-slate-50 border border-slate-100">
 
-                                                    <strong class="text-slate-800 block text-[11px] mb-0.5">Indikator Keberhasilan:</strong>
+                                                    <strong class="text-slate-800 block text-xs mb-1">Indikator Keberhasilan:</strong>
 
                                                     <span>{{ $item->indikator_keberhasilan }}</span>
 
@@ -1174,7 +1172,7 @@
 
                                                 @if($item->tingkat_kepuasan_mitra)
 
-                                                    <span class="text-[10px] text-slate-400 block leading-3">Kepuasan</span>
+                                                    <span class="text-xs text-slate-400 block leading-3">Kepuasan</span>
 
                                                     <span class="font-bold text-emerald-700 text-xs leading-4">
 
@@ -1184,7 +1182,7 @@
 
                                                 @else
 
-                                                    <span class="text-[10px] text-slate-400">Tahun {{ $item->tahun }}</span>
+                                                    <span class="text-xs text-slate-400">Tahun {{ $item->tahun }}</span>
 
                                                 @endif
 
@@ -1200,7 +1198,7 @@
 
                                                        title="Unduh Berkas Bukti PDF">
 
-                                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
 
                                                         <span>PDF</span>
 
@@ -1338,17 +1336,22 @@
 
                     <div class="flex items-center gap-2 flex-wrap">
 
-                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200"
+                        <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200"
 
                               x-text="selectedOutput?.prodi?.kode_prodi"></span>
 
-                        <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-blue-50 text-[#0B2A59] border border-blue-200"
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-[#0B2A59] border border-blue-200"
 
                               x-text="'Tahun Anggaran ' + selectedOutput?.tahun"></span>
 
-                        <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-700 capitalize"
+                        <span class="px-2 py-1 rounded-md text-xs font-semibold bg-slate-100 text-slate-700 capitalize"
 
                               x-text="selectedOutput?.kategori?.replace('_', ' ')"></span>
+
+                        <template x-if="selectedOutput?.proposal">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200"
+                                  x-text="'SIM P3M: ' + selectedOutput?.proposal?.kode_usulan"></span>
+                        </template>
 
                     </div>
 
@@ -1374,7 +1377,7 @@
 
                 <!-- Deskripsi Manfaat & Evaluasi Hasil -->
 
-                <div class="p-4 rounded-2xl bg-blue-50/50 border border-blue-100 space-y-1.5">
+                <div class="p-4 rounded-2xl bg-blue-50/50 border border-blue-100 space-y-2">
 
                     <h4 class="font-bold text-[#0B2A59] text-xs leading-4">Deskripsi Manfaat & Evaluasi Hasil Pengabdian</h4>
 
@@ -1386,7 +1389,7 @@
 
                 <!-- Indikator Keberhasilan -->
 
-                <div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-100 space-y-1.5">
+                <div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-100 space-y-2">
 
                     <h4 class="font-bold text-emerald-900 text-xs leading-4">Indikator Keberhasilan Capaian</h4>
 
@@ -1402,7 +1405,7 @@
 
                     <div class="space-y-1">
 
-                        <span class="text-slate-400 block text-[11px] leading-4">Tim Pelaksana / Author</span>
+                        <span class="text-slate-400 block text-xs leading-4">Tim Pelaksana / Author</span>
 
                         <span class="font-semibold text-slate-800 text-xs leading-4" x-text="selectedOutput?.pelaksana"></span>
 
@@ -1410,7 +1413,7 @@
 
                     <div class="space-y-1">
 
-                        <span class="text-slate-400 block text-[11px] leading-4">Tingkat Kepuasan Mitra</span>
+                        <span class="text-slate-400 block text-xs leading-4">Tingkat Kepuasan Mitra</span>
 
                         <span class="font-bold text-emerald-700 text-xs leading-4" x-text="selectedOutput?.tingkat_kepuasan_mitra || '-'"></span>
 
@@ -1418,7 +1421,7 @@
 
                     <div class="space-y-1">
 
-                        <span class="text-slate-400 block text-[11px] leading-4">Mitra Sasaran</span>
+                        <span class="text-slate-400 block text-xs leading-4">Mitra Sasaran</span>
 
                         <span class="text-slate-700 text-xs leading-4" x-text="selectedOutput?.mitra_sasaran || '-'"></span>
 
@@ -1426,11 +1429,18 @@
 
                     <div class="space-y-1">
 
-                        <span class="text-slate-400 block text-[11px] leading-4">Wilayah / Lokasi</span>
+                        <span class="text-slate-400 block text-xs leading-4">Wilayah / Lokasi</span>
 
                         <span class="text-slate-700 text-xs leading-4" x-text="selectedOutput?.lokasi || '-'"></span>
 
                     </div>
+
+                    <template x-if="selectedOutput?.proposal">
+                        <div class="space-y-1 sm:col-span-2 pt-3 border-t border-slate-100">
+                            <span class="text-slate-400 block text-xs leading-4">Kaitan Usulan Terverifikasi SIM P3M</span>
+                            <span class="font-semibold text-indigo-900 text-xs leading-4" x-text="selectedOutput?.proposal?.kode_usulan + ' - ' + selectedOutput?.proposal?.judul"></span>
+                        </div>
+                    </template>
 
                 </div>
 

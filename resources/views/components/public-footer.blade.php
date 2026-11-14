@@ -20,7 +20,12 @@
                     {{ $nav['footer_about_text'] ?? 'Lembaga pengelola penelitian vokasi keselamatan transportasi, publikasi ilmiah bereputasi, Hak Kekayaan Intelektual (HKI), dan pengabdian kepada masyarakat di bawah Badan Pengembangan SDM Perhubungan, Kementerian Perhubungan Republik Indonesia.' }}
                 </p>
                 <div class="text-xs text-slate-300 space-y-2 pt-2 leading-4">
-                    <div>{{ $nav['footer_address'] ?? 'Jl. Semeru No. 3, Tegal, Jawa Tengah 52125' }}</div>
+                    <div class="space-y-1">
+                        <div>{{ $nav['footer_address'] ?? 'Kampus 1: Jl. Semeru No. 3, Tegal, Jawa Tengah 52125' }}</div>
+                        @if(!empty($nav['footer_address_2']))
+                            <div>{{ $nav['footer_address_2'] }}</div>
+                        @endif
+                    </div>
                     <div>Layanan Email: <a href="mailto:{{ $nav['footer_email'] ?? 'p3m@pktj.ac.id' }}" class="text-yellow-400 hover:underline">{{ $nav['footer_email'] ?? 'p3m@pktj.ac.id' }}</a></div>
                     @if(!empty($nav['footer_phone']))
                         <div>Telepon: <span class="text-slate-200">{{ $nav['footer_phone'] }}</span></div>

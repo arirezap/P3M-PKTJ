@@ -53,7 +53,7 @@
                     <div>
                         <span class="text-[10px] font-bold uppercase tracking-wider text-blue-700 bg-white px-2 py-0.5 rounded border border-blue-200">Tahap Monev</span>
                         <h4 class="text-xs font-bold text-slate-900 mt-1">Instrumen Monev Telah Diisi Pengusul</h4>
-                        <span class="text-[11px] text-slate-500">Status: {{ $review->proposal->monev->status_monev }}</span>
+                        <span class="text-[11px] text-slate-500">Status: {{ \App\Http\Controllers\Dosen\MonevProgressController::stageLabel($review->proposal->monev->status_monev) }}</span>
                     </div>
                     <a href="{{ route('reviewer.reviews.monev.show', $review) }}" class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl text-xs font-semibold text-white bg-[#0B2A59] hover:bg-blue-900 transition-colors leading-4 whitespace-nowrap">
                         Evaluasi Monev

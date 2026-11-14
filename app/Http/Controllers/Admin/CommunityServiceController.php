@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\CommunityService;
 use App\Models\Prodi;
+use App\Models\Proposal;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -17,7 +18,7 @@ class CommunityServiceController extends Controller
      */
     public function index(Request $request): View
     {
-        $query = CommunityService::with('prodi')->latest('tahun')->latest('id');
+        $query = CommunityService::with(['prodi', 'proposal.ketua'])->latest('tahun')->latest('id');
 
         if ($request->filled('prodi_id') && $request->prodi_id !== 'semua') {
             $query->where('prodi_id', $request->prodi_id);
@@ -51,8 +52,12 @@ class CommunityServiceController extends Controller
     public function create(): View
     {
         $prodis = Prodi::where('status_aktif', true)->get();
+        $proposals = Proposal::pengabdian()
+            ->with('ketua')
+            ->orderByDesc('id')
+            ->get();
 
-        return view('admin.community-services.create', compact('prodis'));
+        return view('admin.community-services.create', compact('prodis', 'proposals'));
     }
 
     /**
@@ -61,6 +66,7 @@ class CommunityServiceController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
+            'proposal_id' => ['nullable', 'exists:proposals,id'],
             'judul' => ['required', 'string'],
             'ringkasan' => ['nullable', 'string'],
             'prodi_id' => ['required', 'exists:prodis,id'],
@@ -98,8 +104,12 @@ class CommunityServiceController extends Controller
     public function edit(CommunityService $communityService): View
     {
         $prodis = Prodi::where('status_aktif', true)->get();
+        $proposals = Proposal::pengabdian()
+            ->with('ketua')
+            ->orderByDesc('id')
+            ->get();
 
-        return view('admin.community-services.edit', compact('communityService', 'prodis'));
+        return view('admin.community-services.edit', compact('communityService', 'prodis', 'proposals'));
     }
 
     /**
@@ -108,6 +118,7 @@ class CommunityServiceController extends Controller
     public function update(Request $request, CommunityService $communityService): RedirectResponse
     {
         $validated = $request->validate([
+            'proposal_id' => ['nullable', 'exists:proposals,id'],
             'judul' => ['required', 'string'],
             'ringkasan' => ['nullable', 'string'],
             'prodi_id' => ['required', 'exists:prodis,id'],

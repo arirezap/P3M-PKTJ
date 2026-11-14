@@ -1,68 +1,79 @@
 @extends('layouts.admin')
 
-@section('title', 'Manajemen Akun Pengguna')
-@section('breadcrumb', 'Manajemen Pengguna / Akun Dosen & Reviewer')
+@section('title', 'Pengaturan User & Roles')
+@section('breadcrumb', 'Pengaturan / User & Roles')
 
 @section('content')
 <div class="space-y-6" x-data="{ userModalOpen: false }">
     
-    <!-- Header Modul & Tombol Tambah -->
-    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <!-- Header Modul & Tombol Tambah Pengguna -->
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-            <h1 class="text-xl font-bold text-[#0B2A59] leading-7">Manajemen Akun Dosen & Reviewer</h1>
-            <p class="text-xs text-slate-500 mt-1 leading-4">Kelola data profil akademik, NIDN, program studi, dan penetapan multi-peran pengguna (Admin, Reviewer, Peneliti).</p>
+            <h1 class="text-xl font-bold text-[#0B2A59] leading-7">Pengaturan User &amp; Roles (Peran Pengguna)</h1>
+            <p class="text-xs text-slate-500 mt-1 leading-4">Manajemen Akun Dosen & Reviewer: Kelola seluruh email atau username yang terdaftar dalam sistem dan tentukan roles (tugas) setiap pengguna melalui kotak centang peran (Admin, Reviewer, Peneliti). Satu pengguna dapat memiliki lebih dari satu role.</p>
         </div>
         <div>
             <button @click="userModalOpen = true" type="button" 
-                    class="inline-flex items-center justify-center h-12 px-6 rounded-xl text-xs font-semibold text-white bg-[#0B2A59] hover:bg-blue-900 transition-all duration-150 shadow-sm active:scale-[0.98] leading-4">
+                    class="inline-flex items-center justify-center h-12 px-6 rounded-xl text-xs font-semibold text-white bg-[#0B2A59] hover:bg-blue-900 transition-all duration-150 shadow-xs active:scale-[0.98] leading-4">
                 <span>+ Daftarkan Akun Baru</span>
             </button>
         </div>
     </div>
 
-    <!-- Sub Menu Filter Peran Pengguna (Sesuai Kebutuhan SIM P3M Admin View) -->
-    <div class="bg-white border border-slate-200 rounded-2xl p-2 shadow-sm">
+    <!-- Sub Menu Filter Peran Pengguna (Sesuai Dokumen Acuan: 1. Admin, 2. Reviewer, 3. Peneliti) -->
+    <div class="bg-white border border-slate-200 rounded-2xl p-2 shadow-xs">
         <nav class="flex space-x-2 overflow-x-auto text-xs font-semibold">
             <a href="{{ route('admin.users.index', array_merge(request()->except('role', 'page'), ['role' => 'semua'])) }}"
-               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl transition-colors whitespace-nowrap {{ $selectedRole === 'semua' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl transition-colors whitespace-nowrap {{ $selectedRole === 'semua' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                 <span>Semua Pengguna</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] {{ $selectedRole === 'semua' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700' }}">
+                <span class="px-2 py-1 rounded-full text-xs font-semibold {{ $selectedRole === 'semua' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700' }}">
                     {{ $stats['total'] }}
                 </span>
             </a>
             <a href="{{ route('admin.users.index', array_merge(request()->except('role', 'page'), ['role' => 'admin'])) }}"
-               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl transition-colors whitespace-nowrap {{ $selectedRole === 'admin' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-                <span>Admin</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] {{ $selectedRole === 'admin' ? 'bg-white/20 text-white' : 'bg-purple-100 text-purple-800' }}">
+               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl transition-colors whitespace-nowrap {{ $selectedRole === 'admin' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                <span>1. Admin</span>
+                <span class="px-2 py-1 rounded-full text-xs font-semibold {{ $selectedRole === 'admin' ? 'bg-white/20 text-white' : 'bg-purple-100 text-purple-800' }}">
                     {{ $stats['admin'] }}
                 </span>
             </a>
             <a href="{{ route('admin.users.index', array_merge(request()->except('role', 'page'), ['role' => 'reviewer'])) }}"
-               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl transition-colors whitespace-nowrap {{ $selectedRole === 'reviewer' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-                <span>Reviewer</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] {{ $selectedRole === 'reviewer' ? 'bg-white/20 text-white' : 'bg-amber-100 text-amber-800' }}">
+               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl transition-colors whitespace-nowrap {{ $selectedRole === 'reviewer' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                <span>2. Reviewer</span>
+                <span class="px-2 py-1 rounded-full text-xs font-semibold {{ $selectedRole === 'reviewer' ? 'bg-white/20 text-white' : 'bg-amber-100 text-amber-800' }}">
                     {{ $stats['reviewer'] }}
                 </span>
             </a>
             <a href="{{ route('admin.users.index', array_merge(request()->except('role', 'page'), ['role' => 'peneliti'])) }}"
-               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl transition-colors whitespace-nowrap {{ $selectedRole === 'peneliti' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-                <span>Peneliti</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] {{ $selectedRole === 'peneliti' ? 'bg-white/20 text-white' : 'bg-blue-100 text-blue-800' }}">
+               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl transition-colors whitespace-nowrap {{ $selectedRole === 'peneliti' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                <span>3. Peneliti</span>
+                <span class="px-2 py-1 rounded-full text-xs font-semibold {{ $selectedRole === 'peneliti' ? 'bg-white/20 text-white' : 'bg-blue-100 text-[#0B2A59]' }}">
                     {{ $stats['peneliti'] }}
                 </span>
             </a>
         </nav>
     </div>
 
+    <!-- Banner Panduan Multi-Role Sesuai Spesifikasi PRD & Dokumen Acuan -->
+    <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-4 sm:p-5 text-xs text-blue-950 flex items-start gap-3 shadow-xs">
+        <svg class="w-5 h-5 text-[#0B2A59] shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <div class="space-y-1">
+            <strong class="font-bold text-[#0B2A59] block text-sm leading-5">Penetapan Peran (Multi-Role) Pengguna Terdaftar</strong>
+            <p class="leading-5 text-slate-700">
+                Administrator dapat menentukan <em>roles</em> (tugas) dari setiap pengguna yang telah terdaftar dengan mencentang kotak peran (<strong>Admin</strong>, <strong>Reviewer</strong>, <strong>Peneliti</strong>) pada kolom penetapan peran, kemudian klik tombol <strong>Simpan</strong>. Satu pengguna dapat memiliki lebih dari satu role secara bersamaan (misalnya seorang dosen peneliti yang juga bertindak sebagai reviewer).
+            </p>
+        </div>
+    </div>
+
     <!-- Filter & Pencarian -->
-    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+    <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-xs">
         <form method="GET" action="{{ route('admin.users.index') }}" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <input type="hidden" name="role" value="{{ $selectedRole }}">
             <div class="sm:col-span-3">
                 <label class="block text-xs font-semibold text-slate-700 mb-1 leading-4">Cari Nama Pengguna / Email / NIDN</label>
                 <div class="flex gap-2">
                     <input type="text" name="search" value="{{ request('search') }}" placeholder="Ketik nama dosen, email, atau NIDN/NIP..." class="w-full h-10 px-3 border-slate-300 rounded-lg text-xs leading-4">
-                    <button type="submit" class="h-10 px-6 bg-slate-800 text-white text-xs font-semibold rounded-lg hover:bg-slate-700 leading-4">Cari</button>
+                    <button type="submit" class="h-10 px-6 bg-[#0B2A59] text-white text-xs font-semibold rounded-lg hover:bg-blue-900 leading-4">Cari</button>
                     @if(request()->filled('search'))
                         <a href="{{ route('admin.users.index', ['role' => $selectedRole]) }}" class="h-10 px-4 border border-slate-300 text-slate-600 text-xs font-medium rounded-lg hover:bg-slate-50 flex items-center leading-4">Reset</a>
                     @endif
@@ -71,18 +82,18 @@
         </form>
     </div>
 
-    <!-- Tabel Data Pengguna -->
-    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+    <!-- Tabel Data Pengguna Terdaftar Sesuai Dokumen Acuan -->
+    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-slate-700 font-semibold uppercase tracking-wider leading-4">
-                        <th class="py-4 px-4">Nama Lengkap &amp; NIDN</th>
-                        <th class="py-4 px-4">Email</th>
-                        <th class="py-4 px-4 min-w-[280px]">Penetapan Peran (Multi-Peran)</th>
-                        <th class="py-4 px-4">Program Studi</th>
-                        <th class="py-4 px-4">Status</th>
-                        <th class="py-4 px-4 text-right">Aksi</th>
+                        <th class="py-4 px-4 min-w-[220px]">Nama Lengkap &amp; NIDN/NIP</th>
+                        <th class="py-4 px-4 min-w-[200px]">Email / Nama Pengguna</th>
+                        <th class="py-4 px-4 min-w-[320px]">Penetapan Roles (Multi-Role)</th>
+                        <th class="py-4 px-4 min-w-[140px]">Program Studi</th>
+                        <th class="py-4 px-4 min-w-[100px]">Status Akun</th>
+                        <th class="py-4 px-4 text-right min-w-[140px]">Tindakan</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -91,63 +102,66 @@
                             <td class="py-4 px-4">
                                 <div class="flex items-center gap-3">
                                     @if($usr->avatar && \Illuminate\Support\Facades\Storage::disk('public')->exists($usr->avatar))
-                                        <img src="{{ asset('storage/' . $usr->avatar) }}" alt="{{ $usr->name }}" class="w-8 h-8 rounded-full object-cover border border-slate-200 flex-shrink-0">
+                                        <img src="{{ asset('storage/' . $usr->avatar) }}" alt="{{ $usr->name }}" class="w-8 h-8 rounded-full object-cover border border-slate-200 shrink-0">
                                     @else
-                                        <div class="w-8 h-8 rounded-full bg-[#0B2A59]/10 text-[#0B2A59] font-bold text-xs flex items-center justify-center flex-shrink-0">
+                                        <div class="w-8 h-8 rounded-full bg-[#0B2A59]/10 text-[#0B2A59] font-bold text-xs flex items-center justify-center shrink-0">
                                             {{ strtoupper(substr($usr->name, 0, 1)) }}
                                         </div>
                                     @endif
                                     <div>
                                         <div class="font-bold text-slate-900 leading-5">{{ $usr->name }}</div>
-                                        <div class="text-[11px] text-slate-400 mt-0.5">NIDN/NIP: {{ $usr->nidn_nip ?? '-' }}</div>
+                                        <div class="text-xs text-slate-400 mt-1 leading-4">NIDN/NIP: {{ $usr->nidn_nip ?? '-' }}</div>
                                     </div>
                                 </div>
                             </td>
-                            <td class="py-4 px-4 text-slate-600 font-medium">{{ $usr->email }}</td>
+                            <td class="py-4 px-4 text-slate-700 font-medium">
+                                <div class="font-semibold text-slate-900 leading-4">{{ $usr->email }}</div>
+                                <div class="text-xs text-slate-400 mt-1 leading-4">ID: {{ $usr->nidn_nip ?? 'dosen-' . $usr->id }}</div>
+                            </td>
                             <td class="py-4 px-4">
                                 <form method="POST" action="{{ route('admin.users.update-roles', $usr) }}" class="space-y-2">
                                     @csrf
                                     @method('PATCH')
                                     <div class="flex flex-wrap items-center gap-3">
-                                        <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                                        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
                                             <input type="checkbox" name="roles[]" value="admin" {{ $usr->hasRole('admin') ? 'checked' : '' }} class="w-4 h-4 text-purple-700 rounded border-slate-300 focus:ring-purple-600">
-                                            <span class="text-xs font-semibold text-purple-900">Admin</span>
+                                            <span class="text-xs font-semibold text-purple-900 leading-4">Admin</span>
                                         </label>
-                                        <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                                        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
                                             <input type="checkbox" name="roles[]" value="reviewer" {{ $usr->hasRole('reviewer') ? 'checked' : '' }} class="w-4 h-4 text-amber-600 rounded border-slate-300 focus:ring-amber-500">
-                                            <span class="text-xs font-semibold text-amber-900">Reviewer</span>
+                                            <span class="text-xs font-semibold text-amber-900 leading-4">Reviewer</span>
                                         </label>
-                                        <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                                        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
                                             <input type="checkbox" name="roles[]" value="peneliti" {{ $usr->hasRole('peneliti') ? 'checked' : '' }} class="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500">
-                                            <span class="text-xs font-semibold text-blue-900">Peneliti</span>
+                                            <span class="text-xs font-semibold text-blue-900 leading-4">Peneliti</span>
                                         </label>
-                                        <button type="submit" class="h-8 px-3 bg-slate-800 hover:bg-[#0B2A59] text-white rounded-lg text-xs font-semibold transition-colors shadow-xs">
-                                            Simpan Peran
+                                        <button type="submit" class="h-8 px-3 bg-[#0B2A59] hover:bg-blue-900 text-white rounded-lg text-xs font-semibold transition-colors shadow-xs leading-4">
+                                            Simpan
                                         </button>
                                     </div>
-                                    <div class="flex flex-wrap items-center gap-1">
+                                    <div class="flex flex-wrap items-center gap-2 pt-1">
                                         @foreach($usr->getRolesList() as $r)
-                                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider 
-                                                {{ $r === 'admin' ? 'bg-purple-100 text-purple-800 border border-purple-200' : ($r === 'reviewer' ? 'bg-amber-100 text-amber-800 border border-amber-200' : 'bg-blue-100 text-blue-800 border border-blue-200') }}">
+                                            <span class="px-2 py-1 rounded text-xs font-bold uppercase tracking-wider 
+                                                {{ $r === 'admin' ? 'bg-purple-100 text-purple-800 border border-purple-200' : ($r === 'reviewer' ? 'bg-amber-100 text-amber-800 border border-amber-200' : 'bg-blue-100 text-[#0B2A59] border border-blue-200') }}">
                                                 {{ $r === 'peneliti' ? 'Peneliti' : ucfirst($r) }}
                                             </span>
                                         @endforeach
                                     </div>
                                 </form>
                             </td>
-                            <td class="py-4 px-4 text-slate-700 font-medium">
-                                {{ $usr->prodi ? $usr->prodi->kode_prodi : '-' }}
+                            <td class="py-4 px-4 text-slate-700 font-medium leading-4">
+                                {{ $usr->prodi ? $usr->prodi->kode_prodi : 'Non-Prodi' }}
                             </td>
                             <td class="py-4 px-4">
                                 @if($usr->status_aktif)
-                                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Aktif</span>
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 leading-4">Aktif</span>
                                 @else
-                                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800">Nonaktif</span>
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 leading-4">Nonaktif</span>
                                 @endif
                             </td>
                             <td class="py-4 px-4 text-right whitespace-nowrap">
                                 <div class="flex items-center justify-end gap-3">
-                                    <a href="{{ route('admin.users.edit', $usr) }}" class="inline-flex items-center gap-1 text-xs font-semibold text-[#0B2A59] hover:text-blue-900 transition-colors">
+                                    <a href="{{ route('admin.users.edit', $usr) }}" class="inline-flex items-center gap-1 text-xs font-semibold text-[#0B2A59] hover:text-blue-900 transition-colors leading-4">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
                                         <span>Sunting</span>
                                     </a>
@@ -156,12 +170,12 @@
                                         <form method="POST" action="{{ route('admin.users.toggle-status', $usr) }}" class="inline">
                                             @csrf
                                             @method('PATCH')
-                                            <button type="submit" class="text-xs font-semibold {{ $usr->status_aktif ? 'text-amber-600 hover:text-amber-800' : 'text-emerald-600 hover:text-emerald-800' }} transition-colors">
+                                            <button type="submit" class="text-xs font-semibold {{ $usr->status_aktif ? 'text-amber-600 hover:text-amber-800' : 'text-emerald-600 hover:text-emerald-800' }} transition-colors leading-4">
                                                 {{ $usr->status_aktif ? 'Nonaktifkan' : 'Aktifkan' }}
                                             </button>
                                         </form>
                                     @else
-                                        <span class="text-slate-400 italic">Akun Anda</span>
+                                        <span class="text-slate-400 italic text-xs leading-4">Akun Anda</span>
                                     @endif
                                 </div>
                             </td>
@@ -252,7 +266,7 @@
                 </div>
                 <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
                     <button type="button" @click="userModalOpen = false" class="h-10 px-4 border border-slate-300 text-xs font-semibold text-slate-700 rounded-xl hover:bg-slate-50">Batal</button>
-                    <button type="submit" class="h-10 px-6 bg-[#0B2A59] hover:bg-blue-900 text-white text-xs font-semibold rounded-xl shadow-sm">Simpan Akun</button>
+                    <button type="submit" class="h-10 px-6 bg-[#0B2A59] hover:bg-blue-900 text-white text-xs font-semibold rounded-xl shadow-xs">Simpan Akun</button>
                 </div>
             </form>
         </div>

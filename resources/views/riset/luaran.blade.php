@@ -25,7 +25,7 @@
                             <a href="{{ route('beranda') }}" class="hover:text-[#0B2A59] transition-colors">Beranda</a>
                         </li>
                         <li>
-                            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                             </svg>
                         </li>
@@ -33,7 +33,7 @@
                             <span class="text-slate-400">Riset</span>
                         </li>
                         <li>
-                            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                             </svg>
                         </li>
@@ -42,21 +42,12 @@
                 </nav>
 
                 <div class="max-w-3xl space-y-4">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100/70 border border-blue-200 text-[#0B2A59] text-xs font-semibold leading-4">
-                        <span class="w-2 h-2 rounded-full bg-yellow-500"></span>
-                        <span>Diseminasi Hasil Riset & Hilirisasi Vokasi Kemenhub</span>
-                    </div>
                     <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B2A59] tracking-tight leading-tight">
                         Luaran Penelitian & Pengembangan Vokasi
                     </h1>
                     <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
                         Etalase publikasi ilmiah, hak kekayaan intelektual (HKI), dan produk/jasa teknologi terapan sivitas akademika PKTJ Tegal yang mengadopsi lisensi terbuka, berorientasi keberlanjutan peta jalan, serta bermitra nyata dengan pemangku kepentingan transportasi darat.
                     </p>
-                    <div class="flex flex-wrap items-center gap-2 pt-2">
-                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-[#0B2A59] shadow-xs leading-4">D4 RSTJ</span>
-                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-[#0B2A59] shadow-xs leading-4">D4 TRO</span>
-                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-[#0B2A59] shadow-xs leading-4">D3 TO</span>
-                    </div>
                 </div>
 
                 <!-- 4 Kartu Metrik Capaian Luaran -->
@@ -139,9 +130,6 @@
                 
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
                     <div>
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#0B2A59] text-xs font-semibold leading-4 mb-2">
-                            <span>Visualisasi Statistik Luaran Riset</span>
-                        </div>
                         <h2 class="text-2xl sm:text-3xl font-bold text-[#0B2A59] tracking-tight leading-8">
                             Grafik Komposisi 3 Pilar Luaran & Sebaran Program Studi
                         </h2>
@@ -167,7 +155,7 @@
                         </div>
 
                         <div class="pt-2 border-t border-slate-100 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2 leading-4">
-                            <span class="inline-flex items-center gap-1.5 font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">
+                            <span class="inline-flex items-center gap-2 font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">
                                 <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                                 {{ $openLicenseCount }} Adopsi Lisensi Terbuka
                             </span>
@@ -337,7 +325,7 @@
                             <div class="space-y-3">
                                 <!-- Lencana Kategori, Prodi & Tahun -->
                                 <div class="flex items-center justify-between gap-2 flex-wrap">
-                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                    <div class="flex items-center gap-2 flex-wrap">
                                         @if($item->kategori === 'publikasi')
                                             <span class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-100 text-blue-800 leading-4">
                                                 Publikasi Ilmiah
@@ -398,27 +386,27 @@
 
                                 <!-- Indikator Kepatuhan Dokumen Kebutuhan: Lisensi, Peta Jalan, Mitra, & Realisasi Dana -->
                                 <div class="space-y-2 pt-2 text-xs leading-4 border-t border-slate-100">
-                                    <div class="flex items-center gap-1.5">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 flex-shrink-0"></span>
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0"></span>
                                         <span class="text-slate-500 font-medium">Lisensi:</span>
                                         <span class="font-bold text-emerald-700 line-clamp-1">{{ $item->lisensi ?? 'Lisensi Standar Kedinasan' }}</span>
                                     </div>
 
-                                    <div class="flex items-center gap-1.5">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-blue-500 flex-shrink-0"></span>
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-blue-500 flex-shrink-0"></span>
                                         <span class="text-slate-500 font-medium">Roadmap:</span>
                                         <span class="font-semibold text-slate-700 line-clamp-1">{{ $item->fase_roadmap ?? 'Peta Jalan Riset PKTJ' }}</span>
                                     </div>
 
-                                    <div class="flex items-center gap-1.5">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-yellow-500 flex-shrink-0"></span>
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-yellow-500 flex-shrink-0"></span>
                                         <span class="text-slate-500 font-medium">Mitra:</span>
                                         <span class="font-semibold text-slate-700 line-clamp-1">{{ $item->mitra_kerjasama ?? 'PKTJ Mandiri' }}</span>
                                     </div>
 
                                     <!-- Indikator Realisasi Sumber Dana & Nominal -->
-                                    <div class="flex items-center gap-1.5">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 flex-shrink-0"></span>
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-indigo-500 flex-shrink-0"></span>
                                         <span class="text-slate-500 font-medium">Dana:</span>
                                         <span class="font-semibold text-slate-800 line-clamp-1">
                                             {{ $item->sumber_dana ?? 'DIPA PKTJ' }} • Rp {{ number_format($item->realisasi_dana ?? 0, 0, ',', '.') }}
@@ -430,10 +418,10 @@
 
                             <!-- Tombol Aksi Kartu -->
                             <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-                                <button @click="openDetail({{ json_encode($item) }})" type="button"
-                                        class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B2A59] hover:text-blue-900 leading-4 p-1">
+                                <button @click="openDetail(@js($item))" type="button"
+                                        class="inline-flex items-center gap-2 text-xs font-semibold text-[#0B2A59] hover:text-blue-900 leading-4 p-1 cursor-pointer">
                                     <span>Rincian & Kemanfaatan</span>
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                                 </button>
 
                                 <div class="flex items-center gap-2">
@@ -491,7 +479,7 @@
          class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs"
          @keydown.escape.window="detailModalOpen = false">
         
-        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-6 shadow-2xl max-h-full sm:max-h-[88vh] overflow-y-auto border border-slate-100"
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-6 shadow-2xl max-h-full sm:max-h-[85vh] overflow-y-auto border border-slate-100"
              @click.outside="detailModalOpen = false">
             
             <!-- Header Modal -->
@@ -574,7 +562,7 @@
                 <div class="flex items-center gap-2">
                     <template x-if="selectedOutput?.link_dokumen">
                         <a :href="selectedOutput?.link_dokumen" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl font-semibold text-[#0B2A59] border border-[#0B2A59] hover:bg-blue-50 transition-colors leading-4">
+                           class="inline-flex items-center gap-2 h-10 px-4 rounded-xl font-semibold text-[#0B2A59] border border-[#0B2A59] hover:bg-blue-50 transition-colors leading-4">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                             <span>Buka Tautan Luar</span>
                         </a>
@@ -582,7 +570,7 @@
 
                     <template x-if="selectedOutput?.berkas_luaran">
                         <a :href="'/riset/luaran/' + selectedOutput?.id + '/unduh'"
-                           class="inline-flex items-center gap-1.5 h-10 px-5 rounded-xl font-semibold text-white bg-[#0B2A59] hover:bg-blue-900 transition-colors leading-4 shadow-xs">
+                           class="inline-flex items-center gap-2 h-10 px-5 rounded-xl font-semibold text-white bg-[#0B2A59] hover:bg-blue-900 transition-colors leading-4 shadow-xs">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                             <span>Unduh Bukti PDF</span>
                         </a>
@@ -625,7 +613,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         position: 'bottom',
                         labels: {
                             boxWidth: 12,
-                            font: { family: 'Inter', size: 11 }
+                            font: { family: "'Poppins', sans-serif", size: 11 }
                         }
                     },
                     tooltip: {
@@ -686,7 +674,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         stacked: true,
                         grid: { display: false },
                         ticks: {
-                            font: { family: 'Inter', size: 11, weight: 'bold' },
+                            font: { family: "'Poppins', sans-serif", size: 11, weight: 'bold' },
                             color: '#0B2A59'
                         }
                     },
@@ -696,7 +684,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         grid: { color: '#E2E8F0', strokeDashArray: [4, 4] },
                         ticks: {
                             precision: 0,
-                            font: { family: 'Inter', size: 11 },
+                            font: { family: "'Poppins', sans-serif", size: 11 },
                             color: '#64748B'
                         }
                     }
@@ -706,7 +694,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         position: 'bottom',
                         labels: {
                             boxWidth: 12,
-                            font: { family: 'Inter', size: 11 }
+                            font: { family: "'Poppins', sans-serif", size: 11 }
                         }
                     },
                     tooltip: {

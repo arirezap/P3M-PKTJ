@@ -18,7 +18,7 @@
             </div>
             <div class="flex items-center gap-3 mt-1 flex-wrap">
                 <h1 class="text-2xl font-bold text-[#0B2A59] leading-8">Dokumen Laporan Akhir Kegiatan</h1>
-                <span class="px-2.5 py-1 rounded-full text-xs font-semibold capitalize {{ $proposal->jenis === 'penelitian' ? 'bg-blue-50 text-[#0B2A59] border border-blue-200' : 'bg-yellow-50 text-yellow-800 border border-yellow-200' }} leading-4">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold capitalize {{ $proposal->jenis === 'penelitian' ? 'bg-blue-50 text-[#0B2A59] border border-blue-200' : 'bg-yellow-50 text-yellow-800 border border-yellow-200' }} leading-4">
                     {{ $proposal->jenis }}
                 </span>
             </div>
@@ -93,7 +93,7 @@
                     </div>
                     <div>
                         <div class="text-xs font-bold leading-4 {{ $isCurrent ? 'text-[#0B2A59]' : ($isPassed ? 'text-emerald-900' : 'text-slate-700') }}">{{ $rInfo['label'] }}</div>
-                        <div class="text-[10px] text-slate-500 leading-3 mt-0.5">{{ $rInfo['desc'] }}</div>
+                        <div class="text-xs text-slate-500 leading-4 mt-0.5">{{ $rInfo['desc'] }}</div>
                     </div>
                 </div>
             @endforeach
@@ -123,7 +123,7 @@
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold text-slate-800">Ulasan & Skor Reviewer:</span>
                     @if($finalReport->total_skor_laporan !== null)
-                        <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-[#0B2A59] text-white">
+                        <span class="px-3 py-1 rounded text-xs font-bold bg-[#0B2A59] text-white">
                             Skor Akhir: {{ number_format($finalReport->total_skor_laporan, 1) }}
                         </span>
                     @endif
@@ -266,8 +266,8 @@
                         </div>
                         @if(!empty($luaran['jurnal']['doi_url']))
                             <div>
-                                <a href="{{ $luaran['jurnal']['doi_url'] }}" target="_blank" class="inline-flex items-center gap-1.5 text-blue-700 hover:underline font-semibold">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                <a href="{{ $luaran['jurnal']['doi_url'] }}" target="_blank" class="inline-flex items-center gap-2 text-blue-700 hover:underline font-semibold">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                                     <span>Tautan DOI Naskah Terbit</span>
                                 </a>
                             </div>
@@ -295,8 +295,8 @@
                         </div>
                         @if(!empty($luaran['prosiding']['link_prosiding']))
                             <div>
-                                <a href="{{ $luaran['prosiding']['link_prosiding'] }}" target="_blank" class="inline-flex items-center gap-1.5 text-blue-700 hover:underline font-semibold">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                <a href="{{ $luaran['prosiding']['link_prosiding'] }}" target="_blank" class="inline-flex items-center gap-2 text-blue-700 hover:underline font-semibold">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                                     <span>Tautan Naskah Prosiding</span>
                                 </a>
                             </div>
@@ -312,8 +312,8 @@
                         </div>
                         @if(!empty($luaran['produk']['link_dokumentasi']))
                             <div>
-                                <a href="{{ $luaran['produk']['link_dokumentasi'] }}" target="_blank" class="inline-flex items-center gap-1.5 text-blue-700 hover:underline font-semibold">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                <a href="{{ $luaran['produk']['link_dokumentasi'] }}" target="_blank" class="inline-flex items-center gap-2 text-blue-700 hover:underline font-semibold">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                                     <span>Tautan Dokumentasi Pengujian</span>
                                 </a>
                             </div>

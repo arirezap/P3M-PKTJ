@@ -122,8 +122,8 @@
                 </div>
             @endif
             <input type="file" id="berkas_laporan" name="berkas_laporan" accept="application/pdf"
-                   class="block w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#0B2A59] file:text-white hover:file:bg-blue-900 cursor-pointer">
-            <p class="text-[11px] text-slate-400 mt-1.5 leading-4">Format berkas: PDF (.pdf). Maksimal ukuran file: 10 MB. Kosongkan jika tidak ingin mengubah berkas.</p>
+                   class="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#0B2A59] file:text-white hover:file:bg-blue-900 cursor-pointer">
+            <p class="text-xs text-slate-400 mt-2 leading-4">Format berkas: PDF (.pdf). Maksimal ukuran file: 10 MB. Kosongkan jika tidak ingin mengubah berkas.</p>
             @error('berkas_laporan') <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span> @enderror
         </div>
 

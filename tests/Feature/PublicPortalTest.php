@@ -62,9 +62,10 @@ class PublicPortalTest extends TestCase
         $response->assertSee('Video Profil P3M PKTJ Tegal');
         $response->assertSee('https://www.youtube-nocookie.com/embed/5F_fNlPGBdQ', false);
 
-        // 3. Tampilan Berita Terkini & Agenda
+        // 3. Tampilan Berita Terkini & Agenda (Setiap Berita Memiliki Cover Foto Sesuai Dokumen Kebutuhan Excel)
         $response->assertSee('Berita Terkini dan Agenda P3M PKTJ');
         $response->assertSee('Publikasi Berita Terkini');
+        $response->assertSee('posts/sampul_berita_1.jpg');
 
         // 4. Tautan Jurnal Terhubung ke https://ktj.pktj.ac.id/
         $response->assertSee('https://ktj.pktj.ac.id/', false);

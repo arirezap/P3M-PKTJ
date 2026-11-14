@@ -42,13 +42,6 @@
             </nav>
 
             <div class="max-w-3xl space-y-4">
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100/70 border border-blue-200 text-[#0B2A59] text-xs font-semibold leading-4">
-                    <svg class="w-4 h-4 text-[#0B2A59]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                    </svg>
-                    <span>Layanan Penjaminan Mutu & Repositori Pedoman</span>
-                </div>
-                
                 <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B2A59] tracking-tight leading-8 sm:leading-10">
                     Panduan & Pedoman Mutu Tridharma
                 </h1>
@@ -114,8 +107,8 @@
                         Dokumen acuan pokok yang wajib dipedomani dalam penyusunan proposal, pelaksanaan kegiatan, hingga pertanggungjawaban luaran.
                     </p>
                 </div>
-                <div class="text-xs text-slate-500 font-medium flex items-center gap-1.5 leading-4">
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
+                <div class="text-xs text-slate-500 font-medium flex items-center gap-2 leading-4">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
                     <span>Tersedia untuk Diunduh Langsung</span>
                 </div>
             </div>
@@ -173,15 +166,15 @@
                             <!-- Metadata Info Kelipatan 4px -->
                             <div class="pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-xs text-slate-500 leading-4">
                                 <div>
-                                    <span class="block text-slate-400 text-[11px]">Tahun Berlaku</span>
+                                    <span class="block text-slate-400 text-xs">Tahun Berlaku</span>
                                     <strong class="text-slate-800 font-semibold">{{ $year }}</strong>
                                 </div>
                                 <div>
-                                    <span class="block text-slate-400 text-[11px]">Ukuran Berkas</span>
+                                    <span class="block text-slate-400 text-xs">Ukuran Berkas</span>
                                     <strong class="text-slate-800 font-semibold">{{ $fileSize }}</strong>
                                 </div>
                                 <div>
-                                    <span class="block text-slate-400 text-[11px]">Total Diunduh</span>
+                                    <span class="block text-slate-400 text-xs">Total Diunduh</span>
                                     <strong class="text-slate-800 font-semibold">{{ $downloads }}x</strong>
                                 </div>
                             </div>
@@ -201,7 +194,7 @@
                                         download_url: '{{ $downloadRoute }}'
                                     })"
                                     class="inline-flex items-center justify-center h-11 px-4 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 hover:text-[#0B2A59] transition-colors active:scale-[0.98] leading-4">
-                                <svg class="w-4 h-4 mr-1.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg class="w-4 h-4 mr-2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                                 </svg>
@@ -210,7 +203,7 @@
 
                             <a href="{{ $downloadRoute }}"
                                class="inline-flex items-center justify-center h-11 px-5 rounded-xl bg-[#0B2A59] hover:bg-blue-900 text-white text-xs font-semibold shadow-xs hover:shadow transition-all active:scale-[0.98] leading-4">
-                                <svg class="w-4 h-4 mr-1.5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg class="w-4 h-4 mr-2 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                                 </svg>
                                 <span>Unduh Berkas PDF</span>
@@ -252,7 +245,7 @@
                             Dosen menyusun proposal penelitian terapan atau pengabdian masyarakat mengacu pada buku pedoman, dilampiri dokumen mitra dan diunggah melalui portal SIM P3M.
                         </p>
                     </div>
-                    <div class="pt-4 mt-4 border-t border-slate-200 text-[11px] font-semibold text-slate-500 leading-4">
+                    <div class="pt-4 mt-4 border-t border-slate-200 text-xs font-semibold text-slate-500 leading-4">
                         Output: Usulan Terdaftar di SIM
                     </div>
                 </div>
@@ -268,7 +261,7 @@
                             Reviewer independen melakukan telaah substansi, kelayakan anggaran, dan dampak mitigasi keselamatan jalan. Proposal yang lolos diterbitkan SK penetapan penugasan.
                         </p>
                     </div>
-                    <div class="pt-4 mt-4 border-t border-slate-200 text-[11px] font-semibold text-slate-500 leading-4">
+                    <div class="pt-4 mt-4 border-t border-slate-200 text-xs font-semibold text-slate-500 leading-4">
                         Output: Kontrak Penugasan Riset/PkM
                     </div>
                 </div>
@@ -284,7 +277,7 @@
                             Pelaksanaan pengujian prototipe atau pendampingan masyarakat di desa binaan, disertai monitoring evaluasi kemajuan berkala oleh tim penjamin mutu P3M.
                         </p>
                     </div>
-                    <div class="pt-4 mt-4 border-t border-slate-200 text-[11px] font-semibold text-slate-500 leading-4">
+                    <div class="pt-4 mt-4 border-t border-slate-200 text-xs font-semibold text-slate-500 leading-4">
                         Output: Berita Acara Monev Lapangan
                     </div>
                 </div>
@@ -300,7 +293,7 @@
                             Penyampaian laporan akhir, pencatatan Hak Kekayaan Intelektual (HKI/Paten), publikasi pada jurnal ilmiah bereputasi, serta diseminasi kepada pemangku kepentingan.
                         </p>
                     </div>
-                    <div class="pt-4 mt-4 border-t border-slate-200 text-[11px] font-semibold text-slate-500 leading-4">
+                    <div class="pt-4 mt-4 border-t border-slate-200 text-xs font-semibold text-slate-500 leading-4">
                         Output: Sertifikat HKI & Publikasi
                     </div>
                 </div>
@@ -367,7 +360,7 @@
                         <input type="hidden" name="kategori" value="{{ $selectedKategori }}">
                     @endif
                     <div class="relative flex-1">
-                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                             </svg>
@@ -378,7 +371,7 @@
                                placeholder="Ketik kata kunci judul, topik pedoman, atau tahun terbit..." 
                                class="w-full h-11 pl-10 pr-4 rounded-xl border border-slate-300 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0B2A59] focus:border-transparent leading-4">
                     </div>
-                    <button type="submit" class="h-11 px-6 rounded-xl bg-[#0B2A59] hover:bg-blue-900 text-white text-xs font-semibold shadow-xs transition-colors flex items-center justify-center gap-1.5 leading-4">
+                    <button type="submit" class="h-11 px-6 rounded-xl bg-[#0B2A59] hover:bg-blue-900 text-white text-xs font-semibold shadow-xs transition-colors flex items-center justify-center gap-2 leading-4">
                         <span>Cari Dokumen</span>
                     </button>
                     @if(!empty($searchQuery) || $selectedKategori !== 'semua')
@@ -420,7 +413,7 @@
                     <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:shadow-md transition-shadow duration-200 flex flex-col justify-between">
                         <div class="space-y-3">
                             <div class="flex items-center justify-between gap-2">
-                                <span class="px-2.5 py-1 rounded-md text-[10px] font-bold border uppercase tracking-wider {{ $badgeTheme }} leading-3">
+                                <span class="px-3 py-1 rounded-md text-xs font-bold border uppercase tracking-wider {{ $badgeTheme }} leading-4">
                                     {{ $kategoriLabel }}
                                 </span>
                                 <span class="text-xs text-slate-400 font-medium leading-4">
@@ -436,7 +429,7 @@
                                 {{ $doc->deskripsi ?? 'Dokumen panduan penjamin mutu Tridharma Politeknik Keselamatan Transportasi Jalan.' }}
                             </p>
 
-                            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400 leading-4">
+                            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400 leading-4">
                                 <span>Ukuran: <strong class="text-slate-600">{{ $doc->file_size ?? 'PDF' }}</strong></span>
                                 <span>Diunduh: <strong class="text-slate-600">{{ $doc->download_count }}x</strong></span>
                             </div>
@@ -458,8 +451,8 @@
                             </button>
 
                             <a href="{{ route('layanan.panduan-pedoman.unduh', $doc) }}" 
-                               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#0B2A59] text-xs font-semibold transition-colors leading-4">
-                                <svg class="w-3.5 h-3.5 text-[#0B2A59]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                               class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#0B2A59] text-xs font-semibold transition-colors leading-4">
+                                <svg class="w-4 h-4 text-[#0B2A59]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                                 </svg>
                                 <span>Unduh PDF</span>
@@ -577,7 +570,7 @@
                 
                 <div class="flex items-start justify-between gap-4">
                     <div class="space-y-1">
-                        <span class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-blue-50 text-[#0B2A59] uppercase tracking-wider leading-3" x-text="activeDoc ? activeDoc.kategori : ''"></span>
+                        <span class="px-3 py-1 rounded-md text-xs font-bold bg-blue-50 text-[#0B2A59] uppercase tracking-wider leading-4" x-text="activeDoc ? activeDoc.kategori : ''"></span>
                         <h3 class="text-base sm:text-lg font-bold text-[#0B2A59] leading-6" x-text="activeDoc ? activeDoc.judul : ''"></h3>
                     </div>
                     <button type="button" @click="previewModalOpen = false" class="p-2 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors leading-4">
@@ -612,7 +605,7 @@
                         Tutup
                     </button>
                     <a :href="activeDoc ? activeDoc.download_url : '#'" 
-                       class="h-11 px-6 rounded-xl bg-[#0B2A59] hover:bg-blue-900 text-white text-xs font-semibold shadow-xs flex items-center gap-1.5 leading-4">
+                       class="h-11 px-6 rounded-xl bg-[#0B2A59] hover:bg-blue-900 text-white text-xs font-semibold shadow-xs flex items-center gap-2 leading-4">
                         <svg class="w-4 h-4 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                         </svg>

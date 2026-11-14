@@ -18,7 +18,7 @@
             </div>
             <div class="flex items-center gap-3 mt-1 flex-wrap">
                 <h1 class="text-2xl font-bold text-[#0B2A59] leading-8">Penyampaian Laporan Akhir Kegiatan</h1>
-                <span class="px-2.5 py-1 rounded-full text-xs font-semibold capitalize {{ $proposal->jenis === 'penelitian' ? 'bg-blue-50 text-[#0B2A59] border border-blue-200' : 'bg-yellow-50 text-yellow-800 border border-yellow-200' }} leading-4">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold capitalize {{ $proposal->jenis === 'penelitian' ? 'bg-blue-50 text-[#0B2A59] border border-blue-200' : 'bg-yellow-50 text-yellow-800 border border-yellow-200' }} leading-4">
                     {{ $proposal->jenis }}
                 </span>
             </div>
@@ -81,7 +81,7 @@
         <!-- ==================== BAGIAN 1: BERKAS LAPORAN AKHIR & RINGKASAN ==================== -->
         <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm">
             <div class="border-b border-slate-100 pb-4">
-                <span class="px-2.5 py-1 rounded bg-[#0B2A59] text-white text-[10px] font-bold tracking-wider uppercase">Bagian 1</span>
+                <span class="px-3 py-1 rounded bg-[#0B2A59] text-white text-xs font-bold tracking-wider uppercase">Bagian 1</span>
                 <h2 class="text-base font-bold text-slate-900 mt-2 leading-6">Naskah Laporan Akhir & Ringkasan Hasil</h2>
                 <p class="text-xs text-slate-500 mt-0.5 leading-4">Unggah dokumen laporan akhir lengkap sesuai format panduan penyusunan P3M PKTJ.</p>
             </div>
@@ -119,7 +119,7 @@
         <!-- ==================== BAGIAN 2: REALISASI SERAPAN ANGGARAN 100% ==================== -->
         <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm">
             <div class="border-b border-slate-100 pb-4">
-                <span class="px-2.5 py-1 rounded bg-[#0B2A59] text-white text-[10px] font-bold tracking-wider uppercase">Bagian 2</span>
+                <span class="px-3 py-1 rounded bg-[#0B2A59] text-white text-xs font-bold tracking-wider uppercase">Bagian 2</span>
                 <h2 class="text-base font-bold text-slate-900 mt-2 leading-6">Pembukuan Realisasi Serapan Anggaran Biaya (100%)</h2>
                 <p class="text-xs text-slate-500 mt-0.5 leading-4">Isi nominal realisasi belanja dan catatan peruntukan sesuai pos Rencana Anggaran Biaya (RAB) awal.</p>
             </div>
@@ -185,7 +185,7 @@
         <!-- ==================== BAGIAN 3: PEMUTAKHIRAN LUARAN DEFINITIF ==================== -->
         <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm">
             <div class="border-b border-slate-100 pb-4">
-                <span class="px-2.5 py-1 rounded bg-[#0B2A59] text-white text-[10px] font-bold tracking-wider uppercase">Bagian 3</span>
+                <span class="px-3 py-1 rounded bg-[#0B2A59] text-white text-xs font-bold tracking-wider uppercase">Bagian 3</span>
                 <h2 class="text-base font-bold text-slate-900 mt-2 leading-6">Pemutakhiran Luaran Akhir Definitif</h2>
                 <p class="text-xs text-slate-500 mt-0.5 leading-4">Isi tautan publikasi naskah terbit, nomor sertifikat HKI, atau dokumentasi purwarupa fisik.</p>
             </div>
@@ -258,7 +258,7 @@
         <!-- ==================== BAGIAN 4: PERNYATAAN & KONFIRMASI ==================== -->
         <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm">
             <div class="border-b border-slate-100 pb-4">
-                <span class="px-2.5 py-1 rounded bg-[#0B2A59] text-white text-[10px] font-bold tracking-wider uppercase">Bagian 4</span>
+                <span class="px-3 py-1 rounded bg-[#0B2A59] text-white text-xs font-bold tracking-wider uppercase">Bagian 4</span>
                 <h2 class="text-base font-bold text-slate-900 mt-2 leading-6">Pernyataan Tanggung Jawab Mutlak</h2>
             </div>
 

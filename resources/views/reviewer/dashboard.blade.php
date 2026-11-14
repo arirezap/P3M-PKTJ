@@ -140,9 +140,16 @@
                                     @endif
                                 </td>
                                 <td class="py-3 px-4 whitespace-nowrap">
-                                    @if($rev->proposal->monev)
-                                        <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase {{ $rev->proposal->monev->status_monev === 'dinilai' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-blue-50 text-blue-800 border border-blue-200' }}">
-                                            {{ $rev->proposal->monev->status_monev }}
+                                    @if($rev->proposal->monev && $rev->proposal->monev->status_monev !== 'draft')
+                                        @php
+                                            $monevStage = \App\Http\Controllers\Dosen\MonevProgressController::resolveStage($rev->proposal->monev->status_monev);
+                                        @endphp
+                                        <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase {{ $monevStage === 3 ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : ($monevStage === 2 ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-blue-50 text-blue-800 border border-blue-200') }}">
+                                            {{ \App\Http\Controllers\Dosen\MonevProgressController::stageLabel($rev->proposal->monev->status_monev) }}
+                                        </span>
+                                    @elseif($rev->proposal->monev)
+                                        <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-100 text-slate-600 border border-slate-200">
+                                            Draf
                                         </span>
                                     @else
                                         <span class="text-slate-400 text-[11px]">-</span>

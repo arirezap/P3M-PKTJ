@@ -40,6 +40,10 @@ Dalam seluruh antarmuka aplikasi (label tombol, menu, navigasi, notifikasi, pesa
 1. **Standar Teknis Hanya Ada di Kode & Dokumen**: Pedoman teknis seperti *Sistem Grid 4px*, *Multi-Device Responsive*, *Anti-AI Slop*, checklist pengerjaan, atau status kepatuhan adalah instruksi koding internal.
 2. **Dilarang Keras Tampil di Layar Pengguna**: Dilarang keras mencantumkan teks, badge, label, atau watermark kepatuhan teknis tersebut di footer, header, atau bagian antarmuka manapun. Terapkan standar teknis ke dalam kualitas koding dan styling, jangan pernah dipamerkan sebagai teks pada UI publik.
 
+### Mandat Larangan Keras Eyebrow Pill / Badge AI-Slop di Atas Judul Halaman
+1. **Dilarang Keras Memasang Eyebrow Pill / Badge di Atas Judul**: Dilarang keras memasang elemen pil melayang (*floating pill badge / pill tags*) berbentuk kapsul lonjong (`rounded-full` atau `rounded`) dengan aksen titik berwarna (*colored dot*) tepat di atas judul utama halaman (`h1`) atau judul seksi (`h2`) di seluruh antarmuka publik maupun CMS admin. Pola ini dikategorikan sebagai AI Slop.
+2. **Pengecualian Fungsional Terbatas**: Badge status fungsional di dalam sel tabel data (misalnya status proposal 'Diterima' / 'Revisi'), badge jumlah data pada tab filter, atau badge penanda prodi pada item katalog tetap diperbolehkan karena memiliki fungsi operasional langsung.
+
 ### Mandat 3 Program Studi PKTJ (Hanya 3 Prodi)
 Program Studi di lingkungan PKTJ Tegal hanya ada 3:
 1. **D4 RSTJ**: Rekayasa Sistem Transportasi Jalan
@@ -64,7 +68,7 @@ Dilarang keras menggunakan singkatan atau nama prodi di luar ketiga prodi terseb
 
 ### Mandat Graphify Knowledge Graph (Query Konteks & Update Pasca Sesi)
 1. **Pencarian Kode Relevan via `graphify query`**: Setiap kali akan memulai eksplorasi, meneliti arsitektur basis kode, atau merancang integrasi fitur baru, gunakan `graphify query "<kata kunci/pertanyaan>"` untuk menemukan node, file, dan relasi kode yang paling relevan dengan konteks.
-2. **Pembaruan Graf Wajib Setiap Task Selesai**: Setiap kali satu sesi tasklist atau pengerjaan fitur selesai diuji, wajib mengeksekusi perintah `graphify update .` di terminal untuk menjaga knowledge graph proyek tetap sinkron dan mutakhir.
+2. **Pembaruan Graf Wajib Setiap Selesai Tugas (Strict Automatic Update)**: Setiap kali satu tugas, fitur, perubahan dokumen, atau sesi koding berhasil diselesaikan dan diuji, AI Agent wajib mengeksekusi `graphify update .` di terminal sebelum mengakhiri giliran untuk memastikan graphify knowledge graph selalu sinkron dan mutakhir.
 
 ### Mandat Perencanaan & Wawancara Pengguna (Plan Mode & Grilling Interview)
 1. **Wajib Rencana Implementasi Terarah (Plan Mode)**: Dilarang langsung menulis kode secara membabi buta tanpa rencana tertulis. Buat dokumen rencana kerja (*Implementation Plan*) yang memuat arsitektur database, alur UI/UX, rute, kontroler, dan skenario pengujian.

@@ -9,10 +9,7 @@
     <!-- Sambutan & Status Sistem -->
     <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#0B2A59] text-xs font-semibold leading-4">
-                <span>Panel Kerja Administrator P3M</span>
-            </div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0B2A59] mt-2 leading-8 sm:leading-9">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0B2A59] leading-8 sm:leading-9">
                 Selamat Datang, {{ Auth::user()->name }}
             </h1>
             <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-2xl leading-5">
@@ -20,8 +17,8 @@
             </p>
         </div>
         <div class="flex items-center gap-2 flex-shrink-0">
-            <span class="inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 leading-4">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 mr-2 animate-pulse"></span>
+            <span class="inline-flex items-center px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 leading-4">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-pulse"></span>
                 <span>Sistem SIM Aktif & Terhubung</span>
             </span>
         </div>
@@ -64,12 +61,12 @@
 
                     <!-- Mini Stats Grid Kelipatan 4px -->
                     <div class="pt-4 border-t border-slate-100 grid grid-cols-2 gap-3 text-xs leading-4">
-                        <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
-                            <span class="text-slate-400 text-[11px] block">Total Usulan</span>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <span class="text-slate-400 text-xs block">Total Usulan</span>
                             <strong class="text-slate-800 text-sm font-extrabold">{{ $penelitianStats['total'] }} Usulan</strong>
                         </div>
-                        <div class="bg-amber-50/70 p-2.5 rounded-xl border border-amber-100">
-                            <span class="text-amber-700 text-[11px] block">Butuh Tindakan</span>
+                        <div class="bg-amber-50/70 p-3 rounded-xl border border-amber-100">
+                            <span class="text-amber-700 text-xs block">Butuh Tindakan</span>
                             <strong class="text-amber-800 text-sm font-extrabold">{{ $penelitianStats['butuh_tindakan'] }} Berkas</strong>
                         </div>
                     </div>
@@ -77,7 +74,7 @@
 
                 <div class="pt-6 mt-6 border-t border-slate-100">
                     <a href="{{ route('admin.penelitian.index') }}" 
-                       class="w-full h-11 px-4 rounded-xl bg-[#0B2A59] hover:bg-blue-900 text-white text-xs font-semibold shadow-xs flex items-center justify-center gap-2 transition-colors active:scale-[0.98] leading-4">
+                       class="w-full h-11 px-4 rounded-xl bg-[#0B2A59] hover:bg-blue-900 text-white text-xs font-semibold shadow-xs flex items-center justify-center gap-2 transition-colors active:scale-95 leading-4">
                         <span>Akses Modul Penelitian</span>
                         <svg class="w-4 h-4 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
@@ -111,12 +108,12 @@
 
                     <!-- Mini Stats Grid Kelipatan 4px -->
                     <div class="pt-4 border-t border-slate-100 grid grid-cols-2 gap-3 text-xs leading-4">
-                        <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
-                            <span class="text-slate-400 text-[11px] block">Total Usulan PkM</span>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <span class="text-slate-400 text-xs block">Total Usulan PkM</span>
                             <strong class="text-slate-800 text-sm font-extrabold">{{ $pengabdianStats['total'] }} Usulan</strong>
                         </div>
-                        <div class="bg-amber-50/70 p-2.5 rounded-xl border border-amber-100">
-                            <span class="text-amber-700 text-[11px] block">Butuh Tindakan</span>
+                        <div class="bg-amber-50/70 p-3 rounded-xl border border-amber-100">
+                            <span class="text-amber-700 text-xs block">Butuh Tindakan</span>
                             <strong class="text-amber-800 text-sm font-extrabold">{{ $pengabdianStats['butuh_tindakan'] }} Berkas</strong>
                         </div>
                     </div>
@@ -124,7 +121,7 @@
 
                 <div class="pt-6 mt-6 border-t border-slate-100">
                     <a href="{{ route('admin.pengabdian.index') }}" 
-                       class="w-full h-11 px-4 rounded-xl bg-[#0B2A59] hover:bg-blue-900 text-white text-xs font-semibold shadow-xs flex items-center justify-center gap-2 transition-colors active:scale-[0.98] leading-4">
+                       class="w-full h-11 px-4 rounded-xl bg-[#0B2A59] hover:bg-blue-900 text-white text-xs font-semibold shadow-xs flex items-center justify-center gap-2 transition-colors active:scale-95 leading-4">
                         <span>Akses Modul Pengabdian</span>
                         <svg class="w-4 h-4 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
@@ -159,21 +156,28 @@
 
                     <!-- Mini Stats Grid Kelipatan 4px -->
                     <div class="pt-4 border-t border-slate-100 grid grid-cols-2 gap-3 text-xs leading-4">
-                        <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
-                            <span class="text-slate-400 text-[11px] block">Dosen Terdaftar</span>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <span class="text-slate-400 text-xs block">Dosen Terdaftar</span>
                             <strong class="text-slate-800 text-sm font-extrabold">{{ $pengaturanStats['total_dosen'] }} Orang</strong>
                         </div>
-                        <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
-                            <span class="text-slate-400 text-[11px] block">Reviewer Aktif</span>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <span class="text-slate-400 text-xs block">Reviewer Aktif</span>
                             <strong class="text-slate-800 text-sm font-extrabold">{{ $pengaturanStats['reviewer_aktif'] }} Penilai</strong>
                         </div>
                     </div>
                 </div>
 
-                <div class="pt-6 mt-6 border-t border-slate-100">
+                <div class="pt-6 mt-6 border-t border-slate-100 space-y-2">
                     <a href="{{ route('admin.users.index') }}" 
-                       class="w-full h-11 px-4 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-xs flex items-center justify-center gap-2 transition-colors active:scale-[0.98] leading-4">
-                        <span>Buka Pengaturan Akun & Sistem</span>
+                       class="w-full h-11 px-4 rounded-xl bg-[#0B2A59] hover:bg-blue-900 text-white text-xs font-semibold shadow-xs flex items-center justify-center gap-2 transition-colors active:scale-95 leading-4">
+                        <span>Kelola Pengguna & Peran</span>
+                        <svg class="w-4 h-4 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </a>
+                    <a href="{{ route('admin.settings.profile') }}" 
+                       class="w-full h-11 px-4 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-xs flex items-center justify-center gap-2 transition-colors active:scale-95 leading-4">
+                        <span>Pengaturan Konten Portal</span>
                         <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                         </svg>
@@ -192,7 +196,7 @@
                 <h2 class="text-lg font-bold text-[#0B2A59] leading-6">Pipeline Tahapan Kegiatan (Submission s.d. Archive)</h2>
                 <p class="text-xs text-slate-500 mt-1 leading-4">Rekapitulasi sebaran seluruh usulan penelitian dan pengabdian masyarakat pada tiap fase proses.</p>
             </div>
-            <div class="text-xs font-semibold text-slate-600 bg-slate-100 px-3.5 py-1.5 rounded-xl border border-slate-200 self-start sm:self-auto leading-4">
+            <div class="text-xs font-semibold text-slate-600 bg-slate-100 px-4 py-2 rounded-xl border border-slate-200 self-start sm:self-auto leading-4">
                 Total {{ $penelitianStats['total'] + $pengabdianStats['total'] }} Usulan Terdata
             </div>
         </div>
@@ -201,80 +205,80 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
             
             <!-- Tahap 1: Submission -->
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
-                <div class="flex items-center justify-between text-slate-400 text-[11px] font-bold leading-3">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+                <div class="flex items-center justify-between text-slate-400 text-xs font-bold leading-4">
                     <span>01</span>
                     <span class="w-2 h-2 rounded-full bg-blue-500"></span>
                 </div>
                 <div class="text-xl font-black text-[#0B2A59] leading-6">{{ $pipelineStats['submission'] }}</div>
-                <div class="text-[11px] font-semibold text-slate-700 leading-4">Submission Masuk</div>
-                <div class="text-[10px] text-slate-400 leading-3">Tahap pengajuan</div>
+                <div class="text-xs font-bold text-slate-700 leading-4">Submission Masuk</div>
+                <div class="text-xs text-slate-400 leading-4">Tahap pengajuan</div>
             </div>
 
             <!-- Tahap 2: Verifikasi Berkas -->
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
-                <div class="flex items-center justify-between text-slate-400 text-[11px] font-bold leading-3">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+                <div class="flex items-center justify-between text-slate-400 text-xs font-bold leading-4">
                     <span>02</span>
                     <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
                 </div>
                 <div class="text-xl font-black text-[#0B2A59] leading-6">{{ $pipelineStats['verifikasi'] }}</div>
-                <div class="text-[11px] font-semibold text-slate-700 leading-4">Seleksi Berkas</div>
-                <div class="text-[10px] text-slate-400 leading-3">Administrasi</div>
+                <div class="text-xs font-bold text-slate-700 leading-4">Seleksi Berkas</div>
+                <div class="text-xs text-slate-400 leading-4">Administrasi</div>
             </div>
 
             <!-- Tahap 3: Penugasan & Review -->
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
-                <div class="flex items-center justify-between text-slate-400 text-[11px] font-bold leading-3">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+                <div class="flex items-center justify-between text-slate-400 text-xs font-bold leading-4">
                     <span>03</span>
                     <span class="w-2 h-2 rounded-full bg-purple-500"></span>
                 </div>
                 <div class="text-xl font-black text-[#0B2A59] leading-6">{{ $pipelineStats['review'] }}</div>
-                <div class="text-[11px] font-semibold text-slate-700 leading-4">Dalam Penilaian</div>
-                <div class="text-[10px] text-slate-400 leading-3">Reviewer substansi</div>
+                <div class="text-xs font-bold text-slate-700 leading-4">Dalam Penilaian</div>
+                <div class="text-xs text-slate-400 leading-4">Reviewer substansi</div>
             </div>
 
             <!-- Tahap 4: Revisi Proposal -->
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
-                <div class="flex items-center justify-between text-slate-400 text-[11px] font-bold leading-3">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+                <div class="flex items-center justify-between text-slate-400 text-xs font-bold leading-4">
                     <span>04</span>
                     <span class="w-2 h-2 rounded-full bg-amber-500"></span>
                 </div>
                 <div class="text-xl font-black text-[#0B2A59] leading-6">{{ $pipelineStats['revisi'] }}</div>
-                <div class="text-[11px] font-semibold text-slate-700 leading-4">Perbaikan Revisi</div>
-                <div class="text-[10px] text-slate-400 leading-3">Respons catatan</div>
+                <div class="text-xs font-bold text-slate-700 leading-4">Perbaikan Revisi</div>
+                <div class="text-xs text-slate-400 leading-4">Respons catatan</div>
             </div>
 
             <!-- Tahap 5: Penetapan / Didanai -->
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
-                <div class="flex items-center justify-between text-slate-400 text-[11px] font-bold leading-3">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+                <div class="flex items-center justify-between text-slate-400 text-xs font-bold leading-4">
                     <span>05</span>
                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                 </div>
                 <div class="text-xl font-black text-[#0B2A59] leading-6">{{ $pipelineStats['diterima'] }}</div>
-                <div class="text-[11px] font-semibold text-slate-700 leading-4">Didanai / Lolos</div>
-                <div class="text-[10px] text-slate-400 leading-3">Kontrak DIPA</div>
+                <div class="text-xs font-bold text-slate-700 leading-4">Didanai / Lolos</div>
+                <div class="text-xs text-slate-400 leading-4">Kontrak DIPA</div>
             </div>
 
             <!-- Tahap 6: Pelaksanaan & Monev -->
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
-                <div class="flex items-center justify-between text-slate-400 text-[11px] font-bold leading-3">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+                <div class="flex items-center justify-between text-slate-400 text-xs font-bold leading-4">
                     <span>06</span>
                     <span class="w-2 h-2 rounded-full bg-teal-500"></span>
                 </div>
                 <div class="text-xl font-black text-[#0B2A59] leading-6">{{ $pipelineStats['pelaksanaan'] }}</div>
-                <div class="text-[11px] font-semibold text-slate-700 leading-4">Pelaksanaan</div>
-                <div class="text-[10px] text-slate-400 leading-3">Monev lapangan</div>
+                <div class="text-xs font-bold text-slate-700 leading-4">Pelaksanaan</div>
+                <div class="text-xs text-slate-400 leading-4">Monev lapangan</div>
             </div>
 
             <!-- Tahap 7: Archive (Arsip Selesai) -->
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
-                <div class="flex items-center justify-between text-slate-400 text-[11px] font-bold leading-3">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+                <div class="flex items-center justify-between text-slate-400 text-xs font-bold leading-4">
                     <span>07</span>
                     <span class="w-2 h-2 rounded-full bg-slate-500"></span>
                 </div>
                 <div class="text-xl font-black text-[#0B2A59] leading-6">{{ $pipelineStats['archive'] }}</div>
-                <div class="text-[11px] font-semibold text-slate-700 leading-4">Arsip Selesai</div>
-                <div class="text-[10px] text-slate-400 leading-3">Archive permanen</div>
+                <div class="text-xs font-bold text-slate-700 leading-4">Arsip Selesai</div>
+                <div class="text-xs text-slate-400 leading-4">Archive permanen</div>
             </div>
 
         </div>
@@ -314,32 +318,32 @@
                                 : route('admin.pengabdian.index', ['search' => $prop->kode_usulan]);
                         @endphp
                         <tr class="hover:bg-slate-50/80 transition-colors">
-                            <td class="py-3.5 px-4 max-w-xs">
+                            <td class="py-4 px-4 max-w-xs">
                                 <span class="font-bold text-[#0B2A59] block">{{ $prop->kode_usulan }}</span>
-                                <div class="font-medium text-slate-900 leading-5 mt-0.5 line-clamp-2">{{ $prop->judul }}</div>
+                                <div class="font-medium text-slate-900 leading-5 mt-1 line-clamp-2">{{ $prop->judul }}</div>
                             </td>
-                            <td class="py-3.5 px-4">
-                                <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider {{ $prop->jenis === 'penelitian' ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800' }}">
+                            <td class="py-4 px-4">
+                                <span class="px-2 py-1 rounded text-xs font-bold uppercase tracking-wider {{ $prop->jenis === 'penelitian' ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800' }}">
                                     {{ $prop->jenis }}
                                 </span>
                             </td>
-                            <td class="py-3.5 px-4">
+                            <td class="py-4 px-4">
                                 <div class="font-medium text-slate-800">{{ $prop->ketua->name }}</div>
-                                <div class="text-[11px] text-slate-400">Prodi: {{ $prop->prodi->kode_prodi }}</div>
+                                <div class="text-xs text-slate-400">Prodi: {{ $prop->prodi->kode_prodi }}</div>
                             </td>
-                            <td class="py-3.5 px-4">
+                            <td class="py-4 px-4">
                                 <div class="font-semibold text-slate-700">TA {{ $prop->tahun_anggaran }}</div>
-                                <div class="text-slate-500 font-medium text-[11px]">Rp {{ number_format($prop->total_anggaran, 0, ',', '.') }}</div>
+                                <div class="text-xs text-slate-500 font-medium">Rp {{ number_format($prop->total_anggaran, 0, ',', '.') }}</div>
                             </td>
-                            <td class="py-3.5 px-4">
-                                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 leading-3">
+                            <td class="py-4 px-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 leading-4">
                                     {{ str_replace('_', ' ', $prop->status) }}
                                 </span>
                             </td>
-                            <td class="py-3.5 px-4 text-right">
-                                <a href="{{ $targetUrl }}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0B2A59] hover:bg-blue-900 text-white text-xs font-semibold shadow-xs transition-colors leading-4">
+                            <td class="py-4 px-4 text-right">
+                                <a href="{{ $targetUrl }}" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#0B2A59] hover:bg-blue-900 text-white text-xs font-semibold shadow-xs transition-colors leading-4">
                                     <span>Tugaskan Reviewer</span>
-                                    <span>→</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                                 </a>
                             </td>
                         </tr>
@@ -379,9 +383,12 @@
                         Kelola publikasi artikel kegiatan, diseminasi riset, dan pengumuman pembukaan *Call for Proposals*.
                     </p>
                 </div>
-                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
                     <span class="font-medium text-slate-400">{{ $stats['total_posts'] }} Konten Aktif</span>
-                    <span class="font-semibold text-[#0B2A59] group-hover:translate-x-1 transition-transform">Kelola →</span>
+                    <span class="font-semibold text-[#0B2A59] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                        <span>Kelola</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </span>
                 </div>
             </a>
 
@@ -397,9 +404,12 @@
                         Unggah dan kelola berkas Pedoman Riset/SDM, Pedoman PkM, Proses PkM, dan Buku Panduan SIM P3M.
                     </p>
                 </div>
-                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
                     <span class="font-medium text-slate-400">{{ $stats['total_documents'] }} File Terpasang</span>
-                    <span class="font-semibold text-[#0B2A59] group-hover:translate-x-1 transition-transform">Kelola →</span>
+                    <span class="font-semibold text-[#0B2A59] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                        <span>Kelola</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </span>
                 </div>
             </a>
 
@@ -415,9 +425,12 @@
                         Kelola data rekapitulasi capaian per prodi (D4 RSTJ, D4 TRO, D3 TO) untuk grafik dan tabel publik.
                     </p>
                 </div>
-                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
                     <span class="font-medium text-slate-400">{{ $stats['total_researches'] + $stats['total_community_services'] }} Data Rekap</span>
-                    <span class="font-semibold text-[#0B2A59] group-hover:translate-x-1 transition-transform">Kelola →</span>
+                    <span class="font-semibold text-[#0B2A59] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                        <span>Kelola</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </span>
                 </div>
             </a>
 

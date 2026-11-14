@@ -333,6 +333,16 @@
             </div>
         @endif
 
+        {{-- Tombol Aksi Login SIM P3M Khusus Mobile (Touch Target Ergonomis 44px / h-11) --}}
+        <div class="pt-4 border-t border-slate-200">
+            <a href="{{ route('login') }}" @click="mobileMenuOpen = false" 
+               class="flex items-center justify-center gap-2 w-full h-11 px-4 rounded-xl text-xs font-semibold text-white bg-[#0B2A59] hover:bg-blue-900 active:scale-[0.98] transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0B2A59] focus:ring-offset-2 leading-4">
+                <svg class="w-4 h-4 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
+                </svg>
+                <span>{{ $nav['navbar_login_button'] ?? 'Login SIM P3M' }}</span>
+            </a>
+        </div>
 
     </div>
 </header>

@@ -36,10 +36,6 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                     <div class="lg:col-span-8 space-y-4">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100/70 border border-blue-200 text-[#0B2A59] text-xs font-semibold leading-4">
-                            <span class="w-2 h-2 rounded-full bg-yellow-500"></span>
-                            <span>Tata Kelola Kelembagaan Vokasi Kemenhub</span>
-                        </div>
                         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B2A59] tracking-tight leading-tight">
                             {{ $settings['org_title'] ?? 'Struktur Organisasi P3M PKTJ' }}
                         </h1>
@@ -89,9 +85,6 @@
                 
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
                     <div>
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#0B2A59] text-xs font-semibold leading-4 mb-2">
-                            <span>Diagram Garis Komando & Koordinasi</span>
-                        </div>
                         <h2 class="text-2xl sm:text-3xl font-bold text-[#0B2A59] tracking-tight leading-8">Bagan Struktur Organisasi P3M</h2>
                         <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-5">Hierarki kepengurusan dan alur koordinasi fungsional kelembagaan P3M PKTJ.</p>
                     </div>
@@ -239,9 +232,6 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
                 
                 <div class="text-center max-w-3xl mx-auto space-y-3">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100/70 text-[#0B2A59] text-xs font-semibold leading-4">
-                        <span>Susunan Personil & Penugasan</span>
-                    </div>
                     <h2 class="text-2xl sm:text-3xl font-bold text-[#0B2A59] tracking-tight leading-8">
                         Daftar Pengurus & Pejabat Struktur Organisasi
                     </h2>

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\CommunityService;
 use App\Models\CommunityServiceOutput;
 use App\Models\Prodi;
+use App\Models\Proposal;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -18,7 +19,7 @@ class CommunityServiceOutputController extends Controller
      */
     public function index(Request $request): View
     {
-        $query = CommunityServiceOutput::with(['prodi', 'communityService'])->latest('tahun')->latest('id');
+        $query = CommunityServiceOutput::with(['prodi', 'communityService', 'proposal'])->latest('tahun')->latest('id');
 
         if ($request->filled('kategori') && $request->kategori !== 'semua') {
             $query->where('kategori', $request->kategori);
@@ -30,6 +31,14 @@ class CommunityServiceOutputController extends Controller
 
         if ($request->filled('tahun') && $request->tahun !== 'semua') {
             $query->where('tahun', $request->tahun);
+        }
+
+        if ($request->filled('sumber') && $request->sumber !== 'semua') {
+            if ($request->sumber === 'sim_p3m') {
+                $query->whereNotNull('proposal_id');
+            } elseif ($request->sumber === 'mandiri') {
+                $query->whereNull('proposal_id');
+            }
         }
 
         if ($request->filled('search')) {
@@ -57,8 +66,13 @@ class CommunityServiceOutputController extends Controller
     {
         $prodis = Prodi::where('status_aktif', true)->get();
         $communityServices = CommunityService::orderByDesc('tahun')->latest('id')->get();
+        $proposals = Proposal::pengabdian()
+            ->whereIn('status', ['diterima', 'pelaksanaan', 'laporan_akhir', 'selesai', 'archive'])
+            ->orderByDesc('tahun_anggaran')
+            ->latest('id')
+            ->get();
 
-        return view('admin.community-service-outputs.create', compact('prodis', 'communityServices'));
+        return view('admin.community-service-outputs.create', compact('prodis', 'communityServices', 'proposals'));
     }
 
     /**
@@ -69,6 +83,7 @@ class CommunityServiceOutputController extends Controller
         $validated = $request->validate([
             'kategori' => ['required', 'in:publikasi,ttg,modul,hki,desa_binaan'],
             'judul' => ['required', 'string'],
+            'proposal_id' => ['nullable', 'exists:proposals,id'],
             'community_service_id' => ['nullable', 'exists:community_services,id'],
             'prodi_id' => ['required', 'exists:prodis,id'],
             'pelaksana' => ['required', 'string', 'max:255'],
@@ -106,8 +121,13 @@ class CommunityServiceOutputController extends Controller
     {
         $prodis = Prodi::where('status_aktif', true)->get();
         $communityServices = CommunityService::orderByDesc('tahun')->latest('id')->get();
+        $proposals = Proposal::pengabdian()
+            ->whereIn('status', ['diterima', 'pelaksanaan', 'laporan_akhir', 'selesai', 'archive'])
+            ->orderByDesc('tahun_anggaran')
+            ->latest('id')
+            ->get();
 
-        return view('admin.community-service-outputs.edit', compact('communityServiceOutput', 'prodis', 'communityServices'));
+        return view('admin.community-service-outputs.edit', compact('communityServiceOutput', 'prodis', 'communityServices', 'proposals'));
     }
 
     /**
@@ -118,6 +138,7 @@ class CommunityServiceOutputController extends Controller
         $validated = $request->validate([
             'kategori' => ['required', 'in:publikasi,ttg,modul,hki,desa_binaan'],
             'judul' => ['required', 'string'],
+            'proposal_id' => ['nullable', 'exists:proposals,id'],
             'community_service_id' => ['nullable', 'exists:community_services,id'],
             'prodi_id' => ['required', 'exists:prodis,id'],
             'pelaksana' => ['required', 'string', 'max:255'],

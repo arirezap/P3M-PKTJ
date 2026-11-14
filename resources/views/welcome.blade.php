@@ -40,9 +40,6 @@
                         <!-- Headline & Identitas Kelembagaan -->
                         <div class="space-y-4 transition-all duration-300 ease-out transform"
                              :class="heroLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'">
-                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-blue-50 text-[#0B2A59] text-xs font-bold leading-4 border border-blue-100">
-                                <span>{!! $settings['hero_badge'] ?? 'Pusat Penelitian & Pengabdian kepada Masyarakat PKTJ' !!}</span>
-                            </div>
                             <h1 class="text-3xl sm:text-4xl lg:text-[40px] xl:text-[44px] font-extrabold text-slate-900 tracking-tight leading-[40px] sm:leading-[48px] lg:leading-[50px] xl:leading-[54px]">
                                 {!! $settings['hero_title'] ?? 'Riset Unggulan & Pengabdian Berbasis Keselamatan Transportasi Jalan' !!}
                             </h1>
@@ -148,10 +145,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
                 
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-4">
-                    <div class="space-y-1">
-                        <span class="text-xs font-bold uppercase tracking-wider text-yellow-600 leading-4">
-                            {{ $settings['news_badge'] ?? 'Informasi & Diseminasi Riset' }}
-                        </span>
+                    <div>
                         <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B2A59] tracking-tight leading-8 sm:leading-10">
                             {{ $settings['news_title'] ?? 'Berita Terkini dan Agenda P3M PKTJ' }}
                         </h2>

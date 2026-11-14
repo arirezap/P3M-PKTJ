@@ -37,4 +37,3 @@ class ImportPkm2025Command extends Command
         return self::SUCCESS;
     }
 }
-

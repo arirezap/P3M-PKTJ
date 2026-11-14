@@ -29,12 +29,6 @@
             
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div class="max-w-3xl space-y-3">
-                    @if(!empty($settings['roadmap_badge']))
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-blue-50 text-[#0B2A59] text-xs font-bold leading-4 border border-blue-100">
-                            <span>{{ $settings['roadmap_badge'] }}</span>
-                        </div>
-                    @endif
-
                     <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-8 sm:leading-9 lg:leading-10">
                         {{ $settings['roadmap_title'] ?? 'Roadmap Penelitian' }}
                     </h1>

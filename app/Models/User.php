@@ -173,4 +173,57 @@ class User extends Authenticatable
     {
         return $this->hasRole('reviewer');
     }
+
+    /**
+     * Scope pengguna aktif yang memiliki peran penilai (tunggal maupun multi-peran).
+     */
+    public function scopeActiveReviewers($query)
+    {
+        return $query->where('status_aktif', true)
+            ->where(function ($q) {
+                $q->where('role', 'reviewer')
+                    ->orWhereJsonContains('roles', 'reviewer');
+            });
+    }
+
+    /**
+     * Mendapatkan peran aktif saat ini dari sesi atau peran prioritas pengguna.
+     */
+    public function getActiveRole(): string
+    {
+        $sessionRole = session('active_role');
+        if ($sessionRole && $this->hasRole($sessionRole)) {
+            return ($sessionRole === 'dosen') ? 'peneliti' : $sessionRole;
+        }
+
+        // Jika ada nilai di kolom role utama, jadikan acuan peran awal
+        if (! empty($this->role) && $this->hasRole($this->role)) {
+            return ($this->role === 'dosen') ? 'peneliti' : $this->role;
+        }
+
+        if ($this->isAdmin()) {
+            return 'admin';
+        }
+
+        if ($this->isReviewer()) {
+            return 'reviewer';
+        }
+
+        return 'peneliti';
+    }
+
+    /**
+     * Menetapkan peran aktif pengguna ke dalam sesi.
+     */
+    public function setActiveRole(string $role): bool
+    {
+        $normalized = ($role === 'dosen') ? 'peneliti' : strtolower($role);
+        if ($this->hasRole($normalized)) {
+            session(['active_role' => $normalized]);
+
+            return true;
+        }
+
+        return false;
+    }
 }

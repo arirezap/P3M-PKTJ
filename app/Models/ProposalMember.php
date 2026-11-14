@@ -19,6 +19,12 @@ class ProposalMember extends Model
         'asal_instansi',
         'negara',
         'nidn_nim',
+        'nip_nik',
+        'jabatan_fungsional',
+        'prodi',
+        'fakultas_prodi',
+        'angkatan',
+        'status_anggota',
         'tugas',
     ];
 

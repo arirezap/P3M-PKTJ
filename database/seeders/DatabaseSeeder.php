@@ -12,6 +12,7 @@ use App\Models\Research;
 use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Storage;
 
 class DatabaseSeeder extends Seeder
 {
@@ -26,6 +27,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             OrganizationMemberSeeder::class,
             CollaborationSeeder::class,
+            ProposalDummyWorkflowSeeder::class,
         ]);
 
         $admin = User::where('role', 'admin')->first();
@@ -40,7 +42,32 @@ class DatabaseSeeder extends Seeder
         $dosenAgus = User::where('email', 'agus.setiawan@pktj.ac.id')->first();
         $dosenWahyu = User::where('email', 'wahyu.nugroho@pktj.ac.id')->first();
 
-        // 2. Data Awal Berita & Pengumuman
+        // 2. Data Awal Berita & Pengumuman (Setiap Berita Terkini Memiliki Cover Berupa Foto)
+        if (! Storage::disk('public')->exists('posts')) {
+            Storage::disk('public')->makeDirectory('posts');
+        }
+
+        $sampleImages = [
+            'posts/sampul_berita_1.jpg' => [11, 42, 89],   // Biru Kemenhub Deep #0B2A59
+            'posts/sampul_berita_2.jpg' => [30, 64, 175],  // Biru Mid #1E40AF
+            'posts/sampul_berita_3.jpg' => [15, 23, 42],   // Slate Gelap #0F172A
+        ];
+
+        foreach ($sampleImages as $imgPath => $rgb) {
+            if (! Storage::disk('public')->exists($imgPath) && extension_loaded('gd')) {
+                $img = imagecreatetruecolor(640, 360);
+                $bg = imagecolorallocate($img, $rgb[0], $rgb[1], $rgb[2]);
+                imagefill($img, 0, 0, $bg);
+                $yellow = imagecolorallocate($img, 234, 179, 8);
+                imagefilledrectangle($img, 0, 352, 640, 360, $yellow);
+                ob_start();
+                imagejpeg($img, null, 90);
+                $imgData = ob_get_clean();
+                imagedestroy($img);
+                Storage::disk('public')->put($imgPath, $imgData);
+            }
+        }
+
         $posts = [
             [
                 'judul' => 'Sosialisasi Panduan Call for Proposals Penelitian & Pengabdian PKTJ Tahun Anggaran 2026',
@@ -48,7 +75,7 @@ class DatabaseSeeder extends Seeder
                 'kategori' => 'pengumuman',
                 'ringkasan' => 'Pusat Penelitian dan Pengabdian kepada Masyarakat (P3M) mengumumkan pembukaan periode pengajuan usulan hibah DIPA institusi.',
                 'konten' => 'Dalam rangka meningkatkan mutu luaran riset terapan dan hilirisasi produk keselamatan transportasi jalan, P3M PKTJ membuka penerimaan proposal penelitian dan pengabdian kepada masyarakat untuk Tahun Anggaran 2026. Batas akhir pengajuan usulan melalui sistem SIM P3M adalah 30 April 2026.',
-                'gambar_sampul' => null,
+                'gambar_sampul' => 'posts/sampul_berita_1.jpg',
                 'user_id' => $admin ? $admin->id : null,
                 'status' => 'published',
                 'tanggal_publikasi' => now(),
@@ -60,7 +87,7 @@ class DatabaseSeeder extends Seeder
                 'kategori' => 'berita',
                 'ringkasan' => 'Dosen Prodi D4 TRO memaparkan inovasi perangkat keselamatan aktif pendeteksi titik buta pada armada bus dan truk.',
                 'konten' => 'Uji lapang sistem peringatan dini berbasis sensor ultrasonik dan pemrosesan citra digital berhasil membuktikan peningkatan kewaspadaan pengemudi saat bermanuver di jalan arteri sempit Pantura.',
-                'gambar_sampul' => null,
+                'gambar_sampul' => 'posts/sampul_berita_2.jpg',
                 'user_id' => $admin ? $admin->id : null,
                 'status' => 'published',
                 'tanggal_publikasi' => now()->subDays(3),
@@ -72,7 +99,7 @@ class DatabaseSeeder extends Seeder
                 'kategori' => 'agenda',
                 'ringkasan' => 'Pelatihan intensif penulisan manuskrip ilmiah bereputasi dan pendaftaran Hak Kekayaan Intelektual bagi seluruh civitas akademika.',
                 'konten' => 'Kegiatan diselenggarakan pada Ruang Rapat P3M Lt. 2 Kampus PKTJ Tegal menghadirkan narasumber reviewer nasional Kemdiktisaintek.',
-                'gambar_sampul' => null,
+                'gambar_sampul' => 'posts/sampul_berita_3.jpg',
                 'user_id' => $admin ? $admin->id : null,
                 'status' => 'published',
                 'tanggal_publikasi' => now()->addDays(5),

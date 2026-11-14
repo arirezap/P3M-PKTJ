@@ -247,11 +247,6 @@ class ProposalReviewController extends Controller
         ]);
 
         $konfirmasiHasil = $validated['konfirmasi_hasil'] ?? 'setuju';
-        if ($konfirmasiHasil === 'tidak_setuju') {
-            return back()->withInput()->withErrors([
-                'konfirmasi_hasil' => 'Anda wajib memilih konfirmasi "Setuju" untuk menyelesaikan penyerahan evaluasi Monev.',
-            ]);
-        }
 
         // Perhitungan Total Nilai Monev (Bobot: 25, 20, 10, 5, 10, 20, 10 = 100)
         $totalSkorMonev = (
@@ -264,12 +259,19 @@ class ProposalReviewController extends Controller
             ((float) $validated['monev_7'] * 0.10)
         );
 
+        $isCompleted = ($konfirmasiHasil === 'setuju');
+
         $monev->update([
             'total_skor_monev' => round($totalSkorMonev, 2),
             'catatan_reviewer' => $validated['catatan_reviewer'],
             'konfirmasi_hasil' => $konfirmasiHasil,
-            'status_monev' => 'dinilai',
+            'status_monev' => $isCompleted ? 'dinilai' : 'proses_penilaian',
         ]);
+
+        if (! $isCompleted) {
+            return redirect()->route('reviewer.reviews.show', $review)
+                ->with('success', "Draf evaluasi Monev untuk usulan {$proposal->kode_usulan} disimpan pada tahap Proses Penilaian. Pilih Setuju untuk menyelesaikan dan menerbitkan hasil.");
+        }
 
         return redirect()->route('reviewer.reviews.show', $review)
             ->with('success', "Penilaian instrumen Monev untuk usulan {$proposal->kode_usulan} berhasil disimpan.");
@@ -357,6 +359,14 @@ class ProposalReviewController extends Controller
             'konfirmasi_hasil' => $konfirmasiHasil,
             'status_laporan' => $validated['rekomendasi'],
         ]);
+
+        if ($validated['rekomendasi'] === 'diterima') {
+            $proposal->syncWithCollaboration();
+            if ($proposal->jenis === 'pengabdian') {
+                $proposal->syncWithCommunityService();
+                $proposal->syncWithCommunityServiceOutputs();
+            }
+        }
 
         return redirect()->route('reviewer.reviews.show', $review)
             ->with('success', "Penilaian Laporan Akhir untuk usulan {$proposal->kode_usulan} berhasil disimpan.");

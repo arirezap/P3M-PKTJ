@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\CommunityServiceOutput;
 use App\Models\Prodi;
+use App\Models\Proposal;
+use App\Models\ProposalFinalReport;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -230,5 +232,85 @@ class PublicCommunityServiceOutputPageTest extends TestCase
             'prodi_id' => $prodi->id,
             'pelaksana' => 'Prof. Suryo',
         ]);
+    }
+
+    public function test_proposal_final_report_approval_syncs_granular_community_service_outputs(): void
+    {
+        $dosen = User::where('role', 'dosen')->first() ?? User::factory()->create(['role' => 'dosen']);
+        $prodi = Prodi::where('kode_prodi', 'RSTJ')->first();
+
+        $proposal = Proposal::create([
+            'kode_usulan' => 'PKM-2026-TEST-OUTPUT',
+            'jenis' => 'pengabdian',
+            'judul' => 'Pengabdian Penerapan Alat Uji Rem Dinamis Angkutan Desa',
+            'abstrak' => 'Ringkasan kegiatan pengabdian rekayasa uji rem pedesaan.',
+            'prodi_id' => $prodi->id,
+            'user_id' => $dosen->id,
+            'tahun_anggaran' => 2026,
+            'skema' => 'PkM Kemitraan',
+            'nama_mitra' => 'Koperasi Angkutan Desa Tegal',
+            'lokasi_kegiatan' => 'Kabupaten Tegal',
+            'dana_usulan' => 25000000,
+            'dana_disetujui' => 25000000,
+            'status' => 'laporan_akhir',
+        ]);
+
+        ProposalFinalReport::create([
+            'proposal_id' => $proposal->id,
+            'user_id' => $dosen->id,
+            'file_laporan_akhir' => 'final_reports/test_laporan_akhir.pdf',
+            'capaian_luaran' => [
+                'jurnal' => [
+                    'nama_jurnal' => 'Jurnal Pengabdian Vokasi Transportasi',
+                    'doi_url' => 'https://doi.org/10.1234/jpvt.2026',
+                ],
+                'hki' => [
+                    'judul_hki' => 'Buku Panduan Pemeliharaan Rem Tromol Angkutan Desa',
+                    'nomor_hki' => 'EC002026998877',
+                ],
+                'produk' => [
+                    'spesifikasi' => 'Alat Portabel Dinamometer Uji Rem Kendaraan Roda Tiga',
+                    'link_dokumentasi' => 'https://p3m.pktj.ac.id/inovasi/rem-dinamis',
+                ],
+            ],
+            'status_laporan' => 'terkirim',
+            'tanggal_penyerahan' => now(),
+        ]);
+
+        $synced = $proposal->syncWithCommunityServiceOutputs();
+        $this->assertCount(3, $synced);
+
+        $this->assertDatabaseHas('community_service_outputs', [
+            'proposal_id' => $proposal->id,
+            'kategori' => 'publikasi',
+            'link_dokumen' => 'https://doi.org/10.1234/jpvt.2026',
+        ]);
+
+        $this->assertDatabaseHas('community_service_outputs', [
+            'proposal_id' => $proposal->id,
+            'kategori' => 'hki',
+            'judul' => 'Buku Panduan Pemeliharaan Rem Tromol Angkutan Desa',
+        ]);
+
+        $this->assertDatabaseHas('community_service_outputs', [
+            'proposal_id' => $proposal->id,
+            'kategori' => 'ttg',
+            'indikator_keberhasilan' => 'Alat Portabel Dinamometer Uji Rem Kendaraan Roda Tiga',
+        ]);
+
+        // Verifikasi pada halaman publik terhubung dengan badge usulan SIM P3M
+        $response = $this->get(route('pengabdian.luaran'));
+        $response->assertStatus(200);
+        $response->assertSee('SIM P3M: PKM-2026-TEST-OUTPUT');
+    }
+
+    public function test_admin_can_filter_outputs_by_sumber_sim_p3m(): void
+    {
+        $admin = User::where('role', 'admin')->first();
+        $this->assertNotNull($admin);
+
+        $response = $this->actingAs($admin)->get(route('admin.community-service-outputs.index', ['sumber' => 'sim_p3m']));
+        $response->assertStatus(200);
+        $response->assertSee('Data Hasil Analisis Luaran Pengabdian (PkM)');
     }
 }

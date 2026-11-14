@@ -21,7 +21,7 @@
     @if ($errors->any())
         <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 space-y-1">
             <div class="font-bold">Mohon periksa kembali isian formulir:</div>
-            <ul class="list-disc list-inside space-y-0.5">
+            <ul class="list-disc list-inside space-y-1">
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
                 @endforeach
@@ -99,6 +99,28 @@
                         <option value="selesai" {{ old('status_kerjasama') === 'selesai' ? 'selected' : '' }}>Selesai / Terarsip</option>
                     </select>
                 </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1 leading-4">
+                        Nilai Anggaran / Kontribusi Kemitraan (Rp)
+                    </label>
+                    <input type="number" step="1000" min="0" name="nilai_anggaran" value="{{ old('nilai_anggaran', 0) }}" placeholder="Contoh: 150000000" class="w-full h-11 px-3 border border-slate-300 rounded-lg text-xs leading-4 focus:ring-2 focus:ring-[#0B2A59] focus:outline-none">
+                </div>
+
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1 leading-4">
+                        Keterkaitan Usulan Proposal Penelitian / Pengabdian (SIM P3M)
+                    </label>
+                    <select name="proposal_id" class="w-full h-11 px-3 border border-slate-300 rounded-lg text-xs leading-4 focus:ring-2 focus:ring-[#0B2A59] focus:outline-none">
+                        <option value="">-- Tidak Terhubung / Kemitraan Non-Proposal --</option>
+                        @foreach ($proposals as $prop)
+                            <option value="{{ $prop->id }}" {{ old('proposal_id') == $prop->id ? 'selected' : '' }}>
+                                [{{ strtoupper($prop->jenis) }} - {{ $prop->kode_usulan }}] {{ $prop->judul }} (Ketua: {{ $prop->ketua?->name ?? 'Dosen PKTJ' }})
+                            </option>
+                        @endforeach
+                    </select>
+                    <span class="text-xs text-slate-500 mt-1 block leading-4">Hubungkan data kerjasama ini dengan usulan penelitian atau pengabdian terdaftar pada SIM P3M.</span>
+                </div>
             </div>
         </div>
 
@@ -138,8 +160,8 @@
                     <label class="block text-xs font-semibold text-slate-700 mb-1 leading-4">
                         Unggah Berkas Dokumen MoU / PKS (PDF)
                     </label>
-                    <input type="file" name="file_dokumen" accept=".pdf" class="w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-[#0B2A59] hover:file:bg-blue-100 border border-slate-300 rounded-lg h-11 pt-1.5 px-3">
-                    <span class="text-[11px] text-slate-400 mt-1 block">Format file wajib PDF, ukuran maksimal 10 MB.</span>
+                    <input type="file" name="file_dokumen" accept=".pdf" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-[#0B2A59] hover:file:bg-blue-100 border border-slate-300 rounded-lg h-11 pt-2 px-3">
+                    <span class="text-xs text-slate-400 mt-1 block leading-4">Format file wajib PDF, ukuran maksimal 10 MB.</span>
                 </div>
             </div>
 

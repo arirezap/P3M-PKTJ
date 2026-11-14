@@ -37,4 +37,3 @@ class ImportLuaran2025Command extends Command
         return self::SUCCESS;
     }
 }
-

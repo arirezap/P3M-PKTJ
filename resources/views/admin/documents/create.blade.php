@@ -17,7 +17,9 @@
     </div>
 
     <!-- Formulir Unggah Dokumen -->
-    <form method="POST" action="{{ route('admin.documents.store') }}" enctype="multipart/form-data" class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+    <form method="POST" action="{{ route('admin.documents.store') }}" enctype="multipart/form-data" 
+          x-data="{ kategori: '{{ old('kategori', request('kategori', 'pedoman_penelitian')) }}' }"
+          class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
         @csrf
 
         <!-- Judul Dokumen -->
@@ -32,7 +34,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
                 <label for="kategori" class="block text-xs font-semibold text-slate-700 mb-2 leading-4">Kategori Dokumen <span class="text-rose-500">*</span></label>
-                <select id="kategori" name="kategori" required class="w-full h-11 border-slate-300 rounded-xl text-xs leading-4">
+                <select id="kategori" name="kategori" x-model="kategori" required class="w-full h-11 border-slate-300 rounded-xl text-xs leading-4">
                     <option value="pedoman_penelitian" {{ old('kategori') == 'pedoman_penelitian' ? 'selected' : '' }}>Pedoman Penelitian dan Pengembangan SDM</option>
                     <option value="pedoman_pengabdian" {{ old('kategori') == 'pedoman_pengabdian' ? 'selected' : '' }}>Pedoman PkM dan Pengembangan Kualitas Kepakaran</option>
                     <option value="proses_pengabdian" {{ old('kategori') == 'proses_pengabdian' ? 'selected' : '' }}>Dokumen Proses Pengabdian kepada Masyarakat</option>
@@ -41,8 +43,8 @@
                     <option value="renstra_pengabdian" {{ old('kategori') == 'renstra_pengabdian' ? 'selected' : '' }}>Renstra Pengabdian kepada Masyarakat</option>
                     <option value="renstra" {{ old('kategori') == 'renstra' ? 'selected' : '' }}>Rencana Strategis (Renstra) Umum</option>
                     <option value="roadmap" {{ old('kategori') == 'roadmap' ? 'selected' : '' }}>Roadmap Penelitian</option>
-                    <option value="sop_penelitian" {{ old('kategori') == 'sop_penelitian' ? 'selected' : '' }}>SOP Penelitian</option>
-                    <option value="sop_pengabdian" {{ old('kategori') == 'sop_pengabdian' ? 'selected' : '' }}>SOP Pengabdian</option>
+                    <option value="sop_penelitian" {{ old('kategori', request('kategori')) == 'sop_penelitian' ? 'selected' : '' }}>SOP Penelitian</option>
+                    <option value="sop_pengabdian" {{ old('kategori', request('kategori')) == 'sop_pengabdian' ? 'selected' : '' }}>SOP Pengabdian</option>
                 </select>
             </div>
 
@@ -56,9 +58,15 @@
         <!-- Berkas Dokumen -->
         <div>
             <label for="file_dokumen" class="block text-xs font-semibold text-slate-700 mb-2 leading-4">Pilih Berkas Dokumen <span class="text-rose-500">*</span></label>
-            <input type="file" id="file_dokumen" name="file_dokumen" required accept=".pdf,.docx,.xlsx"
-                   class="w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-[#0B2A59] hover:file:bg-slate-200 leading-4">
-            <span class="text-[11px] text-slate-400 mt-1 block">Format diperbolehkan: PDF, DOCX, XLSX. Maksimal 20 MB.</span>
+            <input type="file" id="file_dokumen" name="file_dokumen" required 
+                   :accept="kategori.startsWith('sop') ? '.pdf' : '.pdf,.docx,.xlsx'"
+                   class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-[#0B2A59] hover:file:bg-slate-200 leading-4">
+            <template x-if="kategori.startsWith('sop')">
+                <span class="text-xs text-amber-700 font-semibold mt-1 block leading-4">Khusus Standar Operasional Prosedur (SOP), format berkas wajib PDF. Maksimal 20 MB.</span>
+            </template>
+            <template x-if="!kategori.startsWith('sop')">
+                <span class="text-xs text-slate-400 mt-1 block leading-4">Format berkas: PDF, DOCX, XLSX. Maksimal 20 MB.</span>
+            </template>
             @error('file_dokumen') <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span> @enderror
         </div>
 

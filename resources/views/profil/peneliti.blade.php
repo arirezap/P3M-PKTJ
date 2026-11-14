@@ -21,10 +21,6 @@
 
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
                 <div class="max-w-3xl space-y-3">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#0B2A59] text-xs font-semibold tracking-wide leading-4">
-                        <span class="w-2 h-2 rounded-full bg-[#0B2A59]"></span>
-                        <span>Basis Data Kepakaran Riset Terapan & Publikasi</span>
-                    </div>
                     <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B2A59] tracking-tight leading-8 sm:leading-10">Direktori Dosen &amp; Peneliti PKTJ</h1>
                     <p class="text-sm sm:text-base text-slate-600 leading-6 max-w-2xl">
                         Daftar dosen dan peneliti aktif di lingkungan Politeknik Keselamatan Transportasi Jalan beserta profil kepakaran, rekapitulasi riset terapan, dan publikasi ilmiah luaran HKI.

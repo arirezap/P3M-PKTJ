@@ -15,6 +15,8 @@ class ProposalBudget extends Model
         'kategori_belanja',
         'tahun_ke',
         'uraian',
+        'detail_item',
+        'penggunaan',
         'volume',
         'satuan',
         'harga_satuan',
@@ -33,5 +35,17 @@ class ProposalBudget extends Model
     public function proposal(): BelongsTo
     {
         return $this->belongsTo(Proposal::class);
+    }
+
+    public function getKategoriLabelAttribute(): string
+    {
+        return match ($this->kategori_belanja) {
+            'honorarium' => 'Honorarium',
+            'bahan_habis_pakai' => 'Bahan Habis Pakai',
+            'perjalanan_lapangan' => 'Biaya Perjalanan',
+            'sewa_alat' => 'Biaya Sewa',
+            'publikasi_diseminasi' => 'Publikasi / HKI',
+            default => ucwords(str_replace('_', ' ', $this->kategori_belanja ?? 'Lainnya')),
+        };
     }
 }

@@ -22,7 +22,7 @@ class PublicCommunityServiceCollaborationController extends Controller
         $prodis = Prodi::where('status_aktif', true)->orderBy('id')->get();
 
         // 2. Query Utama Kerjasama Pengabdian
-        $query = Collaboration::with('prodi')
+        $query = Collaboration::with(['prodi', 'proposal'])
             ->pengabdian()
             ->orderByDesc('tahun')
             ->latest('id');
@@ -86,6 +86,7 @@ class PublicCommunityServiceCollaborationController extends Controller
         $totalAktif = $allPengabdian->where('status_kerjasama', 'aktif')->count();
         $totalPemerintahBumn = $allPengabdian->whereIn('kategori_mitra', ['pemerintah', 'bumn'])->count();
         $totalDokumen = $allPengabdian->filter(fn ($c) => ! empty($c->file_dokumen))->count();
+        $totalNilaiAnggaran = $allPengabdian->sum('nilai_anggaran');
 
         // 6. Hitung Kategori Mitra untuk Filter Tabs
         $kategoriCounts = [
@@ -110,6 +111,7 @@ class PublicCommunityServiceCollaborationController extends Controller
             'totalAktif' => $totalAktif,
             'totalPemerintahBumn' => $totalPemerintahBumn,
             'totalDokumen' => $totalDokumen,
+            'totalNilaiAnggaran' => $totalNilaiAnggaran,
             'kategoriCounts' => $kategoriCounts,
         ]);
     }

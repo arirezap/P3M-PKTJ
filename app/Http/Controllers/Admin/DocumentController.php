@@ -17,10 +17,19 @@ class DocumentController extends Controller
      */
     public function index(Request $request): View
     {
-        $query = Document::latest();
+        $query = Document::latest('id');
 
         if ($request->filled('kategori') && $request->kategori !== 'semua') {
-            $query->where('kategori', $request->kategori);
+            $kategori = $request->kategori;
+            if ($kategori === 'pedoman_pokok') {
+                $query->whereIn('kategori', ['pedoman_penelitian', 'pedoman_pengabdian', 'proses_pengabdian', 'panduan_sistem', 'panduan']);
+            } elseif ($kategori === 'sop') {
+                $query->where('kategori', 'like', 'sop%');
+            } elseif ($kategori === 'renstra_roadmap') {
+                $query->whereIn('kategori', ['renstra_penelitian', 'renstra_pengabdian', 'renstra', 'roadmap']);
+            } else {
+                $query->where('kategori', $kategori);
+            }
         }
 
         if ($request->filled('search')) {
@@ -29,7 +38,17 @@ class DocumentController extends Controller
 
         $documents = $query->paginate(10)->withQueryString();
 
-        return view('admin.documents.index', compact('documents'));
+        $stats = [
+            'total' => Document::count(),
+            'pedoman' => Document::whereIn('kategori', ['pedoman_penelitian', 'pedoman_pengabdian', 'proses_pengabdian', 'panduan_sistem', 'panduan'])->count(),
+            'sop' => Document::where('kategori', 'like', 'sop%')->count(),
+            'sop_penelitian' => Document::where('kategori', 'sop_penelitian')->count(),
+            'sop_pengabdian' => Document::where('kategori', 'sop_pengabdian')->count(),
+            'renstra' => Document::whereIn('kategori', ['renstra_penelitian', 'renstra_pengabdian', 'renstra', 'roadmap'])->count(),
+            'total_unduhan' => (int) Document::sum('download_count'),
+        ];
+
+        return view('admin.documents.index', compact('documents', 'stats'));
     }
 
     /**
@@ -45,16 +64,19 @@ class DocumentController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
+        $isSop = in_array($request->kategori, ['sop_penelitian', 'sop_pengabdian']);
+        $fileMimes = $isSop ? 'pdf' : 'pdf,docx,xlsx';
+
         $validated = $request->validate([
             'judul' => ['required', 'string', 'max:255'],
             'kategori' => ['required', 'in:pedoman_penelitian,pedoman_pengabdian,proses_pengabdian,panduan_sistem,renstra,renstra_penelitian,renstra_pengabdian,roadmap,sop_penelitian,sop_pengabdian,panduan'],
             'deskripsi' => ['nullable', 'string', 'max:500'],
-            'file_dokumen' => ['required', 'file', 'mimes:pdf,docx,xlsx', 'max:20480'], // max 20MB
+            'file_dokumen' => ['required', 'file', 'mimes:'.$fileMimes, 'max:20480'], // max 20MB
             'tahun' => ['nullable', 'string', 'max:50'],
         ], [
             'judul.required' => 'Judul dokumen wajib diisi.',
             'file_dokumen.required' => 'Silakan pilih berkas dokumen yang akan diunggah.',
-            'file_dokumen.mimes' => 'Format berkas harus PDF, DOCX, atau XLSX.',
+            'file_dokumen.mimes' => $isSop ? 'Dokumen Standar Operasional Prosedur (SOP) wajib berformat PDF.' : 'Format berkas harus PDF, DOCX, atau XLSX.',
             'file_dokumen.max' => 'Ukuran berkas maksimal 20 MB.',
         ]);
 
@@ -93,12 +115,17 @@ class DocumentController extends Controller
      */
     public function update(Request $request, Document $document): RedirectResponse
     {
+        $isSop = in_array($request->kategori, ['sop_penelitian', 'sop_pengabdian']);
+        $fileMimes = $isSop ? 'pdf' : 'pdf,docx,xlsx';
+
         $validated = $request->validate([
             'judul' => ['required', 'string', 'max:255'],
             'kategori' => ['required', 'in:pedoman_penelitian,pedoman_pengabdian,proses_pengabdian,panduan_sistem,renstra,renstra_penelitian,renstra_pengabdian,roadmap,sop_penelitian,sop_pengabdian,panduan'],
             'deskripsi' => ['nullable', 'string', 'max:500'],
-            'file_dokumen' => ['nullable', 'file', 'mimes:pdf,docx,xlsx', 'max:20480'],
+            'file_dokumen' => ['nullable', 'file', 'mimes:'.$fileMimes, 'max:20480'],
             'tahun' => ['nullable', 'string', 'max:50'],
+        ], [
+            'file_dokumen.mimes' => $isSop ? 'Dokumen Standar Operasional Prosedur (SOP) wajib berformat PDF.' : 'Format berkas harus PDF, DOCX, atau XLSX.',
         ]);
 
         if ($request->hasFile('file_dokumen')) {

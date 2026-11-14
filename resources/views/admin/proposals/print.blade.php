@@ -210,20 +210,22 @@
                     <tbody>
                         <tr class="border-b border-slate-200">
                             <td class="w-48 p-2 font-bold bg-slate-50 text-slate-700 border-r border-slate-300">Status Instrumen Monev</td>
-                            <td class="p-2 font-bold uppercase text-slate-900">{{ $proposal->monev->status_monev }}</td>
+                            <td class="p-2 font-bold uppercase text-slate-900">{{ \App\Http\Controllers\Dosen\MonevProgressController::stageLabel($proposal->monev->status_monev) }}</td>
                             <td class="w-36 p-2 font-bold bg-slate-50 text-slate-700 border-r border-slate-300">Tanggal Pengisian</td>
                             <td class="p-2 text-slate-800">{{ $proposal->monev->created_at->format('d F Y') }}</td>
                         </tr>
                         <tr class="border-b border-slate-200">
                             <td class="p-2 font-bold bg-slate-50 text-slate-700 border-r border-slate-300">Capaian Indikator Kinerja</td>
-                            <td colspan="3" class="p-2 text-slate-800 leading-5">
-                                7 Indikator terisi lengkap. Realisasi luaran antara: <strong>{{ $proposal->monev->persentase_kemajuan ?? '50' }}%</strong>
+                            <td class="p-2 text-slate-800 leading-5">
+                                7 Indikator terisi lengkap. Capaian kegiatan: <strong>{{ $proposal->monev->capaian_penelitian ?? ($proposal->monev->persentase_kemajuan ?? '50') . '%' }}</strong>
                             </td>
+                            <td class="p-2 font-bold bg-slate-50 text-slate-700 border-r border-slate-300">Skor Evaluasi Monev</td>
+                            <td class="p-2 font-bold text-[#0B2A59]">{{ $proposal->monev->total_skor_monev !== null ? number_format((float) $proposal->monev->total_skor_monev, 2) : '-' }}</td>
                         </tr>
-                        @if($proposal->monev->catatan_monev)
+                        @if($proposal->monev->catatan_reviewer ?? $proposal->monev->catatan_monev)
                             <tr>
                                 <td class="p-2 font-bold bg-slate-50 text-slate-700 border-r border-slate-300">Catatan Reviewer Monev</td>
-                                <td colspan="3" class="p-2 text-slate-800 italic leading-4">"{{ $proposal->monev->catatan_monev }}"</td>
+                                <td colspan="3" class="p-2 text-slate-800 italic leading-4">"{{ $proposal->monev->catatan_reviewer ?? $proposal->monev->catatan_monev }}"</td>
                             </tr>
                         @endif
                     </tbody>

@@ -29,7 +29,8 @@ class AdminCmsTest extends TestCase
         $response = $this->actingAs($this->admin)->get('/admin/dashboard');
 
         $response->assertStatus(200);
-        $response->assertSee('Panel Kerja Administrator P3M');
+        $response->assertSee('Selamat Datang');
+        $response->assertSee('Pusat kendali Sistem Informasi Manajemen');
     }
 
     public function test_admin_can_view_and_create_posts(): void
@@ -113,5 +114,36 @@ class AdminCmsTest extends TestCase
 
         $responseDocs = $this->actingAs($this->dosen)->get('/admin/documents');
         $responseDocs->assertRedirect('/dosen/dashboard');
+    }
+
+    public function test_admin_layout_renders_sticky_sidebar_navigation_and_logout_accessibility(): void
+    {
+        $response = $this->actingAs($this->admin)->get('/admin/dashboard');
+        $response->assertStatus(200);
+
+        // Sidebar groups
+        $response->assertSee('Menu Utama');
+        $response->assertSee('Manajemen Usulan (SIM)');
+        $response->assertSee('Database Riset & PkM', false);
+        $response->assertSee('Publikasi & Dokumen', false);
+        $response->assertSee('Profil & Pengaturan Portal', false);
+
+        // Sidebar navigation items
+        $response->assertSee('Dasbor Utama');
+        $response->assertSee('Proposal & Penugasan', false);
+        $response->assertSee('Akun Pengguna & Peran', false);
+        $response->assertSee('Data Riset per Prodi');
+        $response->assertSee('Luaran Riset (Publikasi & HKI)', false);
+        $response->assertSee('Struktur Organisasi (SDM)', false);
+
+        // Sticky sidebar and viewport-locked classes
+        $response->assertSee('lg:sticky lg:top-0', false);
+        $response->assertSee('h-screen', false);
+
+        // High-availability logout buttons (in pinned sidebar footer and header)
+        $response->assertSee('Keluar Sistem');
+        $response->assertSee('Lihat Portal Publik');
+        $response->assertSee('Keluar');
+        $response->assertSee(route('logout'), false);
     }
 }

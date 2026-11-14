@@ -29,6 +29,21 @@
             @error('judul') <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span> @enderror
         </div>
 
+        <!-- Tautan Usulan SIM P3M (Opsional) -->
+        <div>
+            <label for="proposal_id" class="block text-xs font-semibold text-slate-700 mb-2 leading-4">Tautkan dengan Usulan SIM P3M (Opsional)</label>
+            <select id="proposal_id" name="proposal_id" class="w-full h-11 border-slate-300 rounded-xl text-xs leading-4">
+                <option value="">-- Tanpa Tautan Usulan Langsung --</option>
+                @foreach($proposals as $prop)
+                    <option value="{{ $prop->id }}" {{ old('proposal_id', $communityService->proposal_id) == $prop->id ? 'selected' : '' }}>
+                        [{{ $prop->kode_usulan ?? 'PKM-'.$prop->id }}] {{ Str::limit($prop->judul, 70) }} - {{ $prop->ketua?->name ?? 'Dosen Pengusul' }} ({{ $prop->tahun_anggaran }})
+                    </option>
+                @endforeach
+            </select>
+            <p class="text-xs text-slate-400 mt-1 leading-4">Pilih jika kegiatan ini bersumber dari proposal pengabdian yang terdaftar di SIM P3M.</p>
+            @error('proposal_id') <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span> @enderror
+        </div>
+
         <!-- Ringkasan / Kemanfaatan Pengabdian -->
         <div>
             <label for="ringkasan" class="block text-xs font-semibold text-slate-700 mb-2 leading-4">Ringkasan Kegiatan & Manfaat bagi Masyarakat</label>
@@ -130,7 +145,7 @@
             <div>
                 <label for="berkas_laporan" class="block text-xs font-semibold text-slate-700 mb-2 leading-4">Berkas Laporan PkM (PDF, Maks 10 MB)</label>
                 <input type="file" id="berkas_laporan" name="berkas_laporan" accept=".pdf"
-                       class="w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-[#0B2A59] hover:file:bg-slate-200">
+                       class="w-full text-xs text-slate-500 file:mr-4 file:py-3 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-[#0B2A59] hover:file:bg-slate-200">
                 @if($communityService->berkas_laporan)
                     <div class="mt-2 text-xs text-slate-500 flex items-center gap-2">
                         <span>Berkas saat ini:</span>

@@ -28,12 +28,6 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
             
             <div class="max-w-3xl space-y-3">
-                @if(!empty($settings['visi_badge']))
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-blue-50 text-[#0B2A59] text-xs font-bold leading-4 border border-blue-100">
-                        <span>{{ $settings['visi_badge'] }}</span>
-                    </div>
-                @endif
-
                 <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-8 sm:leading-9 lg:leading-10">
                     {{ $settings['page_title'] ?? 'Visi, Misi & Tujuan P3M' }}
                 </h1>

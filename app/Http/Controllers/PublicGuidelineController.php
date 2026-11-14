@@ -26,7 +26,7 @@ class PublicGuidelineController extends Controller
         $featuredDocs = [
             'pedoman_penelitian' => [
                 'key' => 'pedoman_penelitian',
-                'title' => 'Pedoman Penelitian & SDM',
+                'title' => 'Pedoman Penelitian dan Pengembangan Sumberdaya Manusia',
                 'subtitle' => 'Pengembangan Kapasitas Peneliti & Kode Etik',
                 'doc' => $docPedomanPenelitian,
                 'default_desc' => 'Pedoman tata kelola penelitian terapan vokasi transportasi jalan, pembinaan integritas akademik, serta peningkatan jenjang kepakaran dosen dan taruna PKTJ.',
@@ -35,7 +35,7 @@ class PublicGuidelineController extends Controller
             ],
             'pedoman_pengabdian' => [
                 'key' => 'pedoman_pengabdian',
-                'title' => 'Pedoman PkM & Kepakaran',
+                'title' => 'Pedoman Pengabdian kepada Masyarakat dan Pengembangan Kualitas Kepakaran',
                 'subtitle' => 'Hilirisasi Sains & Peningkatan Kualitas Kepakaran',
                 'doc' => $docPedomanPengabdian,
                 'default_desc' => 'Panduan komprehensif pelaksanaan pengabdian kepada masyarakat berbasis kepakaran keselamatan transportasi, pendampingan desa binaan, dan standardisasi bengkel rakyat.',
@@ -44,7 +44,7 @@ class PublicGuidelineController extends Controller
             ],
             'proses_pengabdian' => [
                 'key' => 'proses_pengabdian',
-                'title' => 'Proses Pengabdian kepada Masyarakat',
+                'title' => 'Dokumen Proses Pengabdian kepada Masyarakat',
                 'subtitle' => 'Standar Tahapan Pelaksanaan & Pelaporan',
                 'doc' => $docProsesPengabdian,
                 'default_desc' => 'Bagan alur dan tata laksana pengusulan, verifikasi kelayakan mitra, monev lapangan, hingga penyusunan laporan akhir dan publikasi luaran berdaya guna.',
@@ -53,7 +53,7 @@ class PublicGuidelineController extends Controller
             ],
             'panduan_sistem' => [
                 'key' => 'panduan_sistem',
-                'title' => 'Buku Panduan SIM P3M',
+                'title' => 'Buku Panduan Penggunaan Sistem Informasi (SIM P3M)',
                 'subtitle' => 'Panduan Teknis Operasional Portal Digital',
                 'doc' => $docPanduanSistem,
                 'default_desc' => 'Buku petunjuk teknis pengoperasian sistem informasi terpadu SIM P3M bagi Dosen Pengusul, Reviewer Substansi, dan Admin Verifikator.',

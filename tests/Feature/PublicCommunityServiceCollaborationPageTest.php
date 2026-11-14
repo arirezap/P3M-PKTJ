@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Collaboration;
 use App\Models\Prodi;
+use App\Models\Proposal;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -29,7 +30,7 @@ class PublicCommunityServiceCollaborationPageTest extends TestCase
         $response->assertSee('Total Kemitraan PkM');
         $response->assertSee('Kerjasama Aktif');
         $response->assertSee('Pemerintah & BUMN', false);
-        $response->assertSee('Dokumen Legalitas');
+        $response->assertSee('Komitmen Pendanaan PkM');
         $response->assertSee('Semua Kategori');
         $response->assertSee('BUMN / BUMD', false);
         $response->assertSee('Industri & Bengkel', false);
@@ -173,5 +174,120 @@ class PublicCommunityServiceCollaborationPageTest extends TestCase
         $deleteResponse = $this->actingAs($admin)->delete(route('admin.collaborations.destroy', $collab));
         $deleteResponse->assertRedirect(route('admin.collaborations.index'));
         $this->assertDatabaseMissing('collaborations', ['id' => $collab->id]);
+    }
+
+    public function test_public_page_displays_collaboration_budget_and_in_kind(): void
+    {
+        $prodi = Prodi::first();
+
+        Collaboration::create([
+            'nama_mitra' => 'PT Astra Daihatsu Motor Cabang Tegal',
+            'judul_kerjasama' => 'Pendampingan Standar Emisi dan Uji Servis Berkala',
+            'jenis_kegiatan' => 'pengabdian',
+            'kategori_mitra' => 'industri',
+            'prodi_id' => $prodi->id,
+            'nomor_mou_pks' => 'PKS/DAIHATSU/2026/01',
+            'tahun' => 2026,
+            'status_kerjasama' => 'aktif',
+            'nilai_anggaran' => 35000000,
+            'deskripsi' => 'Fasilitasi peralatan bengkel dan komitmen anggaran pelatihan teknisi.',
+        ]);
+
+        Collaboration::create([
+            'nama_mitra' => 'Komunitas Angkutan Pedesaan Pantura',
+            'judul_kerjasama' => 'Edukasi Manajemen Keselamatan Armada Logistik Mikro',
+            'jenis_kegiatan' => 'pengabdian',
+            'kategori_mitra' => 'lainnya',
+            'prodi_id' => $prodi->id,
+            'nomor_mou_pks' => 'MoU/ANGKOT-PANTURA/2026/02',
+            'tahun' => 2026,
+            'status_kerjasama' => 'aktif',
+            'nilai_anggaran' => 0,
+            'deskripsi' => 'Penyediaan armada uji dan lokasi pembinaan swadaya masyarakat.',
+        ]);
+
+        $response = $this->get(route('pengabdian.kerjasama'));
+        $response->assertStatus(200);
+        $response->assertSee('Komitmen Pendanaan PkM');
+        $response->assertSee('Rp 35.000.000');
+        $response->assertSee('In-Kind / Fasilitasi Lapangan');
+    }
+
+    public function test_pkm_proposal_syncs_with_collaboration(): void
+    {
+        $dosen = User::where('role', 'dosen')->first() ?? User::factory()->create(['role' => 'dosen']);
+        $prodi = Prodi::where('kode_prodi', 'RSTJ')->first();
+
+        $proposal = Proposal::create([
+            'kode_usulan' => 'PKM-2026-COLLAB-TEST',
+            'jenis' => 'pengabdian',
+            'judul' => 'Kemitraan Fasilitas Rambu Keselamatan di Kawasan Sekolah',
+            'abstrak' => 'Ringkasan kemitraan fasilitas keselamatan.',
+            'prodi_id' => $prodi->id,
+            'user_id' => $dosen->id,
+            'tahun_anggaran' => 2026,
+            'skema' => 'PkM Kemitraan',
+            'nama_mitra' => 'Dinas Perhubungan Kabupaten Tegal',
+            'dana_mitra' => 20000000,
+            'lokasi_kegiatan' => 'Kabupaten Tegal',
+            'dana_usulan' => 25000000,
+            'status' => 'diterima',
+        ]);
+
+        $collab = $proposal->syncWithCollaboration();
+        $this->assertNotNull($collab);
+        $this->assertEquals('pengabdian', $collab->jenis_kegiatan);
+        $this->assertEquals('Dinas Perhubungan Kabupaten Tegal', $collab->nama_mitra);
+        $this->assertEquals(20000000, (float) $collab->nilai_anggaran);
+
+        $this->assertDatabaseHas('collaborations', [
+            'proposal_id' => $proposal->id,
+            'jenis_kegiatan' => 'pengabdian',
+            'nama_mitra' => 'Dinas Perhubungan Kabupaten Tegal',
+        ]);
+
+        // Verifikasi pada halaman publik terhubung dengan badge usulan SIM P3M
+        $response = $this->get(route('pengabdian.kerjasama'));
+        $response->assertStatus(200);
+        $response->assertSee('SIM P3M: PKM-2026-COLLAB-TEST');
+    }
+
+    public function test_admin_can_link_pkm_proposal_when_creating_collaboration(): void
+    {
+        $admin = User::where('role', 'admin')->first();
+        $dosen = User::where('role', 'dosen')->first() ?? User::factory()->create(['role' => 'dosen']);
+        $prodi = Prodi::where('kode_prodi', 'RSTJ')->first();
+
+        $proposal = Proposal::create([
+            'kode_usulan' => 'PKM-2026-ADMIN-LINK',
+            'jenis' => 'pengabdian',
+            'judul' => 'Pengabdian Penerapan Modul Uji Emisi di Bengkel Rakyat',
+            'abstrak' => 'Deskripsi modul uji emisi.',
+            'prodi_id' => $prodi->id,
+            'user_id' => $dosen->id,
+            'tahun_anggaran' => 2026,
+            'skema' => 'PkM Kemitraan',
+            'status' => 'pelaksanaan',
+        ]);
+
+        $response = $this->actingAs($admin)->post(route('admin.collaborations.store'), [
+            'nama_mitra' => 'Gabungan Bengkel Motor Pantura',
+            'judul_kerjasama' => 'Penyuluhan dan Sertifikasi Standar Uji Emisi',
+            'jenis_kegiatan' => 'pengabdian',
+            'kategori_mitra' => 'industri',
+            'prodi_id' => $prodi->id,
+            'proposal_id' => $proposal->id,
+            'nomor_mou_pks' => 'PKS/BENGKEL-PANTURA/2026/08',
+            'tahun' => 2026,
+            'status_kerjasama' => 'aktif',
+            'nilai_anggaran' => 12500000,
+        ]);
+
+        $response->assertRedirect(route('admin.collaborations.index'));
+        $this->assertDatabaseHas('collaborations', [
+            'nama_mitra' => 'Gabungan Bengkel Motor Pantura',
+            'proposal_id' => $proposal->id,
+            'jenis_kegiatan' => 'pengabdian',
+        ]);
     }
 }

@@ -67,38 +67,38 @@
             <table class="w-full text-left border-collapse text-xs">
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-slate-700 font-semibold uppercase tracking-wider leading-4">
-                        <th class="py-3.5 px-4">Judul Penelitian</th>
-                        <th class="py-3.5 px-4">Prodi</th>
-                        <th class="py-3.5 px-4">Ketua Peneliti</th>
-                        <th class="py-3.5 px-4">Tahun</th>
-                        <th class="py-3.5 px-4">Sumber Dana</th>
-                        <th class="py-3.5 px-4">Anggaran</th>
-                        <th class="py-3.5 px-4 text-right">Aksi</th>
+                        <th class="py-3 px-4">Judul Penelitian</th>
+                        <th class="py-3 px-4">Prodi</th>
+                        <th class="py-3 px-4">Ketua Peneliti</th>
+                        <th class="py-3 px-4">Tahun</th>
+                        <th class="py-3 px-4">Sumber Dana</th>
+                        <th class="py-3 px-4">Anggaran</th>
+                        <th class="py-3 px-4 text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse($researches as $res)
                         <tr class="hover:bg-slate-50/80 transition-colors">
-                            <td class="py-3.5 px-4 max-w-xs font-medium text-slate-900 leading-5">
+                            <td class="py-3 px-4 max-w-xs font-medium text-slate-900 leading-5">
                                 {{ $res->judul }}
-                                <div class="text-[11px] text-slate-400 mt-0.5">Skema: {{ $res->skema ?? 'Penelitian Terapan' }}</div>
+                                <div class="text-xs text-slate-400 mt-0.5">Skema: {{ $res->skema ?? 'Penelitian Terapan' }}</div>
                                 @if($res->berkas_laporan)
-                                    <span class="inline-flex items-center gap-1 text-[10px] text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 mt-1 leading-3">
+                                    <span class="inline-flex items-center gap-1 text-xs text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 mt-1 leading-4">
                                         <svg class="w-3 h-3 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                                         <span>Berkas PDF</span>
                                     </span>
                                 @endif
                             </td>
-                            <td class="py-3.5 px-4">
-                                <span class="px-2 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-[#0B2A59] border border-blue-200">
+                            <td class="py-3 px-4">
+                                <span class="px-2 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-50 text-[#0B2A59] border border-blue-200">
                                     {{ $res->prodi->kode_prodi }}
                                 </span>
                             </td>
-                            <td class="py-3.5 px-4 text-slate-700 font-medium">{{ $res->ketua_peneliti }}</td>
-                            <td class="py-3.5 px-4 text-slate-600 font-semibold">{{ $res->tahun }}</td>
-                            <td class="py-3.5 px-4 text-slate-600">{{ $res->sumber_dana }}</td>
-                            <td class="py-3.5 px-4 font-semibold text-slate-800">Rp {{ number_format($res->anggaran, 0, ',', '.') }}</td>
-                            <td class="py-3.5 px-4 text-right space-x-2">
+                            <td class="py-3 px-4 text-slate-700 font-medium">{{ $res->ketua_peneliti }}</td>
+                            <td class="py-3 px-4 text-slate-600 font-semibold">{{ $res->tahun }}</td>
+                            <td class="py-3 px-4 text-slate-600">{{ $res->sumber_dana }}</td>
+                            <td class="py-3 px-4 font-semibold text-slate-800">Rp {{ number_format($res->anggaran, 0, ',', '.') }}</td>
+                            <td class="py-3 px-4 text-right space-x-2">
                                 <a href="{{ route('admin.researches.edit', $res) }}" class="text-[#0B2A59] hover:underline font-semibold">Ubah</a>
                                 <form method="POST" action="{{ route('admin.researches.destroy', $res) }}" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data riset ini?');">
                                     @csrf
@@ -137,14 +137,14 @@
             </div>
             <p class="text-xs text-slate-500 leading-5">
                 Gunakan format kolom CSV: <br>
-                <code class="bg-slate-100 px-2 py-0.5 rounded text-[11px] text-slate-800">Judul, KodeProdi, Ketua, Anggota, Tahun, Skema, SumberDana, Anggaran, Status</code>
+                <code class="bg-slate-100 px-2 py-0.5 rounded text-xs text-slate-800">Judul, KodeProdi, Ketua, Anggota, Tahun, Skema, SumberDana, Anggaran, Status</code>
                 <br>Contoh KodeProdi: <strong>RSTJ</strong>, <strong>TRO</strong>, <strong>TO</strong>.
             </p>
             <form method="POST" action="{{ route('admin.researches.import') }}" enctype="multipart/form-data" class="space-y-4">
                 @csrf
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-2 leading-4">Pilih Berkas CSV</label>
-                    <input type="file" name="file_csv" required accept=".csv,.txt" class="w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-[#0B2A59] hover:file:bg-slate-200">
+                    <input type="file" name="file_csv" required accept=".csv,.txt" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-[#0B2A59] hover:file:bg-slate-200">
                 </div>
                 <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-3">
                     <button type="button" @click="importModalOpen = false" class="h-10 px-4 border border-slate-300 text-xs font-semibold text-slate-700 rounded-xl hover:bg-slate-50">Batal</button>

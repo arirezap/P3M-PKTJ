@@ -2,9 +2,9 @@
 
 Dokumen ini dipakai ulang setiap kali ada fungsi, halaman, atau modul yang perlu diaudit. Salin bagian **Lembar Audit** di akhir dokumen, isi, lalu simpan hasilnya (misalnya di `docs/audit/2026-11-03-beranda.md`).
 
-Acuan utama: [AGENTS.md](AGENTS.md), [design.md](design.md), [PERENCANAAN_PROYEK_P3M.md](PERENCANAAN_PROYEK_P3M.md), [PRD.md](PRD.md), dan [Kebutuhan Website P3M rev.pdf](Kebutuhan%20Website%20P3M%20rev.pdf).
+Acuan utama: [AGENTS.md](AGENTS.md), [design.md](design.md), [PRODUCT.md](PRODUCT.md), [PERENCANAAN_PROYEK_P3M.md](PERENCANAAN_PROYEK_P3M.md), [PRD.md](PRD.md), [Kebutuhan Website P3M rev.xlsx](Kebutuhan%20Website%20P3M%20rev.xlsx), dan [Kebutuhan Website P3M rev.pdf](Kebutuhan%20Website%20P3M%20rev.pdf).
 
-Stack: Laravel 11, PHP 8.2, Blade, Tailwind CSS 3.4, Alpine.js 3, Vite 5, PHPUnit 10, Laravel Pint.
+Stack: Laravel 11, PHP 8.2, Blade, Tailwind CSS 3.4, Alpine.js 3, Vite 5, PHPUnit 10, Laravel Pint, Impeccable (Craft Floor & Detector).
 
 ---
 
@@ -269,6 +269,16 @@ Periksa setiap halaman pada lebar berikut (Chrome DevTools > Toggle Device Toolb
 - [ ] Label tombol berupa kata kerja yang jelas ("Simpan Perubahan", "Ajukan Usulan"), bukan "OK" atau "Klik di sini".
 - [ ] Format tanggal dan angka konsisten (misal `3 November 2026`, `Rp 15.000.000`).
 
+### B6. Standar Anti-AI Slop & Impeccable Craft Floor
+
+- [ ] **Bebas Tipografi AI Generik (`[overused-font]`)**: Dilarang menggunakan font bawaan AI seperti Inter. Seluruh tampilan publik dan admin wajib menggunakan Google Fonts **Poppins**.
+- [ ] **Bebas Aksen Garis Samping Palsu (`[side-tab]`)**: Dilarang menggunakan garis tepi samping tebal (`border-l-4`, `border-l-2`) pada kartu atau menu drawer mobile sebagai aksen instan. Gunakan seleksi latar belakang bersih dan halus (`bg-blue-50 text-[#0B2A59] rounded-lg`).
+- [ ] **Bebas Teks Abu-Abu di Latar Berwarna (`[gray-on-color]`)**: Dilarang menggunakan teks abu-abu (`text-slate-200`, `text-slate-600`) di atas permukaan berwarna. Pada latar biru tua (navy), gunakan rona turunan biru muda (`text-blue-100`), atau teks putih kontras tinggi.
+- [ ] **Bebas Benturan Garis Batas pada Sudut Membulat (`[border-accent-on-rounded]`)**: Dilarang menaruh garis aksen bawah (`border-b-2`) pada elemen dengan sudut membulat (`rounded-t-xl`). Gunakan garis bawah presisi murni (`-mb-px border-b-2`) atau bentuk pil/kartu tanpa border aksen berbenturan.
+- [ ] **Bebas Tab Pelangi (Rainbow Navigation Tabs)**: Seluruh tab aktif (penelitian, pengabdian, pengguna, filter tahun) wajib mempertahankan konsistensi warna primer institusi `bg-[#0B2A59] text-white`, bukan berganti warna acak (kuning, ungu, hijau, abu-abu).
+- [ ] **Bebas Gradien Neon & Kartu Melayang Liar**: Dilarang menggunakan bayangan neon tebal, gradien ungu/cyan khas template AI, atau kartu melayang yang mengaburkan konten akademik.
+- [ ] **Lolos Deteksi Impeccable**: Hasil pemindaian `npx impeccable detect --no-advisory resources/views/` wajib menghasilkan 0 anti-pattern (kode keluar 0).
+
 ---
 
 ## C. Kepatuhan Mandat Proyek & Kesesuaian Spesifikasi Kebutuhan
@@ -286,32 +296,80 @@ Ringkasan cepat. Setiap item terhubung ke pemeriksaan di bagian lain.
 | 5 | Tanpa catatan teknis pengembang di UI | B5 | [ ] |
 | 6 | Hanya 3 prodi PKTJ (D4 RSTJ, D4 TRO, D3 TO) | A7, B5 | [ ] |
 | 7 | Tanpa kata terlarang sesuai kebijakan proyek | B5, D3 | [ ] |
-| 8 | Semua konten publik dapat diubah dari CMS | Cek manual: teks di view tidak di-hardcode tanpa fallback dari `Setting` | [ ] |
+| 8 | Semua konten publik dapat diubah dari CMS (alamat 2 kampus PKTJ, email, telepon, menu & tombol header/footer) | Cek manual: teks di view tidak di-hardcode tanpa fallback dari `Setting` | [ ] |
 | 9 | Test lulus 100%, build Vite sukses, `composer audit` bersih | D1 | [ ] |
 | 10 | `graphify update .` dijalankan setelah perubahan kode | D1 | [ ] |
+| 11 | Lolos deteksi Impeccable (0 anti-pattern pada seluruh tampilan Blade) | B6, D1, D3 | [ ] |
 
-### C2. Kesesuaian Dokumen Kebutuhan (Kebutuhan Website P3M rev.pdf & PRD)
+### C2. Kesesuaian Dokumen Kebutuhan (Kebutuhan Website P3M rev.xlsx, Kebutuhan Website P3M rev.pdf & PRD)
 
-Pemeriksaan keselarasan fitur dengan dokumen spesifikasi kebutuhan (20 halaman acuan):
+Pemeriksaan keselarasan fitur dengan dokumen spesifikasi kebutuhan (Matriks Excel Kebutuhan Website P3M rev.xlsx & Dokumen Acuan 20 Halaman PDF):
 
-**Portal Publik (Halaman 1–2 PDF)**
-- [ ] **Homepage**: Menyajikan Profil Singkat P3M PKTJ, Video Profil tersemat, dan Berita Terkini.
-- [ ] **Profil (5 Sub-Menu)**: Rencana Strategis (Renstra Penelitian 2026-2031 & Renstra Pengabdian), Roadmap Penelitian, Visi Misi & Tujuan, Profil Peneliti (dosen aktif beserta data riset & publikasi), SDM (Struktur Organisasi).
-- [ ] **Riset (3 Sub-Menu)**: Kegiatan Penelitian (daftar per tahun & sumber dana dilengkapi grafik statistik dan tabel filter prodi/tahun), Luaran Penelitian (publikasi, HKI, produk/jasa lisensi terbuka), Kerjasama Penelitian tersusun per tahun.
-- [ ] **Pengabdian (3 Sub-Menu)**: Pengabdian Kepada Masyarakat (daftar per tahun & sumber dana dengan statistik grafik & tabel), Luaran Pengabdian (analisis luaran), Kerjasama Pengabdian tersusun per tahun.
-- [ ] **Layanan (2 Sub-Menu)**: Panduan dan Pedoman (pedoman riset SDM, pedoman pengabdian, proses pengabdian, panduan sistem), Standar Operasional Prosedur (SOP Penelitian dan SOP Pengabdian).
-- [ ] **Jurnal**: Terhubung langsung ke tautan portal jurnal berkala P3M.
-- [ ] **Pintu Masuk SIM P3M**: Formulir pendaftaran usulan, pemantauan progress, pengajuan biaya, dan peninjauan reviewer.
+**Portal Publik (Matriks Excel No. 1–5 & Dokumen PDF Halaman 1–2)**
+- [ ] **Homepage / Beranda (Sesuai Kebutuhan Website P3M rev.xlsx No. 1)**:
+  - **Tentang P3M**: Berisikan profil kelembagaan P3M PKTJ, visi misi ringkas, dan 3 Program Studi di lingkungan PKTJ (D4 RSTJ, D4 TRO, D3 TO). Seluruh teks dapat dikonfigurasi dinamis melalui CMS Admin (Pengaturan Profil).
+  - **Video Profil**: Berisikan pemutar video profil kelembagaan tersemat (*embedded iframe*) berasio 16:9 yang responsif dan tautan videonya dapat dikonfigurasi melalui CMS Admin (Pengaturan Video).
+  - **Berita Terkini**: Berisikan publikasi warta dan agenda kegiatan terbaru P3M di mana setiap item berita **wajib memiliki cover berupa foto** (`gambar_sampul`), tanggal publikasi, kategori, kutipan ringkasan, dan jendela baca lengkap (*modal reader*) interaktif.
+- [ ] **Profil > Rencana Strategis (Sesuai Kebutuhan Website P3M rev.xlsx No. 2)**:
+  - **Dua Dokumen Pokok**: Wajib berisikan **Dokumen Rencana Strategis Penelitian 2026-2031** dan **Dokumen Rencana Strategis Pengabdian Kepada Masyarakat**.
+  - **Tampilan Interaktif Berbasis Tab**: Kedua dokumen disajikan dalam tab interaktif (*Tab 1: Dokumen Renstra Penelitian 2026-2031* dan *Tab 2: Dokumen Renstra Pengabdian Kepada Masyarakat*) lengkap dengan penampil langsung (*embedded iframe PDF*) berasio lapang serta tombol "Unduh Berkas PDF".
+  - **Tugas Administrator di CMS**: Administrator bertugas mengunggah (*upload*), mengganti, atau memperbarui berkas PDF untuk **kedua dokumen tersebut** melalui CMS Pengaturan Renstra (`admin.settings.renstra`).
+- [ ] **Profil > Roadmap Penelitian (Sesuai Kebutuhan Website P3M rev.xlsx No. 2)**:
+  - **Dokumen Pokok**: Wajib berisikan **Dokumen Roadmap Penelitian** (Peta Jalan Riset Terapan Keselamatan Transportasi PKTJ).
+  - **Tampilan Interaktif Berkas Tersemat**: Menyajikan dokumen roadmap secara interaktif menggunakan penampil langsung (*embedded iframe PDF*) berasio lapang (tinggi 768px) yang responsif multi-device, dilengkapi bar aksi informasi dokumen dan tombol fungsional "Unduh Berkas PDF".
+  - **Tugas Administrator di CMS**: Administrator bertugas mengelola identitas halaman (lencana badge, judul, deskripsi pengantar, catatan HTML) serta mengunggah (*upload*), mengganti, atau memperbarui berkas PDF Dokumen Roadmap Penelitian (hingga 20 MB) melalui antarmuka CMS Pengaturan Roadmap (`admin.settings.roadmap`).
+- [ ] **Profil > Visi, Misi & Tujuan (Sesuai Kebutuhan Website P3M rev.xlsx No. 2)**:
+  - **Konten Pokok**: Wajib berisikan **Visi, Misi, dan Tujuan P3M** (Pusat Penelitian dan Pengabdian kepada Masyarakat Politeknik Keselamatan Transportasi Jalan).
+  - **Struktur Tampilan Tiga Bagian Terpadu**:
+    1. **Visi Kelembagaan**: Blok pernyataan visi utama jangka panjang berbasis keselamatan transportasi jalan berlatar navy (`#0B2A59`), beraksen kutipan kuning (`border-yellow-400`), dan narasi komitmen institusional.
+    2. **Butir Misi Utama**: Disajikan dalam format kartu kisi (*grid cards*) dengan penomoran berurutan rapi, memuat butir-butir misi operasional riset vokasi dan pengabdian masyarakat.
+    3. **Tujuan Strategis & Sasaran Mutu**: Disajikan dalam format kartu sasaran terstruktur yang memuat label sasaran mutu, judul target capaian, dan deskripsi indikator keberhasilan.
+  - **Tugas Administrator di CMS**: Administrator bertugas mengelola seluruh elemen secara dinamis melalui CMS Pengaturan Visi, Misi & Tujuan (`admin.settings.visi-misi`): mengedit badge lencana, judul utama, lead pengantar, pernyataan visi, menambah atau menghapus butir misi institusi secara fleksibel, serta menambah atau menghapus butir sasaran tujuan mutu (judul dan deskripsi sasaran).
+- [ ] **Profil > Profil Peneliti (Sesuai Kebutuhan Website P3M rev.xlsx No. 2)**:
+  - **Konten Pokok**: Wajib berisikan **Daftar Dosen dan Peneliti yang Aktif** di lingkungan PKTJ.
+  - **Pemenuhan Spesifikasi Portofolio (*Clickable*)**:
+    - **Nama Dosen Dapat Diklik**: Setiap nama dosen pada kartu direktori berwujud tautan langsung menuju halaman detail profil dosen bersangkutan (`profil.peneliti.show`).
+    - **Data Penelitian & Publikasi Dosen**: Halaman detail menyajikan rekam jejak akademik dosen secara komprehensif, mencakup identitas keilmuan (NIDN/NIP, 3 Program Studi di lingkungan PKTJ, jabatan fungsional, bidang kepakaran, tautan SINTA, Scopus, Google Scholar), **Data Kegiatan Penelitian** (rekapitulasi riset terapan per tahun, skema, sumber pendanaan, dan status), serta **Data Publikasi Ilmiah & Luaran HKI** (artikel jurnal, buku, paten, dan hak cipta/desain industri).
+  - **Fitur Direktori Publik**: Penyaringan (*filter*) berbasis 3 Program Studi di lingkungan PKTJ (D4 RSTJ, D4 TRO, D3 TO), kotak pencarian instan nama atau bidang keahlian, paginasi data, dan penanganan inisial elegan bagi peneliti tanpa foto profil.
+- [ ] **Profil > Sumber Daya Manusia (Sesuai Kebutuhan Website P3M rev.xlsx No. 2)**:
+  - **Konten Pokok**: Wajib berisikan **Struktur Organisasi** P3M PKTJ.
+  - **Struktur Tampilan Publik Terpadu**:
+    1. **Identitas & Legalitas Kelembagaan**: Menyajikan judul kelembagaan, narasi pengantar peran strategis P3M, nomor Surat Keputusan (SK Direktur PKTJ), masa bakti kepengurusan, dan rekapitulasi jumlah personil aktif.
+    2. **Bagan Visual Struktur Organisasi**: Menyajikan bagan grafis garis komando & koordinasi yang responsif, dilengkapi tombol interaktif "Perbesar Gambar" (*modal zoom*) dan "Unduh Bagan" (jika berkas bagan gambar diunggah), atau skema hierarki fungsional terstruktur (*tree view*) 4 tingkatan (Pengarah Institusional, Penanggung Jawab Akademik & Riset, Pimpinan Inti P3M, dan Koordinator Bidang Strategis).
+    3. **Daftar Susunan Pengurus & Pejabat Struktur**: Disajikan dalam format kartu profil (*member cards*) yang memuat foto pengurus (atau inisial elegan), nama lengkap beserta gelar, NIP/NIDN, jabatan struktural, nomor urut hierarki, dan uraian tugas wewenang kelembagaan.
+  - **Pengelolaan Penuh Seluruh Elemen Melalui CMS Admin (`admin.organization.index`)**:
+    - **Pengaturan Legalitas & Bagan Gambar**: Administrator dapat mengedit judul struktur, nomor SK Direktur, masa bakti/periode kepengurusan, teks narasi pengantar, serta mengunggah (*upload*), mengganti, atau menghapus berkas gambar bagan struktur organisasi (JPG, PNG, WEBP hingga 3 MB).
+    - **Manajemen Data Pengurus (CRUD Lengkap)**: Administrator dapat menambah pengurus baru, mengedit data (nama, NIP/NIDN, jabatan struktural, nomor urutan, deskripsi tugas, dan pasfoto), menghapus pengurus, mengatur urutan hierarki (*reorder*), serta mengaktifkan/menonaktifkan status keaktifan pengurus secara langsung (*toggle status aktif*).
+- [x] **Riset (3 Sub-Menu)**: Kegiatan Penelitian (daftar per tahun & sumber dana dilengkapi grafik statistik dan tabel filter prodi/tahun), Luaran Penelitian (publikasi, HKI, produk/jasa lisensi terbuka), Kerjasama Penelitian tersusun per tahun.
+- [x] **Pengabdian (3 Sub-Menu)**: Pengabdian Kepada Masyarakat (daftar per tahun & sumber dana dengan statistik grafik & tabel), Luaran Pengabdian (analisis luaran), Kerjasama Pengabdian tersusun per tahun.
+- [x] **Layanan (2 Sub-Menu)**: Panduan dan Pedoman (pedoman riset SDM, pedoman pengabdian, proses pengabdian, panduan sistem), Standar Operasional Prosedur (SOP Penelitian dan SOP Pengabdian).
+- [x] **Jurnal**: Terhubung langsung ke tautan portal jurnal berkala P3M.
+- [x] **Pintu Masuk SIM P3M**: Formulir pendaftaran usulan, pemantauan progress, pengajuan biaya, dan peninjauan reviewer.
 
-**Sistem Informasi Admin (Halaman 3–4 PDF)**
-- [ ] **Alur Usulan & Laporan**: Mengelola 3 jenis berkas (proposal, monev, laporan kegiatan) pada tab Penelitian dan Pengabdian.
-- [ ] **Tahapan Pipeline**: Memfasilitasi antrean *Belum Ditugaskan* (penugasan reviewer), *Sedang Ditugaskan* (pemantauan proses review), dan *Arsip* berkas selesai.
-- [ ] **Pengaturan Pengguna & Peran**: Pengaturan hak akses peran (Admin, Reviewer, Peneliti) berbasis tabel kotak centang (*checkbox table*) dengan kemampuan multi-role.
+**Sistem Informasi Admin (Halaman 3–4 PDF & CMS Pengaturan)**
+- [x] **Alur Usulan & Laporan**: Mengelola 3 jenis berkas (proposal, monev, laporan kegiatan) pada tab Penelitian dan Pengabdian.
+- [x] **Tahapan Pipeline**: Memfasilitasi antrean *Belum Ditugaskan* (penugasan reviewer), *Sedang Ditugaskan* (pemantauan proses review), dan *Arsip* berkas selesai.
+- [x] **Pengaturan Pengguna & Peran**: Pengaturan hak akses peran (Admin, Reviewer, Peneliti) berbasis tabel kotak centang (*checkbox table*) dengan kemampuan multi-role.
+- [ ] **Pengelolaan CMS Pengaturan Header & Footer (`admin.settings.header-footer`)**:
+  - **Alamat 2 Kampus PKTJ**: Admin dapat mengedit dan menambah alamat kampus secara fleksibel untuk mendukung **kedua kampus PKTJ** (Kampus 1: Jl. Semeru No. 3 / Jl. Perintis Kemerdekaan, dan Kampus 2: Jl. Abdul Syukur No. 17, Margadana, Tegal) dan data otomatis tampil rapi di bilah footer dan bilah atas.
+  - **Surel & Kontak Telepon**: Admin dapat memperbarui alamat surel/email kedinasan dan nomor kontak telepon/hotline pelayanan kapan saja.
+  - **Menu & Tombol Navigasi Header**: Admin dapat mengelola label menu yang muncul di bilah atas (Beranda, Profil, Riset, Pengabdian, Layanan, Jurnal, link kustom) serta menyesuaikan teks tombol aksi masuk SIM ("Login SIM P3M").
+  - **Menu & Tautan Footer**: Admin dapat mengelola judul kolom navigasi footer, hingga 5 daftar pranala luar institusional, dan teks hak cipta.
+- [ ] **Pengelolaan CMS Pengaturan Konten Lainnya**:
+  - **Beranda & Video Profil**: Mengatur headline, narasi profil kelembagaan, 3 prodi PKTJ, dan URL video profil 16:9 tersemat.
+  - **Visi, Misi & Tujuan (`admin.settings.visi-misi`)**: Pengelolaan dinamis identitas halaman, pernyataan visi kelembagaan, butir-butir misi institusi (penambahan/penghapusan dinamis), dan butir-butir target sasaran mutu strategis (judul dan deskripsi capaian).
+  - **Rencana Strategis (`admin.settings.renstra`)**: Pengelolaan tugas admin mengunggah (*upload*) berkas PDF terpisah untuk 2 dokumen Renstra (Dokumen Rencana Strategis Penelitian 2026-2031 dan Dokumen Rencana Strategis Pengabdian Kepada Masyarakat), mengelola narasi pengantar, dan memantau pratinjau dokumen tersemat.
+  - **Roadmap Penelitian (`admin.settings.roadmap`)**: Pengelolaan tugas admin mengunggah (*upload*) berkas PDF Dokumen Roadmap Penelitian (`file_roadmap` hingga 20 MB), lencana badge, judul utama, deskripsi pengantar, konten HTML tambahan, serta memantau pratinjau dokumen yang tersimpan.
+  - **Struktur Organisasi & SDM (`admin.organization.index`)**: Pengelolaan penuh seluruh elemen struktur organisasi secara dinamis via CMS: identitas kelembagaan, nomor SK Direktur, masa bakti/periode kepengurusan, narasi pengantar, unggah berkas gambar bagan struktur (hingga 3 MB), manajemen CRUD susunan pengurus (nama, NIP/NIDN, jabatan struktural, pasfoto, uraian tugas), penataan urutan hierarki (*reorder*), dan pengalihan status aktif personil (*toggle status aktif*).
 
 **Sistem Informasi Peneliti / Dosen (Halaman 5–14 PDF)**
-- [ ] **Pendaftaran Proposal**: Formulir identitas usulan (jenis kegiatan, fokus, topik, lokasi, usulan biaya, rekening bank), anggota 3 kelompok (Dosen Internal, Dosen Eksternal, Taruna/Mahasiswa), atribut upload berkas proposal PDF, luaran target, rencana anggaran 4 jenis belanja (honor, bahan habis pakai, perjalanan, sewa), jadwal tahunan, kelengkapan mitra, dan konfirmasi.
-- [ ] **Pemantauan Usulan**: Pelacakan progress 5 tahap (Terkirim, Proses Review, Revisi [upload file revisi], Diterima/Ditolak, Selesai).
-- [ ] **Pelaporan Monev**: Identitas laporan monev, pengisian instrumen 7 pertanyaan pilihan ganda capaian & 7 pertanyaan esai evaluasi pelaksanaan, upload bukti luaran, dan konfirmasi.
+- [x] **Pendaftaran Proposal**: Formulir identitas usulan (jenis kegiatan, fokus, topik, lokasi, usulan biaya, rekening bank), anggota 3 kelompok (Dosen Internal, Dosen Eksternal, Taruna/Mahasiswa), atribut upload berkas proposal PDF, luaran target, rencana anggaran 4 jenis belanja (honor, bahan habis pakai, perjalanan, sewa), jadwal tahunan, kelengkapan mitra, dan konfirmasi.
+- [x] **Review Proposal (1. Progres Proposal)**: Pelacakan progres 5 tahap (1. Terkirim, 2. Proses Review, 3. Revisi, 4. Diterima/Ditolak, 5. Selesai), serta pemenuhan peran ganda dosen sebagai pengusul dan reviewer terdaftar.
+- [x] **Review Proposal (2. Revisi Proposal)**: Manajemen perbaikan usulan berdasarkan catatan tim reviewer, pemantauan batas waktu perbaikan (*deadline*) dengan hitung mundur sisa hari, formulir mandiri unggah naskah revisi format PDF (maksimal 10 MB) beserta ringkasan perbaikan dosen pengusul, unduh dokumen catatan reviewer, pengalihan otomatis status ke `sedang_direview`, riwayat perbaikan terkirim, serta lencana (*badge*) notifikasi dinamis pada sidebar navigasi.
+- [x] **Monev (1. Identitas Laporan Monev)**: Navigasi modul Monev di sidebar SIM P3M dengan lencana (*badge*) dinamis, halaman indeks usulan siap monev, formulir Sub Menu 1 memuat 8 isian umum identitas usulan monev (Jenis Kegiatan [Penelitian/Pengabdian], Judul, Ringkasan, Kata Kunci, Bidang Fokus, Topik Kegiatan, Tahun, Lokasi Penelitian) terisi otomatis (*pre-filled*) dari usulan proposal awal yang disetujui, tombol simpan identitas, dan navigasi *stepper* 3 sub-menu.
+- [x] **Monev (2. Laporan Monev)**: Pengisian instrumen 7 butir pertanyaan pilihan ganda indikator capaian (1. Capaian Penelitian, 2. Publikasi Ilmiah, 3. Sebagai pemakalah dalam pertemuan ilmiah, 4. Hak Kekayaan Intelektual, 5. Teknologi Tepat Guna, 6. Produk/model/purwarupa/desain/Karya seni/rekayasa sosial, 7. Buku ajar), 7 butir pertanyaan esai evaluasi pelaksanaan kegiatan (8. Uraikan kegiatan penelitian yang sudah dilaksanakan sampai saat ini, 9. Kesesuaian Waktu Penelitian, 10. Kesesuaian Metode atau Rancangan Penelitian, 11. Kesesuaian Personalia, 12. Kesesuaiaan Anggaran/Biaya Penelitian, 13. Kesesuaian Sarana dan Prasarana, 14. Kesesuaian Pelaksanaan dengan Usulan Penelitian), formulir unggah berkas bukti luaran (bila sudah ada, format PDF/ZIP/RAR hingga 20 MB), serta tombol navigasi simpan data berstatus draf ("Simpan Laporan & Lanjut ke Konfirmasi") menuju Sub Menu 3: Konfirmasi.
+- [x] **Monev (3. Konfirmasi)**: Konfirmasi persetujuan ketentuan pelaporan monev dengan pilihan radio Setuju / Tidak Setuju, pernyataan integritas kebenaran data faktual di lapangan, panel rekapitulasi pra-pengiriman data Sub Menu 1 & Sub Menu 2, tombol aksi Simpan ("Klik Simpan") yang menyelesaikan kegiatan Monev ke status 'terkirim' bila memilih Setuju atau menyimpan draf evaluasi sementara bila memilih Tidak Setuju, serta kartu rekapitulasi status konfirmasi pelaporan monev pada halaman rincian usulan kegiatan.
+- [x] **Review Monev (1. Progres Monev)**: Kelompok menu tunggal `Review Monev` berisi 1 submenu `1. Progres Monev` untuk memantau alur 3 tahapan laporan Monev (`1.) Terkirim`, `2.) Proses Penilaian`, `3.) Selesai`), transisi otomatis dari `terkirim` ke `proses_penilaian` saat Admin P3M menugaskan penilai (termasuk Dosen PKTJ berperan ganda sebagai pengusul & penilai Monev), banner pengingat draf belum terkirim, kartu akses Portal Reviewer pada peran ganda PKTJ, serta penguncian nilai hasil Monev dan catatan penilai hingga proses mencapai tahap `3.) Selesai`.
 - [ ] **Pelaporan Laporan Kegiatan (Laporan Akhir)**: Pemutakhiran anggota (bila ada), upload berkas laporan kegiatan, pencatatan luaran terealisasi, rekap anggaran, dan konfirmasi.
 
 **Sistem Informasi Reviewer (Halaman 15–20 PDF)**
@@ -332,12 +390,13 @@ Semua perintah dijalankan dari root proyek (`c:\laragon\www\p3m`) di PowerShell.
 ### D1. Pemeriksaan Wajib
 
 ```powershell
-php artisan test                 # Seluruh test harus lulus
-npm run build                    # Build aset Vite harus sukses
-composer audit                   # Celah keamanan dependensi PHP
-npm audit --omit=dev             # Celah keamanan dependensi JS
-vendor\bin\pint --test           # Format kode PHP
-python -m graphify update .      # Sinkronkan knowledge graph setelah perubahan
+php artisan test                                      # Seluruh test harus lulus (199 test)
+npm run build                                         # Build aset Vite harus sukses
+npx impeccable detect --no-advisory resources/views/  # Pemeriksaan anti-slop visual Impeccable (wajib 0 temuan)
+composer audit                                        # Celah keamanan dependensi PHP
+npm audit --omit=dev                                  # Celah keamanan dependensi JS
+vendor\bin\pint --test                                # Format kode PHP
+python -m graphify update .                           # Sinkronkan knowledge graph setelah perubahan
 ```
 
 Untuk satu fitur saja:
@@ -375,6 +434,12 @@ Get-ChildItem app/Models -Filter *.php | Select-String -Pattern '\$guarded\s*=\s
 ### D3. Tampilan & Mandat Proyek
 
 ```powershell
+# Deteksi anti-slop deterministik Impeccable (62 aturan craft floor: font, border samping, kontras warna, dll)
+npx impeccable detect --no-advisory resources/views/
+
+# Pemindaian Impeccable lengkap beserta evaluasi token typography & spacing DESIGN.md
+npx impeccable detect resources/views/
+
 # Kelas setengah langkah (bukan kelipatan 4px)
 Get-ChildItem resources/views -Recurse -Filter *.blade.php | Select-String -Pattern '(?<![\w-])-?(p|px|py|pt|pb|pl|pr|m|mx|my|mt|mb|ml|mr|gap|gap-x|gap-y|space-x|space-y|w|h|size|top|left|right|bottom|inset)-\d+\.5(?![\w.])'
 
@@ -462,6 +527,7 @@ Nilai **Status**: `Terbuka`, `Dikerjakan`, `Selesai`, `Diterima` (risiko diterim
 | B3 Aksesibilitas | | | | |
 | B4 Status Tampilan | | | | |
 | B5 Bahasa & Teks | | | | |
+| B6 Anti-AI Slop (Impeccable) | | | | |
 | C1 Mandat AGENTS.md | | | | |
 | C2 Dokumen Kebutuhan PDF | | | | |
 
@@ -469,6 +535,7 @@ Nilai **Status**: `Terbuka`, `Dikerjakan`, `Selesai`, `Diterima` (risiko diterim
 
 - php artisan test     : <lulus X / gagal Y>
 - npm run build        : <sukses / gagal>
+- npx impeccable detect: <0 anti-pattern / jumlah temuan>
 - composer audit       : <bersih / jumlah celah>
 - pint --test          : <bersih / jumlah file>
 - Pemindaian D2 & D3   : <ringkasan jumlah temuan per perintah>

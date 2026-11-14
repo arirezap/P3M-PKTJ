@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Collaboration;
 use App\Models\Prodi;
+use App\Models\Proposal;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -17,7 +18,7 @@ class CollaborationController extends Controller
      */
     public function index(Request $request): View
     {
-        $query = Collaboration::with('prodi')->latest('id');
+        $query = Collaboration::with(['prodi', 'proposal.ketua'])->latest('id');
 
         if ($request->filled('jenis_kegiatan')) {
             $query->where('jenis_kegiatan', $request->jenis_kegiatan);
@@ -76,8 +77,9 @@ class CollaborationController extends Controller
     public function create(): View
     {
         $prodis = Prodi::where('status_aktif', true)->get();
+        $proposals = Proposal::with('ketua')->orderByDesc('id')->get();
 
-        return view('admin.collaborations.create', compact('prodis'));
+        return view('admin.collaborations.create', compact('prodis', 'proposals'));
     }
 
     /**
@@ -91,9 +93,11 @@ class CollaborationController extends Controller
             'jenis_kegiatan' => ['required', 'in:penelitian,pengabdian,keduanya'],
             'kategori_mitra' => ['required', 'in:pemerintah,bumn,industri,perguruan_tinggi,lainnya'],
             'prodi_id' => ['nullable', 'exists:prodis,id'],
+            'proposal_id' => ['nullable', 'exists:proposals,id'],
             'nomor_mou_pks' => ['nullable', 'string', 'max:255'],
             'tahun' => ['required', 'integer', 'min:2020', 'max:2035'],
             'status_kerjasama' => ['required', 'in:aktif,selesai'],
+            'nilai_anggaran' => ['nullable', 'numeric', 'min:0'],
             'deskripsi' => ['nullable', 'string'],
             'tanggal_mulai' => ['nullable', 'date'],
             'tanggal_berakhir' => ['nullable', 'date', 'after_or_equal:tanggal_mulai'],
@@ -113,10 +117,14 @@ class CollaborationController extends Controller
             $validated['file_dokumen'] = $request->file('file_dokumen')->store('collaborations', 'public');
         }
 
-        Collaboration::create($validated);
+        $collaboration = Collaboration::create($validated);
+
+        if (! empty($validated['proposal_id'])) {
+            Proposal::where('id', $validated['proposal_id'])->update(['collaboration_id' => $collaboration->id]);
+        }
 
         return redirect()->route('admin.collaborations.index')
-            ->with('success', 'Data kerjasama penelitian berhasil ditambahkan.');
+            ->with('success', 'Data kerjasama berhasil ditambahkan.');
     }
 
     /**
@@ -125,8 +133,9 @@ class CollaborationController extends Controller
     public function edit(Collaboration $collaboration): View
     {
         $prodis = Prodi::where('status_aktif', true)->get();
+        $proposals = Proposal::with('ketua')->orderByDesc('id')->get();
 
-        return view('admin.collaborations.edit', compact('collaboration', 'prodis'));
+        return view('admin.collaborations.edit', compact('collaboration', 'prodis', 'proposals'));
     }
 
     /**
@@ -140,9 +149,11 @@ class CollaborationController extends Controller
             'jenis_kegiatan' => ['required', 'in:penelitian,pengabdian,keduanya'],
             'kategori_mitra' => ['required', 'in:pemerintah,bumn,industri,perguruan_tinggi,lainnya'],
             'prodi_id' => ['nullable', 'exists:prodis,id'],
+            'proposal_id' => ['nullable', 'exists:proposals,id'],
             'nomor_mou_pks' => ['nullable', 'string', 'max:255'],
             'tahun' => ['required', 'integer', 'min:2020', 'max:2035'],
             'status_kerjasama' => ['required', 'in:aktif,selesai'],
+            'nilai_anggaran' => ['nullable', 'numeric', 'min:0'],
             'deskripsi' => ['nullable', 'string'],
             'tanggal_mulai' => ['nullable', 'date'],
             'tanggal_berakhir' => ['nullable', 'date', 'after_or_equal:tanggal_mulai'],
@@ -166,6 +177,10 @@ class CollaborationController extends Controller
         }
 
         $collaboration->update($validated);
+
+        if (! empty($validated['proposal_id'])) {
+            Proposal::where('id', $validated['proposal_id'])->update(['collaboration_id' => $collaboration->id]);
+        }
 
         return redirect()->route('admin.collaborations.index')
             ->with('success', 'Data kerjasama penelitian berhasil diperbarui.');

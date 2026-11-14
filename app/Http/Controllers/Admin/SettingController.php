@@ -20,7 +20,6 @@ class SettingController extends Controller
 
         // Nilai bawaan jika belum dikonfigurasi di basis data
         $defaultSettings = [
-            'hero_badge' => 'Pusat Penelitian & Pengabdian kepada Masyarakat PKTJ',
             'hero_title' => 'Riset Unggulan & Pengabdian Berbasis Keselamatan Transportasi Jalan',
             'about_title' => 'Tentang Pusat Penelitian dan Pengabdian kepada Masyarakat',
             'about_lead' => 'Pusat Penelitian dan Pengabdian kepada Masyarakat (P3M) merupakan unit pelaksana akademik di lingkungan Politeknik Keselamatan Transportasi Jalan (PKTJ) Tegal di bawah naungan Badan Pengembangan Sumber Daya Manusia Perhubungan (BPSDMP), Kementerian Perhubungan Republik Indonesia.',
@@ -29,7 +28,6 @@ class SettingController extends Controller
             'video_profile_title' => 'Video Profil P3M PKTJ Tegal',
             'video_profile_desc' => 'Inovasi Riset Unggulan Keselamatan Transportasi Jalan & Pengabdian Vokasi',
             'video_profile_active' => '1',
-            'news_badge' => 'Informasi & Diseminasi Riset',
             'news_title' => 'Berita Terkini dan Agenda P3M PKTJ',
             'news_desc' => 'Publikasi Berita Terkini, jadwal seleksi proposal, dan warta diseminasi riset terapan sivitas akademika PKTJ.',
         ];
@@ -49,7 +47,6 @@ class SettingController extends Controller
     public function updateProfile(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'hero_badge' => 'nullable|string|max:255',
             'hero_title' => 'required|string|max:500',
             'about_title' => 'required|string|max:255',
             'about_lead' => 'nullable|string',
@@ -58,7 +55,6 @@ class SettingController extends Controller
             'video_profile_title' => 'required|string|max:255',
             'video_profile_desc' => 'nullable|string|max:500',
             'video_profile_active' => 'nullable|in:0,1',
-            'news_badge' => 'nullable|string|max:255',
             'news_title' => 'required|string|max:255',
             'news_desc' => 'nullable|string|max:500',
             // Kompatibilitas atribut lama (jika dikirim)
@@ -94,7 +90,6 @@ class SettingController extends Controller
         $settings = Setting::where('group', 'visi_misi')->pluck('value', 'key')->toArray();
 
         $defaultSettings = [
-            'visi_badge' => 'Arah Haluan Riset & Pengabdian PKTJ 2026 - 2031',
             'page_title' => 'Visi, Misi & Tujuan P3M',
             'page_lead' => 'Visi, Misi, dan Tujuan Pusat Penelitian dan Pengabdian kepada Masyarakat Politeknik Keselamatan Transportasi Jalan.',
             'visi_title' => 'Visi P3M Politeknik Keselamatan Transportasi Jalan',
@@ -196,7 +191,6 @@ class SettingController extends Controller
         }
 
         $rules = [
-            'visi_badge' => 'nullable|string|max:255',
             'page_title' => 'required|string|max:255',
             'page_lead' => 'required|string',
             'visi_title' => 'required|string|max:255',
@@ -246,7 +240,7 @@ class SettingController extends Controller
         $validated = $request->validate($rules, $messages);
 
         // Simpan kunci teks umum
-        $simpleKeys = ['visi_badge', 'page_title', 'page_lead', 'visi_title', 'visi_statement', 'visi_subtext', 'tujuan_lead'];
+        $simpleKeys = ['page_title', 'page_lead', 'visi_title', 'visi_statement', 'visi_subtext', 'tujuan_lead'];
         foreach ($simpleKeys as $k) {
             if (array_key_exists($k, $validated)) {
                 Setting::set($k, $validated[$k], 'visi_misi');
@@ -346,6 +340,7 @@ class SettingController extends Controller
             'footer_brand_subtitle' => 'required|string|max:255',
             'footer_about_text' => 'required|string',
             'footer_address' => 'required|string|max:255',
+            'footer_address_2' => 'nullable|string|max:255',
             'footer_email' => 'required|string|email|max:255',
             'footer_phone' => 'nullable|string|max:100',
             'footer_nav_title' => 'required|string|max:100',
@@ -407,7 +402,6 @@ class SettingController extends Controller
         $settings = Setting::where('group', 'renstra')->pluck('value', 'key')->toArray();
 
         $defaultSettings = [
-            'renstra_badge' => 'Arah Kebijakan Kelembagaan 2026 - 2031',
             'renstra_title' => 'Rencana Strategis Penelitian & Pengabdian kepada Masyarakat',
             'renstra_lead' => 'Dokumen Rencana Strategis Penelitian 2026-2031 dan Dokumen Rencana Strategis Pengabdian Kepada Masyarakat Politeknik Keselamatan Transportasi Jalan.',
             'renstra_custom_html' => '',
@@ -444,7 +438,6 @@ class SettingController extends Controller
     public function updateRenstra(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'renstra_badge' => 'nullable|string|max:255',
             'renstra_title' => 'required|string|max:500',
             'renstra_lead' => 'required|string',
             'renstra_custom_html' => 'nullable|string',
@@ -460,7 +453,6 @@ class SettingController extends Controller
         ]);
 
         // Simpan setting teks & HTML
-        Setting::set('renstra_badge', $validated['renstra_badge'] ?? '', 'renstra');
         Setting::set('renstra_title', $validated['renstra_title'], 'renstra');
         Setting::set('renstra_lead', $validated['renstra_lead'], 'renstra');
         Setting::set('renstra_custom_html', $validated['renstra_custom_html'] ?? '', 'renstra');
@@ -527,7 +519,6 @@ class SettingController extends Controller
         $settings = Setting::where('group', 'roadmap')->pluck('value', 'key')->toArray();
 
         $defaultSettings = [
-            'roadmap_badge' => 'Peta Jalan Riset Terapan PKTJ',
             'roadmap_title' => 'Roadmap Penelitian',
             'roadmap_lead' => 'Dokumen Roadmap Penelitian Politeknik Keselamatan Transportasi Jalan.',
             'roadmap_custom_html' => '',
@@ -554,7 +545,6 @@ class SettingController extends Controller
     public function updateRoadmap(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'roadmap_badge' => 'nullable|string|max:255',
             'roadmap_title' => 'required|string|max:500',
             'roadmap_lead' => 'required|string',
             'roadmap_custom_html' => 'nullable|string',
@@ -567,7 +557,6 @@ class SettingController extends Controller
         ]);
 
         // Simpan setting teks & HTML
-        Setting::set('roadmap_badge', $validated['roadmap_badge'] ?? '', 'roadmap');
         Setting::set('roadmap_title', $validated['roadmap_title'], 'roadmap');
         Setting::set('roadmap_lead', $validated['roadmap_lead'], 'roadmap');
         Setting::set('roadmap_custom_html', $validated['roadmap_custom_html'] ?? '', 'roadmap');

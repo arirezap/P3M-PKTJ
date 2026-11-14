@@ -4,6 +4,9 @@ namespace Tests\Feature;
 
 use App\Models\CommunityService;
 use App\Models\Prodi;
+use App\Models\Proposal;
+use App\Models\ProposalFinalReport;
+use App\Models\ProposalReview;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -236,5 +239,129 @@ class PublicCommunityServicePageTest extends TestCase
             'prodi_id' => $prodi->id,
             'lokasi_kegiatan' => 'Tegal Barat',
         ]);
+    }
+
+    public function test_pkm_proposal_completion_syncs_with_community_service(): void
+    {
+        $dosen = User::where('role', 'dosen')->first();
+        $prodi = Prodi::first();
+        $reviewer = User::where('role', 'reviewer')->first();
+
+        $proposal = Proposal::create([
+            'user_id' => $dosen->id,
+            'prodi_id' => $prodi->id,
+            'kode_usulan' => 'PKM-2026-TEST-01',
+            'judul' => 'Pemberdayaan Masyarakat Nelayan Pesisir Tegal Melalui Pelatihan Mesin Tempel Ramah Lingkungan',
+            'abstrak' => 'Program pengabdian masyarakat untuk efisiensi bahan bakar perahu nelayan.',
+            'jenis' => 'pengabdian',
+            'skema' => 'PkM Kemitraan',
+            'tahun_anggaran' => 2026,
+            'sumber_dana' => 'DIPA PKTJ',
+            'dana_usulan' => 25000000,
+            'dana_disetujui' => 25000000,
+            'status' => 'pelaksanaan',
+        ]);
+
+        ProposalFinalReport::create([
+            'proposal_id' => $proposal->id,
+            'user_id' => $dosen->id,
+            'ringkasan_hasil' => 'Hasil implementasi pengabdian telah rampung 100%.',
+            'file_laporan_akhir' => 'reports/final_report_pkm.pdf',
+            'total_skor_laporan' => 6.5,
+            'status_laporan' => 'diajukan',
+        ]);
+
+        $review = ProposalReview::create([
+            'proposal_id' => $proposal->id,
+            'reviewer_id' => $reviewer->id,
+            'status_review' => 'disetujui',
+        ]);
+
+        $response = $this->actingAs($reviewer)->put(route('reviewer.reviews.final-report.update', $review), [
+            'kriteria_1' => 6,
+            'kriteria_2' => 7,
+            'kriteria_3' => 6,
+            'kriteria_4' => 6,
+            'rekomendasi' => 'diterima',
+            'catatan_reviewer' => 'Laporan akhir pengabdian sangat komprehensif dan layak diterima penuh.',
+            'konfirmasi_hasil' => 'setuju',
+        ]);
+
+        $response->assertRedirect(route('reviewer.reviews.show', $review));
+
+        $this->assertDatabaseHas('community_services', [
+            'proposal_id' => $proposal->id,
+            'judul' => $proposal->judul,
+            'prodi_id' => $prodi->id,
+            'tahun' => 2026,
+            'sumber_dana' => 'DIPA PKTJ',
+            'status' => 'Selesai',
+        ]);
+    }
+
+    public function test_admin_archive_pkm_proposal_syncs_with_community_service(): void
+    {
+        $admin = User::where('role', 'admin')->first();
+        $dosen = User::where('role', 'dosen')->first();
+        $prodi = Prodi::first();
+
+        $proposal = Proposal::create([
+            'user_id' => $dosen->id,
+            'prodi_id' => $prodi->id,
+            'kode_usulan' => 'PKM-2026-ARCHIVE-01',
+            'judul' => 'Pengabdian Vokasi Keselamatan Angkutan Penyeberangan Sungai',
+            'abstrak' => 'Edukasi rompi pelampung dan kapasitas perahu penyeberangan.',
+            'jenis' => 'pengabdian',
+            'skema' => 'PkM Vokasi',
+            'tahun_anggaran' => 2026,
+            'sumber_dana' => 'DIPA PKTJ',
+            'dana_usulan' => 20000000,
+            'status' => 'pelaksanaan',
+        ]);
+
+        $response = $this->actingAs($admin)->post(route('admin.pengabdian.archive', $proposal), [
+            'catatan_admin' => 'Kegiatan telah rampung dan diarsipkan ke direktori publik.',
+        ]);
+
+        $response->assertRedirect();
+
+        $this->assertDatabaseHas('community_services', [
+            'proposal_id' => $proposal->id,
+            'judul' => $proposal->judul,
+            'status' => 'Selesai',
+        ]);
+    }
+
+    public function test_public_page_displays_linked_sim_proposal_badge(): void
+    {
+        $dosen = User::where('role', 'dosen')->first();
+        $prodi = Prodi::first();
+
+        $proposal = Proposal::create([
+            'user_id' => $dosen->id,
+            'prodi_id' => $prodi->id,
+            'kode_usulan' => 'SIM-PKM-999',
+            'judul' => 'Kegiatan Pengabdian Terhubung SIM P3M',
+            'jenis' => 'pengabdian',
+            'skema' => 'PkM Kemitraan',
+            'tahun_anggaran' => 2026,
+            'status' => 'archive',
+        ]);
+
+        CommunityService::create([
+            'proposal_id' => $proposal->id,
+            'prodi_id' => $prodi->id,
+            'judul' => 'Kegiatan Pengabdian Terhubung SIM P3M',
+            'ketua_pelaksana' => 'Dr. Budi Santoso, M.T.',
+            'tahun' => 2026,
+            'skema' => 'PkM Kemitraan',
+            'sumber_dana' => 'DIPA PKTJ',
+            'anggaran' => 18000000,
+            'status' => 'Selesai',
+        ]);
+
+        $response = $this->get(route('pengabdian.pkm', ['tahun' => 2026]));
+        $response->assertStatus(200);
+        $response->assertSee('SIM: SIM-PKM-999');
     }
 }

@@ -18,7 +18,7 @@
             </div>
             <div class="flex items-center gap-3 mt-1 flex-wrap">
                 <h1 class="text-2xl font-bold text-[#0B2A59] leading-8">Hasil Pemantauan dan Evaluasi (Monev)</h1>
-                <span class="px-2.5 py-1 rounded-full text-xs font-semibold capitalize {{ $proposal->jenis === 'penelitian' ? 'bg-blue-50 text-[#0B2A59] border border-blue-200' : 'bg-yellow-50 text-yellow-800 border border-yellow-200' }} leading-4">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold capitalize {{ $proposal->jenis === 'penelitian' ? 'bg-blue-50 text-[#0B2A59] border border-blue-200' : 'bg-yellow-50 text-yellow-800 border border-yellow-200' }} leading-4">
                     {{ $proposal->jenis }}
                 </span>
             </div>
@@ -40,19 +40,20 @@
             </div>
             <div>
                 @php
+                    $currentMonevStep = \App\Http\Controllers\Dosen\MonevProgressController::resolveStage($monev->status_monev);
                     $monevStatusClasses = [
-                        'terkirim' => 'bg-blue-50 text-[#0B2A59] border-blue-200',
-                        'proses_penilaian' => 'bg-amber-50 text-amber-800 border-amber-200',
-                        'dinilai' => 'bg-emerald-50 text-emerald-800 border-emerald-200',
+                        1 => 'bg-blue-50 text-[#0B2A59] border-blue-200',
+                        2 => 'bg-amber-50 text-amber-800 border-amber-200',
+                        3 => 'bg-emerald-50 text-emerald-800 border-emerald-200',
                     ];
                     $monevStatusLabels = [
-                        'terkirim' => 'Monev Terkirim ke P3M',
-                        'proses_penilaian' => 'Sedang Dinilai Reviewer',
-                        'dinilai' => 'Penilaian Selesai',
+                        1 => 'Monev Terkirim ke P3M',
+                        2 => 'Proses Penilaian Reviewer',
+                        3 => 'Penilaian Selesai',
                     ];
                 @endphp
-                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold leading-4 border {{ $monevStatusClasses[$monev->status_monev] ?? 'bg-slate-100 text-slate-800 border-slate-200' }}">
-                    {{ $monevStatusLabels[$monev->status_monev] ?? ucfirst($monev->status_monev) }}
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold leading-4 border {{ $monevStatusClasses[$currentMonevStep] ?? 'bg-slate-100 text-slate-800 border-slate-200' }}">
+                    {{ $monevStatusLabels[$currentMonevStep] ?? ucfirst($monev->status_monev) }}
                 </span>
             </div>
         </div>
@@ -60,17 +61,10 @@
         <!-- Progress Monev 3-Tahap (PDF Hal. 8: 1. Terkirim, 2. Proses Penilaian, 3. Selesai) -->
         @php
             $monevSteps = [
-                1 => ['label' => '1. Terkirim', 'desc' => 'Monev tersimpan ke P3M'],
-                2 => ['label' => '2. Proses Penilaian', 'desc' => 'Penelaahan oleh reviewer'],
-                3 => ['label' => '3. Selesai', 'desc' => 'Nilai dan catatan terbit'],
+                1 => ['label' => '1.) Terkirim', 'desc' => 'Monev tersimpan ke P3M'],
+                2 => ['label' => '2.) Proses Penilaian', 'desc' => 'Penelaahan oleh penilai PKTJ'],
+                3 => ['label' => '3.) Selesai', 'desc' => 'Nilai dan catatan terbit'],
             ];
-
-            $currentMonevStep = match($monev->status_monev) {
-                'terkirim' => 1,
-                'proses_penilaian' => 2,
-                'dinilai' => 3,
-                default => 1,
-            };
         @endphp
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -89,19 +83,19 @@
                     </div>
                     <div>
                         <div class="text-xs font-bold leading-4 {{ $isCurrent ? 'text-[#0B2A59]' : ($isPassed ? 'text-emerald-900' : 'text-slate-700') }}">{{ $mInfo['label'] }}</div>
-                        <div class="text-[10px] text-slate-500 leading-3 mt-0.5">{{ $mInfo['desc'] }}</div>
+                        <div class="text-xs text-slate-500 leading-4 mt-0.5">{{ $mInfo['desc'] }}</div>
                     </div>
                 </div>
             @endforeach
         </div>
 
-        @if($monev->total_skor_monev !== null || $monev->catatan_reviewer)
+        @if($currentMonevStep === 3 && ($monev->total_skor_monev !== null || $monev->catatan_reviewer))
             <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-slate-800">Ulasan & Rekomendasi Reviewer:</span>
+                    <span class="text-xs font-bold text-slate-800">Ulasan & Rekomendasi Penilai:</span>
                     @if($monev->total_skor_monev !== null)
-                        <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-[#0B2A59] text-white">
-                            Skor Monev: {{ number_format($monev->total_skor_monev, 1) }}
+                        <span class="px-3 py-1 rounded text-xs font-bold bg-[#0B2A59] text-white">
+                            Skor Monev: {{ number_format($monev->total_skor_monev, 2) }}
                         </span>
                     @endif
                 </div>
@@ -112,10 +106,53 @@
                 @endif
             </div>
         @else
-            <div class="p-4 rounded-xl bg-blue-50/50 border border-blue-200 text-xs text-slate-700 leading-5">
-                Instrumen monev telah tersimpan pada basis data P3M. Evaluasi penilai internal PKTJ akan ditampilkan di halaman ini setelah proses visitasi/penilaian selesai.
+            <div class="p-4 rounded-xl bg-blue-50/50 border border-blue-200 text-xs text-slate-700 leading-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <span>Instrumen Monev telah tercatat pada P3M. Nilai hasil Monev dan catatan penilai PKTJ akan ditampilkan setelah proses penilaian selesai.</span>
+                <a href="{{ route('dosen.monev.progress.show', $proposal) }}" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-xl bg-[#0B2A59] text-white text-xs font-semibold hover:bg-blue-900 whitespace-nowrap leading-4 transition-colors">
+                    Pantau Progres Monev
+                </a>
             </div>
         @endif
+    </div>
+
+    <!-- Sub Menu 3: Konfirmasi Pelaporan Monev -->
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-4 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Sub Menu 3: Konfirmasi</div>
+                <h2 class="text-sm font-bold uppercase tracking-wider text-[#0B2A59] mt-0.5 leading-4">Konfirmasi Pelaporan Monev</h2>
+            </div>
+            <div>
+                @if($monev->konfirmasi_hasil === 'setuju')
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold leading-4 border border-emerald-200 bg-emerald-50 text-emerald-800">
+                        <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        Telah Disetujui Pengusul
+                    </span>
+                @else
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold leading-4 border border-amber-200 bg-amber-50 text-amber-800">
+                        <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                        Belum Dikonfirmasi (Draf)
+                    </span>
+                @endif
+            </div>
+        </div>
+
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2 text-xs leading-5 text-slate-700">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-200">
+                <span class="text-slate-500 font-medium">Waktu Persetujuan Konfirmasi:</span>
+                <span class="font-bold text-slate-900">{{ $monev->tanggal_monev ? $monev->tanggal_monev->translatedFormat('d F Y H:i') . ' WIB' : 'Belum Dikonfirmasi' }}</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-200">
+                <span class="text-slate-500 font-medium">Dosen Pengusul:</span>
+                <span class="font-bold text-slate-900">{{ $proposal->user?->name ?? '-' }}</span>
+            </div>
+            <div class="pt-1">
+                <span class="text-slate-500 font-medium block">Pernyataan Ketentuan & Integritas:</span>
+                <p class="text-slate-700 italic mt-0.5">
+                    "Pengirim telah memilih Setuju untuk menyetujui ketentuan yang ada dan menyelesaikan kegiatan Monev yang dilakukan berdasarkan data faktual di lapangan."
+                </p>
+            </div>
+        </div>
     </div>
 
     <!-- Rekapitulasi 7 Butir Capaian Pilihan Ganda -->

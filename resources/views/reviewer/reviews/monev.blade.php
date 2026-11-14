@@ -69,8 +69,8 @@
             </div>
             <div>
                 <span class="text-slate-500 block">Status Monev:</span>
-                <strong class="text-[#0B2A59] block text-sm font-bold mt-0.5 uppercase">{{ $monev->status_monev }}</strong>
-                <span class="text-slate-400 text-[11px]">{{ $monev->status_monev === 'dinilai' ? 'Penilaian selesai' : 'Memerlukan telaah' }}</span>
+                <strong class="text-[#0B2A59] block text-sm font-bold mt-0.5 uppercase">{{ \App\Http\Controllers\Dosen\MonevProgressController::stageLabel($monev->status_monev) }}</strong>
+                <span class="text-slate-400 text-[11px]">{{ in_array($monev->status_monev, ['dinilai', 'selesai'], true) ? 'Penilaian selesai' : 'Memerlukan telaah' }}</span>
             </div>
             <div>
                 <span class="text-slate-500 block">Batas Waktu Penilaian:</span>

@@ -22,6 +22,37 @@ class AuthenticationTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('SIM P3M PKTJ');
+        $response->assertSee('Sistem Informasi Manajemen Penelitian dan Pengabdian kepada Masyarakat (SIM P3M)');
+        $response->assertSee('Sub Menu: Masuk');
+        $response->assertSee('Role Dosen Peneliti');
+        $response->assertSee('Akses Khusus Dosen Internal PKTJ');
+        $response->assertSee('Sistem hanya bisa diakses oleh dosen internal PKTJ');
+        $response->assertSee('Pintasan Akun Uji Coba:');
+    }
+
+    public function test_peneliti_login_page_renders_sub_menu_masuk_and_internal_guidance(): void
+    {
+        $response = $this->get('/login');
+
+        $response->assertStatus(200);
+        $response->assertSee('Sub Menu: Masuk');
+        $response->assertSee('Role Dosen Peneliti');
+        $response->assertSee('Akses Khusus Dosen Internal PKTJ');
+        $response->assertSee('Sistem hanya bisa diakses oleh dosen internal PKTJ');
+        $response->assertSee('Nama Pengguna');
+        $response->assertSee('Kata Sandi');
+        $response->assertSee('D4 RSTJ');
+        $response->assertSee('D4 TRO');
+        $response->assertSee('D3 TO');
+    }
+
+    public function test_public_navbar_contains_login_button_on_desktop_and_mobile_drawer(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertStatus(200);
+        $response->assertSee(route('login'));
+        $response->assertSee('Login SIM P3M');
     }
 
     public function test_admin_can_authenticate_and_redirects_to_admin_dashboard(): void

@@ -70,19 +70,6 @@
             </div>
 
             <div class="space-y-5">
-                <!-- Lencana Hero -->
-                <div>
-                    <label for="hero_badge" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2 leading-4">
-                        Lencana Atas (Badge Hero)
-                    </label>
-                    <input type="text" 
-                           id="hero_badge" 
-                           name="hero_badge" 
-                           value="{{ old('hero_badge', $settings['hero_badge'] ?? '') }}"
-                           class="w-full px-4 h-11 text-xs sm:text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0B2A59] focus:border-transparent transition-all"
-                           placeholder="Contoh: Pusat Penelitian & Pengabdian kepada Masyarakat PKTJ">
-                </div>
-
                 <!-- Judul Utama Hero -->
                 <div>
                     <label for="hero_title" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2 leading-4">
@@ -235,23 +222,11 @@
                 <span class="text-xs font-bold uppercase tracking-wider text-yellow-600 leading-4">Seksi Berita</span>
                 <h2 class="text-lg font-bold text-slate-900 mt-1 leading-6">Pengantar Seksi Berita Terkini</h2>
                 <p class="text-xs text-slate-500 leading-4 mt-0.5">
-                    Konfigurasi lencana, judul, dan subjudul yang tampil pada bagian Berita Terkini di halaman Beranda.
+                    Konfigurasi judul dan subjudul yang tampil pada bagian Berita Terkini di halaman Beranda.
                 </p>
             </div>
 
             <div class="space-y-5">
-                <div>
-                    <label for="news_badge" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2 leading-4">
-                        Lencana Seksi Berita
-                    </label>
-                    <input type="text" 
-                           id="news_badge" 
-                           name="news_badge" 
-                           value="{{ old('news_badge', $settings['news_badge'] ?? '') }}"
-                           class="w-full px-4 h-11 text-xs sm:text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0B2A59] focus:border-transparent transition-all"
-                           placeholder="Contoh: Informasi & Diseminasi Riset">
-                </div>
-
                 <div>
                     <label for="news_title" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2 leading-4">
                         Judul Utama Seksi Berita <span class="text-red-500">*</span>

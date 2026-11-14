@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Collaboration;
 use App\Models\Prodi;
+use App\Models\Proposal;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -165,6 +166,71 @@ class PublicCollaborationPageTest extends TestCase
         $this->assertDatabaseMissing('collaborations', [
             'id' => $created->id,
         ]);
+    }
+
+    public function test_public_page_displays_collaboration_budget(): void
+    {
+        $response = $this->get(route('riset.kerjasama'));
+
+        $response->assertStatus(200);
+        $response->assertSee('Nilai Kontribusi Kemitraan');
+        $response->assertSee('Nilai Anggaran / Kontribusi:');
+    }
+
+    public function test_dosen_can_link_active_collaboration_during_proposal_submission(): void
+    {
+        $dosen = User::where('role', 'dosen')->first();
+        $prodi = Prodi::first();
+        $collab = Collaboration::where('status_kerjasama', 'aktif')->first();
+
+        $response = $this->actingAs($dosen)->post(route('dosen.proposals.store'), [
+            'action_type' => 'draft',
+            'jenis' => 'penelitian',
+            'judul' => 'Uji Coba Sistem Keselamatan Terintegrasi MoU',
+            'prodi_id' => $prodi->id,
+            'skema' => 'Penelitian Dosen Pemula (PDP)',
+            'tahun_anggaran' => 2026,
+            'collaboration_id' => $collab->id,
+            'nama_mitra' => $collab->nama_mitra,
+            'dana_mitra' => 50000000,
+        ]);
+
+        $response->assertRedirect();
+        $this->assertDatabaseHas('proposals', [
+            'judul' => 'Uji Coba Sistem Keselamatan Terintegrasi MoU',
+            'collaboration_id' => $collab->id,
+        ]);
+
+        $proposal = Proposal::where('judul', 'Uji Coba Sistem Keselamatan Terintegrasi MoU')->first();
+        $this->assertEquals($collab->id, $proposal->collaboration->id);
+    }
+
+    public function test_research_proposal_completion_syncs_with_collaboration(): void
+    {
+        $dosen = User::where('role', 'dosen')->first();
+        $prodi = Prodi::first();
+
+        $proposal = Proposal::create([
+            'kode_usulan' => 'RIS-TEST-SYNC-01',
+            'jenis' => 'penelitian',
+            'judul' => 'Riset Bersama Mitra Khusus Pengujian Ban Bus',
+            'prodi_id' => $prodi->id,
+            'user_id' => $dosen->id,
+            'skema' => 'Penelitian Terapan Vokasi',
+            'tahun_anggaran' => 2026,
+            'nama_mitra' => 'PT Gajah Tunggal Tbk',
+            'dana_mitra' => 75000000,
+            'status' => 'pelaksanaan',
+        ]);
+
+        // Jalankan sinkronisasi dua arah
+        $syncedCollab = $proposal->syncWithCollaboration();
+
+        $this->assertNotNull($syncedCollab);
+        $this->assertEquals('PT Gajah Tunggal Tbk', $syncedCollab->nama_mitra);
+        $this->assertEquals(75000000, (int) $syncedCollab->nilai_anggaran);
+        $this->assertEquals($proposal->id, $syncedCollab->proposal_id);
+        $this->assertEquals($syncedCollab->id, $proposal->fresh()->collaboration_id);
     }
 
     public function test_guest_and_dosen_cannot_manage_collaborations(): void

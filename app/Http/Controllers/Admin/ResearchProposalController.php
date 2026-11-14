@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Prodi;
 use App\Models\Proposal;
+use App\Models\ProposalMonev;
 use App\Models\ProposalReview;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -19,7 +20,7 @@ class ResearchProposalController extends Controller
      */
     public function index(Request $request): View
     {
-        $query = Proposal::with(['prodi', 'ketua', 'reviews.reviewer', 'monev', 'finalReport'])
+        $query = Proposal::with(['prodi', 'ketua', 'reviews.reviewer.prodi', 'monev', 'finalReport'])
             ->penelitian()
             ->latest('id');
 
@@ -27,13 +28,23 @@ class ResearchProposalController extends Controller
         $selectedTab = $request->query('tab', 'masuk');
         if ($selectedTab === 'belum_ditugaskan') {
             $query->whereIn('status', ['diajukan', 'verifikasi_administrasi'])
-                ->whereDoesntHave('reviews');
+                ->whereDoesntHave('reviews')
+                ->reorder('created_at', 'asc');
         } elseif ($selectedTab === 'sedang_ditugaskan') {
             $query->where(function ($q) {
                 $q->where('status', 'sedang_direview')
                     ->orWhere(function ($sub) {
                         $sub->whereIn('status', ['verifikasi_administrasi', 'revisi'])
                             ->whereHas('reviews');
+                    })
+                    ->orWhere(function ($sub) {
+                        $sub->where('status', 'pelaksanaan')
+                            ->whereHas('monev', function ($m) {
+                                $m->whereIn('status_monev', ProposalMonev::PENDING_ASSESSMENT_STATUSES);
+                            });
+                    })
+                    ->orWhereHas('finalReport', function ($f) {
+                        $f->whereIn('status_laporan', ['diajukan', 'dalam_review', 'revisi']);
                     });
             });
         } elseif ($selectedTab === 'arsip') {
@@ -65,6 +76,16 @@ class ResearchProposalController extends Controller
             });
         }
 
+        // Filter Kelengkapan 3 Jenis Berkas (Proposal, Monev, Laporan Kegiatan)
+        $selectedBerkas = $request->query('berkas', 'semua');
+        if ($selectedBerkas === 'proposal') {
+            $query->whereNotNull('file_proposal');
+        } elseif ($selectedBerkas === 'monev') {
+            $query->whereHas('monev');
+        } elseif ($selectedBerkas === 'laporan') {
+            $query->whereHas('finalReport');
+        }
+
         // Filter Tahun Anggaran
         $selectedYear = $request->query('tahun', 'semua');
         if ($selectedYear !== 'semua' && ! empty($selectedYear)) {
@@ -89,8 +110,7 @@ class ResearchProposalController extends Controller
         $prodis = Prodi::where('status_aktif', true)->orderBy('id')->get();
 
         // Daftar Reviewer Aktif untuk Penugasan
-        $reviewers = User::where('role', 'reviewer')
-            ->where('status_aktif', true)
+        $reviewers = User::activeReviewers()
             ->with('prodi')
             ->orderBy('name')
             ->get();
@@ -130,6 +150,15 @@ class ResearchProposalController extends Controller
                         ->orWhere(function ($sub) {
                             $sub->whereIn('status', ['verifikasi_administrasi', 'revisi'])
                                 ->whereHas('reviews');
+                        })
+                        ->orWhere(function ($sub) {
+                            $sub->where('status', 'pelaksanaan')
+                                ->whereHas('monev', function ($m) {
+                                    $m->whereIn('status_monev', ProposalMonev::PENDING_ASSESSMENT_STATUSES);
+                                });
+                        })
+                        ->orWhereHas('finalReport', function ($f) {
+                            $f->whereIn('status_laporan', ['diajukan', 'dalam_review', 'revisi']);
                         });
                 })->count(),
             'arsip' => Proposal::penelitian()->where('status', 'archive')->count(),
@@ -144,6 +173,7 @@ class ResearchProposalController extends Controller
             'selectedTab',
             'selectedStatus',
             'selectedProdi',
+            'selectedBerkas',
             'selectedYear',
             'searchQuery',
             'availableYears'
@@ -161,29 +191,54 @@ class ResearchProposalController extends Controller
 
         $validated = $request->validate([
             'reviewer_id' => ['required', 'exists:users,id'],
+            'batas_waktu_review' => ['nullable', 'date', 'after_or_equal:today'],
+            'catatan_admin' => ['nullable', 'string', 'max:1000'],
         ], [
             'reviewer_id.required' => 'Silakan pilih penilai (reviewer) yang akan ditugaskan.',
             'reviewer_id.exists' => 'Reviewer yang dipilih tidak valid dalam sistem.',
+            'batas_waktu_review.date' => 'Format batas waktu penilaian tidak valid.',
+            'batas_waktu_review.after_or_equal' => 'Batas waktu penilaian minimal hari ini atau setelahnya.',
         ]);
 
-        // Cek penugasan ganda reviewer yang sama
+        // Cek penugasan ganda reviewer yang sama (kecuali saat Monev baru terkirim menunggu aktivasi penilaian)
+        $proposal->loadMissing('monev');
+        $hasSubmittedMonev = $proposal->monev
+            && in_array($proposal->monev->status_monev, ['terkirim', 'diajukan'], true);
+
         $existing = ProposalReview::where('proposal_id', $proposal->id)
             ->where('reviewer_id', $validated['reviewer_id'])
             ->first();
 
-        if ($existing) {
+        if ($existing && ! $hasSubmittedMonev) {
             return back()->with('error', 'Reviewer tersebut telah ditugaskan pada usulan penelitian ini.');
         }
 
-        ProposalReview::create([
-            'proposal_id' => $proposal->id,
-            'reviewer_id' => $validated['reviewer_id'],
-            'status_review' => 'menunggu',
-        ]);
+        if (! $existing) {
+            ProposalReview::create([
+                'proposal_id' => $proposal->id,
+                'reviewer_id' => $validated['reviewer_id'],
+                'status_review' => 'menunggu',
+                'batas_waktu_review' => $validated['batas_waktu_review'] ?? now()->addDays(14)->toDateString(),
+            ]);
+        } elseif (! empty($validated['batas_waktu_review'])) {
+            $existing->update([
+                'batas_waktu_review' => $validated['batas_waktu_review'],
+            ]);
+        }
+
+        $proposal->monev?->startAssessmentIfSubmitted();
 
         // Update status proposal menjadi sedang_direview jika masih tahap diajukan / verifikasi
+        $updateData = [];
         if (in_array($proposal->status, ['diajukan', 'verifikasi_administrasi'])) {
-            $proposal->update(['status' => 'sedang_direview']);
+            $updateData['status'] = 'sedang_direview';
+        }
+        if (! empty($validated['catatan_admin'])) {
+            $updateData['catatan_admin'] = $validated['catatan_admin'];
+        }
+
+        if (! empty($updateData)) {
+            $proposal->update($updateData);
         }
 
         return back()->with('success', "Reviewer berhasil ditugaskan untuk usulan penelitian {$proposal->kode_usulan}.");
@@ -211,6 +266,10 @@ class ResearchProposalController extends Controller
 
         $proposal->update($validated);
 
+        if (in_array($validated['status'], ['diterima', 'archive'])) {
+            $proposal->syncWithCollaboration();
+        }
+
         return back()->with('success', "Status usulan penelitian {$proposal->kode_usulan} berhasil diperbarui.");
     }
 
@@ -228,7 +287,28 @@ class ResearchProposalController extends Controller
             'catatan_admin' => $request->input('catatan_admin', 'Kegiatan penelitian telah selesai dan diarsipkan.'),
         ]);
 
+        $proposal->syncWithCollaboration();
+
         return back()->with('success', "Kegiatan penelitian {$proposal->kode_usulan} berhasil diarsipkan (Archive).");
+    }
+
+    /**
+     * Memulihkan kegiatan penelitian dari status Archive (Arsip) kembali ke tahap Pelaksanaan.
+     */
+    public function restore(Request $request, Proposal $proposal): RedirectResponse
+    {
+        if ($proposal->jenis !== 'penelitian') {
+            return back()->with('error', 'Proposal ini bukan merupakan usulan bidang penelitian.');
+        }
+
+        $proposal->update([
+            'status' => 'pelaksanaan',
+            'catatan_admin' => $request->input('catatan_admin', 'Status arsip dibuka kembali oleh admin untuk penyesuaian administratif.'),
+        ]);
+
+        $proposal->syncWithCollaboration();
+
+        return back()->with('success', "Kegiatan penelitian {$proposal->kode_usulan} berhasil dipulihkan dari arsip ke tahap pelaksanaan.");
     }
 
     /**

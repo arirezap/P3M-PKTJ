@@ -22,7 +22,7 @@ class PublicCommunityServiceController extends Controller
         $prodis = Prodi::where('status_aktif', true)->orderBy('id')->get();
 
         // 2. Query Utama Kegiatan PkM
-        $query = CommunityService::with('prodi')->orderByDesc('tahun')->latest('id');
+        $query = CommunityService::with(['prodi', 'proposal.ketua'])->orderByDesc('tahun')->latest('id');
 
         // Filter Program Studi
         if ($request->filled('prodi') && $request->prodi !== 'semua') {

@@ -21,7 +21,7 @@
     @if ($errors->any())
         <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 space-y-1">
             <div class="font-bold">Mohon periksa kembali isian formulir:</div>
-            <ul class="list-disc list-inside space-y-0.5">
+            <ul class="list-disc list-inside space-y-1">
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
                 @endforeach
@@ -100,6 +100,28 @@
                         <option value="selesai" {{ old('status_kerjasama', $collaboration->status_kerjasama) === 'selesai' ? 'selected' : '' }}>Selesai / Terarsip</option>
                     </select>
                 </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1 leading-4">
+                        Nilai Anggaran / Kontribusi Kemitraan (Rp)
+                    </label>
+                    <input type="number" step="1000" min="0" name="nilai_anggaran" value="{{ old('nilai_anggaran', (int)$collaboration->nilai_anggaran) }}" class="w-full h-11 px-3 border border-slate-300 rounded-lg text-xs leading-4 focus:ring-2 focus:ring-[#0B2A59] focus:outline-none">
+                </div>
+
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1 leading-4">
+                        Keterkaitan Usulan Proposal Penelitian / Pengabdian (SIM P3M)
+                    </label>
+                    <select name="proposal_id" class="w-full h-11 px-3 border border-slate-300 rounded-lg text-xs leading-4 focus:ring-2 focus:ring-[#0B2A59] focus:outline-none">
+                        <option value="">-- Tidak Terhubung / Kemitraan Non-Proposal --</option>
+                        @foreach ($proposals as $prop)
+                            <option value="{{ $prop->id }}" {{ old('proposal_id', $collaboration->proposal_id) == $prop->id ? 'selected' : '' }}>
+                                [{{ strtoupper($prop->jenis) }} - {{ $prop->kode_usulan }}] {{ $prop->judul }} (Ketua: {{ $prop->ketua?->name ?? 'Dosen PKTJ' }})
+                            </option>
+                        @endforeach
+                    </select>
+                    <span class="text-xs text-slate-500 mt-1 block leading-4">Hubungkan data kerjasama ini dengan usulan penelitian atau pengabdian terdaftar pada SIM P3M.</span>
+                </div>
             </div>
         </div>
 
@@ -139,14 +161,14 @@
                     <label class="block text-xs font-semibold text-slate-700 mb-1 leading-4">
                         Unggah Berkas Baru MoU / PKS (PDF)
                     </label>
-                    <input type="file" name="file_dokumen" accept=".pdf" class="w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-[#0B2A59] hover:file:bg-blue-100 border border-slate-300 rounded-lg h-11 pt-1.5 px-3">
-                    <span class="text-[11px] text-slate-400 mt-1 block">Biarkan kosong jika tidak ingin mengubah berkas dokumen yang tersimpan.</span>
+                    <input type="file" name="file_dokumen" accept=".pdf" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-[#0B2A59] hover:file:bg-blue-100 border border-slate-300 rounded-lg h-11 pt-2 px-3">
+                    <span class="text-xs text-slate-400 mt-1 block leading-4">Biarkan kosong jika tidak ingin mengubah berkas dokumen yang tersimpan.</span>
 
                     @if ($collaboration->file_dokumen)
-                        <div class="mt-2 p-2.5 bg-slate-50 border border-slate-200 rounded-lg flex items-center justify-between text-xs">
+                        <div class="mt-2 p-3 bg-slate-50 border border-slate-200 rounded-lg flex items-center justify-between text-xs">
                             <span class="text-slate-600 truncate max-w-xs font-medium">Berkas saat ini: {{ basename($collaboration->file_dokumen) }}</span>
                             <a href="{{ asset('storage/' . $collaboration->file_dokumen) }}" target="_blank" class="text-[#0B2A59] font-bold hover:underline inline-flex items-center gap-1">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                 <span>Lihat PDF</span>
                             </a>
                         </div>
