@@ -1,17 +1,17 @@
 # Graph Report - p3m  (2026-12-24)
 
 ## Corpus Check
-- 693 files · ~1,276,209 words
+- 694 files · ~1,277,332 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 72 file(s) not represented in the graph (top: .css 45, (none) 18, .toml 4)
 
 ## Summary
-- 7325 nodes · 12164 edges · 781 communities (354 shown, 427 thin omitted)
+- 7339 nodes · 12182 edges · 753 communities (348 shown, 405 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 227 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `89389a50`
+- Built from commit: `47db276c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -22,18 +22,18 @@
 - Laporan Audit & Penyelarasan Halaman Utama (Home) Dasbor Administrator SIM P3M
 - contrast-mcp.py
 - l
-- Illuminate\Database\Eloquent\Factories\HasFactory
+- Illuminate\Database\Eloquent\Relations\BelongsTo
 - Tone & Voice
 - Group 1: Hard Gate (absolute, no exceptions)
 - antislop-layoutmobile
-- User
+- Setting
 - Analisis Kesesuaian Dokumen Kebutuhan & Rekomendasi Peningkatan
 - antislop-ui
 - logging.php
 - Dokumentasi Alur, Menu, dan Fitur Aplikasi Website & SIM P3M PKTJ
 - ExampleTest
 - Panduan Audit Kode & Tampilan P3M PKTJ
-- Illuminate\Database\Eloquent\Relations\BelongsTo
+- CommunityService
 - antislop
 - Part 1: AI Slop Patterns (Warning Signs)
 - Analisis Kesesuaian Dokumen Kebutuhan & Rekomendasi Peningkatan
@@ -87,7 +87,7 @@
 - Optional
 - Optional
 - Optional
-- Illuminate\Database\Seeder
+- Output
 - Optional
 - Optional
 - Optional
@@ -128,7 +128,7 @@
 - tinymce/composer.json
 - EditorManager
 - ScriptLoader
-- TestCase
+- User
 - URI
 - EventDispatcher
 - EventUtils
@@ -167,7 +167,7 @@
 - CommonMenuItemInstanceApi
 - DomSerializerSettings
 - DomTreeWalker
-- Illuminate\Http\RedirectResponse
+- AuthenticationTest
 - 5.0.0-beta-1 - 2018-11-30
 - 5.0.0-preview-2 - 2018-10-10
 - 5.0.0-preview-4 - 2018-11-12
@@ -187,7 +187,7 @@
 - BaseDialogFooterButtonSpec
 - BeforeGetContentEvent
 - Panduan Deploy Website & SIM P3M PKTJ ke cPanel Git Version Control
-- AdminProposalWorkspaceService
+- Illuminate\Http\Request
 - 4.1.3 - 2014-07-29
 - 4.3.0 - 2015-11-23
 - 4.3.4 - 2016-02-11
@@ -250,7 +250,7 @@
 - DOKUMEN SPESIFIKASI KEBUTUHAN SISTEM (PRD)
 - 4.4.1 - 2016-07-26
 - 4.6.7 - 2017-09-18
-- 4.2 Alur Kerja Peneliti: Skema Penelitian & Pengabdian kepada Masyarakat
+- Illuminate\Console\Command
 - 4.6.1 - 2017-05-10
 - 4.6.5 - 2017-08-02
 - el
@@ -258,14 +258,14 @@
 - 4.7.3 - 2017-11-23
 - 4.4.2 - 2016-08-25
 - DosenLaporanKegiatanIdentitasTest
-- Controller
-- Prodi
+- Progres Rilis & Acuan Operasional Website SIM P3M PKTJ
+- Collaboration
 - 4.9.0 - 2018-11-27
 - DosenMonevLaporanTest
 - 6.8.1 - 2023-11-29
 - 4.9.5 - 2019-07-02
 - Laporan Implementasi & Audit: Arsitektur Multi-Role & Tata Letak Navigasi Sidebar Terpadu
-- ReviewerAssignmentWorkflowTest
+- AdminCmsTest
 - 5.0.16 - 2019-09-24
 - Proposal
 - 4.7.11 - 2018-04-11
@@ -285,13 +285,13 @@
 - NodeChange
 - Quirks
 - 4.3.6 - 2016-03-01
-- y
+- DosenMonevProgressTest
 - i
 - 5.0.8 - 2019-06-18
 - AppServiceProvider.php
 - 4.3.10 - 2016-04-12
 - 6.8.3 - 2024-02-08
-- DosenMonevAndFinalReportTest
+- doctor.md
 - 4.8.0 - 2018-06-27
 - modern-screenshot.umd.js
 - Audit: Halaman Profil > Visi, Misi & Tujuan SIM P3M PKTJ
@@ -301,9 +301,9 @@
 - Laporan Audit & Pemenuhan: Pengabdian > Kerjasama, Panel CMS Admin, & Lifecycle SIM P3M
 - Analisis Ketidaksinkronan & Rancangan Kebutuhan Aplikasi Website dan SIM P3M PKTJ
 - NotificationBell.php
-- Illuminate\Database\Migrations\Migration
+- Illuminate\Support\Facades\Schema
 - Laporan Audit & Implementasi: Menu Jurnal & CMS Admin
-- PublicRenstraTest
+- UserFactory.php
 - 4.5.3 - 2017-02-01
 - 4.7.7 - 2018-02-19
 - 5.0.0-preview-3 - 2018-10-18
@@ -408,7 +408,6 @@
 - new-work.md
 - Audit: Halaman Profil > Roadmap Penelitian SIM P3M PKTJ
 - 4.3.2 - 2015-12-14
-- Illuminate\View\View
 - Laporan Audit & Implementasi: Role Peneliti (Dosen) - Halaman Review Proposal (Sub Menu 2. Revisi Proposal)
 - 4.5.2 - 2017-01-04
 - 4.6.3 - 2017-05-30
@@ -420,7 +419,6 @@
 - 4.9.4 - 2019-03-20
 - A. Kualitas Kode
 - 8.3.2 - 2026-01-14
-- Illuminate\Support\Facades\Schema
 - 5.1.1 - 2019-10-28
 - 4.7.1 - 2017-10-09
 - Audit: Autentikasi Sistem (Login & Logout) SIM P3M PKTJ
@@ -453,7 +451,6 @@
 - 8.0.2 - 2025-08-14
 - live.md
 - injectSvelteComponentsFromManifest
-- GrantPeriod
 - adapt.md
 - document.md
 - handleManualEditActivity
@@ -486,7 +483,6 @@
 - impeccable
 - Common Cognitive Load Violations
 - iOS platform
-- CommunityServiceController
 - Shape
 - Android platform
 - Persona-Based Design Testing
@@ -503,7 +499,6 @@
 - Operate mode depth (and Read notes)
 - Heuristics Scoring Guide
 - DosenMonevKonfirmasiTest
-- PostController.php
 - workspace.blade.php
 - Audit: Halaman & Fungsi Riset > Kegiatan Penelitian SIM P3M PKTJ
 - Rencana Penyempurnaan Penuh Sesuai Dokumen `Kebutuhan Website P3M rev.pdf` (20 Halaman)
@@ -516,45 +511,30 @@
 - Laporan Audit & Penyelarasan Modul Pendaftaran Proposal (Sub Menu: Atribut Usulan)
 - Laporan Audit & Pemenuhan: Layanan > Panduan dan Pedoman serta Panel CMS Admin Dokumen
 - Laporan Audit & Penyelarasan Otentikasi Role Peneliti Halaman Login (SIM P3M)
-- Illuminate\Database\Schema\Blueprint
 - Laporan Audit & Penyelarasan Modul Pendaftaran Proposal (Sub Menu: Identitas Usulan)
 - Laporan Audit & Implementasi: Layanan > Standar Operasional Prosedur (SOP) & CMS Admin
 - Laporan Audit & Penyelarasan Modul Belum Ditugaskan & Penugasan Reviewer Penelitian
 - form-wizard.blade.php
 - Laporan Audit & Penyelarasan SIM P3M: Pendaftaran Usulan, Pemantauan Progres, & Proses Review
-- ResearchController
 - Laporan Audit & Penyelarasan Modul Arsip Penelitian Selesai
 - scheduleAcceptCleanup
-- .store
 - PublicPortalTest
 - Laporan Audit & Penyelarasan Modul Sedang Ditugaskan & Pemantauan Tahapan Berkas Pengabdian kepada Masyarakat (PkM)
 - Laporan Audit & Penyelarasan Modul Pengaturan User & Roles (Admin CMS)
 - Laporan Audit & Penyelarasan Modul Pendaftaran Proposal (Sub Menu: Luaran & Target)
 - Audit Peran Peneliti: Laporan Kegiatan — 1. Identitas Laporan & Sinkronisasi CMS
-- MonevController
 - Laporan Audit & Implementasi: Role Peneliti (Dosen) - Halaman Review Proposal (Sub Menu 1. Progres Proposal)
-- RoleSwitchTest
-- CollaborationController.php
 - Laporan Audit & Penyelarasan Modul Pendaftaran Proposal (Sub Menu: Jadwal Kegiatan)
-- Diagnostic Scan
 - Laporan Audit & Implementasi: Role Peneliti (Dosen) - Halaman Review Monev (Sub Menu 1. Progres Monev)
 - Laporan Audit & Implementasi: Role Peneliti (Dosen) - Halaman Monev (Sub Menu 3. Konfirmasi)
-- Illuminate\Http\Request
+- CheckRole.php
 - enableInlineEdit
-- $impeccable hooks
-- DosenFinalReportFourStepTest
-- DosenMonevTwoStepTest
-- DosenProposalWizardTest
-- ProposalRevisionController
-- bootstrap/app.php
 - CommunityServiceOutput
 - DosenMonevIdentitasTest
 - admin.partials.final-report-identitas-modal
 - assignments/index.blade.php
 - impeccable/SKILL.md
 - Impeccable Documenter
-- Product
-- 6. Tata Letak & Gaya Komponen (Layout & Components)
 
 ## God Nodes (most connected - your core abstractions)
 1. `Proposal` - 275 edges
@@ -583,7 +563,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (781 total, 427 thin omitted)
+## Communities (753 total, 405 thin omitted)
 
 ### Community 0 - "composer.json"
 Cohesion: 0.04
@@ -605,9 +585,9 @@ Nodes (4): 1. Ringkasan Eksekutif, 2. Rincian Pemenuhan Mandat Kebutuhan, 3. Has
 Cohesion: 0.33
 Nodes (10): _channel(), check_contrast(), contrast_ratio(), _error(), main(), Minimal MCP stdio server exposing the antislop contrast checker as a tool. All…, relative_luminance(), _reply() (+2 more)
 
-### Community 6 - "Illuminate\Database\Eloquent\Factories\HasFactory"
-Cohesion: 0.11
-Nodes (3): Illuminate\Database\Eloquent\Builder, Illuminate\Database\Eloquent\Factories\HasFactory, Illuminate\Database\Eloquent\Model
+### Community 6 - "Illuminate\Database\Eloquent\Relations\BelongsTo"
+Cohesion: 0.06
+Nodes (5): Illuminate\Database\Eloquent\Factories\HasFactory, Illuminate\Database\Eloquent\Model, Illuminate\Database\Eloquent\Relations\BelongsTo, Illuminate\Foundation\Auth\User, Illuminate\Notifications\Notifiable
 
 ### Community 7 - "Tone & Voice"
 Cohesion: 0.05
@@ -621,9 +601,9 @@ Nodes (18): Group 1: Hard Gate (absolute, no exceptions), R-02 — Copywriting, 
 Cohesion: 0.06
 Nodes (30): 100vh Sections, antislop-layoutmobile, Bottom Nav That Eats Content, Breakpoint Driven by Device List, Breakpoints, Columns That Don't Collapse, Desktop-Only Layout, Desktop-Sized Everything (+22 more)
 
-### Community 10 - "User"
-Cohesion: 0.02
-Nodes (11): OrganizationMember, User, Illuminate\Database\Eloquent\Relations\HasMany, Illuminate\Foundation\Auth\User, Illuminate\Notifications\Notifiable, AdminSettingTest, AuthenticationTest, PublicGuidelinePageTest (+3 more)
+### Community 10 - "Setting"
+Cohesion: 0.03
+Nodes (19): DashboardController, PostController, SettingController, HomeController, ProfileController, PublicDocumentCenterController, PublicJournalController, Document (+11 more)
 
 ### Community 11 - "Analisis Kesesuaian Dokumen Kebutuhan & Rekomendasi Peningkatan"
 Cohesion: 0.29
@@ -638,16 +618,12 @@ Cohesion: 0.40
 Nodes (4): Monolog\Handler\NullHandler, Monolog\Handler\StreamHandler, Monolog\Handler\SyslogUdpHandler, Monolog\Processor\PsrLogMessageProcessor
 
 ### Community 14 - "Dokumentasi Alur, Menu, dan Fitur Aplikasi Website & SIM P3M PKTJ"
-Cohesion: 0.09
+Cohesion: 0.10
 Nodes (21): 1.1 Cakupan Program Studi PKTJ, 1.2 Peran Pengguna & Perpindahan Peran, 1. Gambaran Umum & Struktur Peran, 2.1 Siklus Hidup Hibah Penelitian & Pengabdian, 2.2 Pola 4 Langkah Seragam di Tiga Tahap, 2. Alur Kerja Utama Aplikasi (End-to-End Flow), 3. Portal Publik (Tanpa Login), 4. Portal Dosen / Peneliti (`/dosen/*`) (+13 more)
 
 ### Community 16 - "Panduan Audit Kode & Tampilan P3M PKTJ"
 Cohesion: 0.09
 Nodes (23): 0. Cara Pakai, B1. Konsistensi Garis Desain, B2. Responsif Multi-Device, B3. Aksesibilitas, B4. Status Tampilan & Interaksi, B5. Bahasa & Teks Antarmuka, B6. Standar Anti-AI Slop & Impeccable Craft Floor, B. Tampilan & Konsistensi Desain (+15 more)
-
-### Community 17 - "Illuminate\Database\Eloquent\Relations\BelongsTo"
-Cohesion: 0.03
-Nodes (13): DashboardController, OutputController, CommunityService, Output, Post, Research, DatabaseSeeder, Illuminate\Database\Eloquent\Relations\BelongsTo (+5 more)
 
 ### Community 18 - "antislop"
 Cohesion: 0.22
@@ -674,8 +650,8 @@ Cohesion: 0.18
 Nodes (11): 1. Beranda (Homepage), 1. Peran Pengguna (User Roles), 2. Profil, 3. Rincian Kebutuhan Fitur (Berdasarkan File Excel Kebutuhan), 3. Riset (Penelitian), 4. Pengabdian kepada Masyarakat (PkM), 5. Layanan & Regulasi, 6. Jurnal (+3 more)
 
 ### Community 32 - "Pedoman Desain UI/UX Website P3M PKTJ"
-Cohesion: 0.08
-Nodes (26): 10. Sistem Animasi & Interaktivitas Profesional (Motion Design System), 11. Protokol Verifikasi Tampilan & Pembagian Kerja (User vs AI Agent), 13. Ekosistem Kemampuan Desain & Pencegahan Slop (Design Skills & Tools), 1. Filosofi & Prinsip Desain, 2. Palet Warna (Color System), 3. Tipografi, 4. Sistem Grid Spasial 4px (The 4px Grid System), 5. Aturan Penggunaan Ikon (Strict Minimalist) (+18 more)
+Cohesion: 0.06
+Nodes (33): 10. Sistem Animasi & Interaktivitas Profesional (Motion Design System), 11. Protokol Verifikasi Tampilan & Pembagian Kerja (User vs AI Agent), 13. Ekosistem Kemampuan Desain & Pencegahan Slop (Design Skills & Tools), 1. Filosofi & Prinsip Desain, 2. Palet Warna (Color System), 3. Tipografi, 4. Sistem Grid Spasial 4px (The 4px Grid System), 5. Aturan Penggunaan Ikon (Strict Minimalist) (+25 more)
 
 ### Community 33 - "antislop-human"
 Cohesion: 0.10
@@ -769,6 +745,10 @@ Nodes (66): RFC-4122, RFC-6454, ComponentLoadError, once(), Optional, TODO: TINY
 Cohesion: 0.05
 Nodes (29): Optional, TODO: Consider removing this check, but left atm for safety, NOTE: Mutates the range., NOTE: Reversing start and finish, NOTE: isIe just looks too weird, TODO: Fix capitalisation, IMPORTANT: Must be in a thunk, otherwise rollup thinks calling this immediately, NOTE: this will throw if the owner is null. (+21 more)
 
+### Community 65 - "c"
+Cohesion: 0.06
+Nodes (3): c, b(), y
+
 ### Community 66 - "Editor"
 Cohesion: 0.08
 Nodes (6): dispatch(), Editor, fire(), NodeChange, setActive(), unbindAllNativeEvents()
@@ -790,16 +770,16 @@ Cohesion: 0.08
 Nodes (11): Optional, TODO: Avoid all the wrapping and unwrapping, TODO: TINY-8172 Unwind this when an alternative solution is found, TODO: TINY-8172 Unwind this when an alternative solution is found, TODO: TINY-8172 Unwind this when an alternative solution is found, TODO: TINY-8172 Unwind this when an alternative solution is found, TODO: TINY-8172 Unwind this when an alternative solution is found, TODO: TINY-8172 Unwind this when an alternative solution is found (+3 more)
 
 ### Community 72 - "t"
-Cohesion: 0.09
-Nodes (12): c(), i(), l(), n(), o(), r(), t(), u() (+4 more)
+Cohesion: 0.10
+Nodes (11): c(), i(), l(), n(), o(), r(), t(), u() (+3 more)
 
 ### Community 73 - "Optional"
 Cohesion: 0.07
 Nodes (10): Optional, NOTE: For certain properties, this returns the "used value" which is subtly…, TODO: Avoid all this wrapping and unwrapping, TODO: Avoid all the wrapping and unwrapping, TODO: Consider removing this check, but left atm for safety, NOTE: isIe just looks too weird, TODO: Fix capitalisation, IMPORTANT: Must be in a thunk, otherwise rollup thinks calling this immediately (+2 more)
 
 ### Community 74 - "theme.min.js"
-Cohesion: 0.10
-Nodes (8): A, fk(), hk(), Jk(), Kk(), Qk(), Xk(), Zk()
+Cohesion: 0.09
+Nodes (9): A, fk(), hk(), Jk(), Kk(), Qk(), st(), Xk() (+1 more)
 
 ### Community 75 - "Optional"
 Cohesion: 0.09
@@ -833,9 +813,9 @@ Nodes (4): Optional, TODO: Remove in 5.2 once iOS fixed positioning is fixed. Se
 Cohesion: 0.08
 Nodes (3): Optional, TODO: Merge categories with TBIO, TODO: Merge categories with TBIO
 
-### Community 83 - "Illuminate\Database\Seeder"
-Cohesion: 0.05
-Nodes (23): ImportLuaran2025Command, ImportPenelitian2025Command, ImportPkm2025Command, SyncMasterDataCommand, GrantScheme, LecturerCanonicalizer, Command, UserFactory (+15 more)
+### Community 83 - "Output"
+Cohesion: 0.04
+Nodes (18): SyncMasterDataCommand, OutputController, GrantScheme, Output, Research, LecturerCanonicalizer, ProdiSeeder, ProductionRealDataSeeder (+10 more)
 
 ### Community 98 - "Laporan Audit & Penyelarasan Modul Arsip Pengabdian kepada Masyarakat (PkM) Selesai"
 Cohesion: 0.40
@@ -889,9 +869,9 @@ Nodes (5): 1. Pemenuhan Persyaratan Dokumen Excel & Audit, 2. Kepatuhan Standar 
 Cohesion: 0.14
 Nodes (13): archive, exclude, files, scripts, description, extra, component, homepage (+5 more)
 
-### Community 124 - "TestCase"
-Cohesion: 0.05
-Nodes (17): ProposalBudget, ProposalFinalReport, ProposalMonev, Illuminate\Foundation\Testing\RefreshDatabase, Illuminate\Foundation\Testing\TestCase, Illuminate\Http\UploadedFile, Illuminate\Support\Facades\Storage, AdminDosenProfileIntegrationTest (+9 more)
+### Community 124 - "User"
+Cohesion: 0.03
+Nodes (28): Prodi, ProposalBudget, ProposalFinalReport, ProposalMember, ProposalMonev, User, ProposalDummyWorkflowSeeder, Illuminate\Foundation\Testing\RefreshDatabase (+20 more)
 
 ### Community 126 - "EventDispatcher"
 Cohesion: 0.17
@@ -993,10 +973,6 @@ Nodes (6): CardMenuItemInstanceApi, ChoiceMenuItemInstanceApi, CommonMenuItemIns
 Cohesion: 0.40
 Nodes (6): DomParserSettings, DomSerializerSettings, ElementSettings, HtmlSerializerSettings, SchemaSettings, WriterSettings
 
-### Community 163 - "Illuminate\Http\RedirectResponse"
-Cohesion: 0.08
-Nodes (9): CommunityServiceOutputController, OrganizationController, UserController, LoginController, PublicGuidelineController, PublicJournalController, ProposalReviewController, Illuminate\Http\JsonResponse (+1 more)
-
 ### Community 164 - "5.0.0-beta-1 - 2018-11-30"
 Cohesion: 0.40
 Nodes (5): 5.0.0-beta-1 - 2018-11-30, Added, Changed, Fixed, Removed
@@ -1073,9 +1049,9 @@ Nodes (5): BeforeGetContentEvent, GetContentArgs, GetContentEvent, GetSelectionC
 Cohesion: 0.25
 Nodes (7): 1. Persiapan & Push dari Komputer Lokal, 2. Pengaturan Repositori di cPanel Git Version Control, 3. Pengaturan Domain & Document Root, 4. Konfigurasi `.env` & Instalasi Awal di Terminal cPanel, 5. Penjadwalan Pengingat Harian H-2 (Cron Job), 6. Prosedur Pembaruan Berikutnya (Update Rutin), Panduan Deploy Website & SIM P3M PKTJ ke cPanel Git Version Control
 
-### Community 183 - "AdminProposalWorkspaceService"
-Cohesion: 0.07
-Nodes (5): CommunityServiceProposalController, ProposalController, ResearchProposalController, AdminProposalWorkspaceService, ReviewerAssignmentService
+### Community 183 - "Illuminate\Http\Request"
+Cohesion: 0.03
+Nodes (46): CommunityServiceController, CommunityServiceOutputController, CommunityServiceProposalController, DocumentController, OrganizationController, ProposalController, ResearchController, ResearchProposalController (+38 more)
 
 ### Community 184 - "4.1.3 - 2014-07-29"
 Cohesion: 0.50
@@ -1302,8 +1278,8 @@ Cohesion: 0.67
 Nodes (3): 4.3.3 - 2016-01-14, Added, Fixed
 
 ### Community 243 - "DOKUMEN SPESIFIKASI KEBUTUHAN SISTEM (PRD)"
-Cohesion: 0.10
-Nodes (20): 1. Daftar Review, 1. PENDAHULUAN & PRINSIP PENGEMBANGAN, 2. KEBUTUHAN WEBSITE P3M (PORTAL PUBLIK), 2. Proposal, 3.1 Otentikasi & Halaman Utama Admin, 3.2 Alur Meja Kerja Modul Penelitian & Pengabdian kepada Masyarakat (Admin View), 3.3 Menu Pengaturan (Admin View), 3. KEBUTUHAN SISTEM INFORMASI MANAJEMEN - ADMIN VIEW (+12 more)
+Cohesion: 0.07
+Nodes (29): 1. Daftar Review, 1. Pendaftaran Proposal, 1. PENDAHULUAN & PRINSIP PENGEMBANGAN, 2. KEBUTUHAN WEBSITE P3M (PORTAL PUBLIK), 2. Proposal, 2. Review Proposal, 3.1 Otentikasi & Halaman Utama Admin, 3.2 Alur Meja Kerja Modul Penelitian & Pengabdian kepada Masyarakat (Admin View) (+21 more)
 
 ### Community 244 - "4.4.1 - 2016-07-26"
 Cohesion: 0.67
@@ -1313,9 +1289,9 @@ Nodes (3): 4.4.1 - 2016-07-26, Added, Fixed
 Cohesion: 0.67
 Nodes (3): 4.6.7 - 2017-09-18, Added, Fixed
 
-### Community 246 - "4.2 Alur Kerja Peneliti: Skema Penelitian & Pengabdian kepada Masyarakat"
+### Community 246 - "Illuminate\Console\Command"
 Cohesion: 0.22
-Nodes (9): 1. Pendaftaran Proposal, 2. Review Proposal, 3. Monev (Pemantauan dan Evaluasi), 4.1 Otentikasi & Halaman Utama Peneliti, 4.2 Alur Kerja Peneliti: Skema Penelitian & Pengabdian kepada Masyarakat, 4. KEBUTUHAN SISTEM INFORMASI MANAJEMEN - PENELITI VIEW, 4. Review Monev, 5. Laporan Kegiatan (Laporan Akhir) (+1 more)
+Nodes (7): ImportLuaran2025Command, ImportPenelitian2025Command, ImportPkm2025Command, Command, Output2025Seeder, Pkm2025Seeder, Illuminate\Console\Command
 
 ### Community 247 - "4.6.1 - 2017-05-10"
 Cohesion: 0.67
@@ -1337,13 +1313,13 @@ Nodes (3): 4.7.3 - 2017-11-23, Added, Fixed
 Cohesion: 0.67
 Nodes (3): 4.4.2 - 2016-08-25, Added, Fixed
 
-### Community 254 - "Controller"
-Cohesion: 0.08
-Nodes (12): RoleSwitchController, Controller, ActivityController, DashboardController, MonevProgressController, ProfileController, ProposalProgressController, PublicationController (+4 more)
+### Community 254 - "Progres Rilis & Acuan Operasional Website SIM P3M PKTJ"
+Cohesion: 0.15
+Nodes (13): 1. Konfigurasi Server Produksi (cPanel), 2. Rekap Pencapaian Pengembangan (Selesai), 3. Kondisi Data Produksi Saat Ini, 4. Alur Pembaruan Rutin (Lokal -> Server cPanel), 5. Daftar Tindak Lanjut Pasca-Rilis, 6. Dokumen Referensi Proyek, A. Fungsionalitas Inti & Alur SIM P3M, B. Pembersihan Data & Kesiapan Produksi (+5 more)
 
-### Community 255 - "Prodi"
-Cohesion: 0.04
-Nodes (9): PublicCollaborationController, PublicOutputController, Collaboration, Prodi, CollaborationSeeder, Symfony\Component\HttpFoundation\StreamedResponse, AdminWorkflowTest, PublicCollaborationPageTest (+1 more)
+### Community 255 - "Collaboration"
+Cohesion: 0.06
+Nodes (5): CollaborationController, Collaboration, CollaborationSeeder, PublicCollaborationPageTest, PublicCommunityServiceCollaborationPageTest
 
 ### Community 256 - "4.9.0 - 2018-11-27"
 Cohesion: 0.67
@@ -1361,17 +1337,13 @@ Nodes (3): 4.9.5 - 2019-07-02, Changed, Fixed
 Cohesion: 0.22
 Nodes (8): 1. Latar Belakang Masalah, 2. Resolusi & Arsitektur Implementasi, 3. Hasil Pengujian Terotomasi, 4. Kepatuhan Standar, A. Model `User` (`app/Models/User.php`), B. Kontroler & Rute Pengalihan Peran (`RoleSwitchController`), C. Standardisasi Tata Letak Sidebar Navigasi, Laporan Implementasi & Audit: Arsitektur Multi-Role & Tata Letak Navigasi Sidebar Terpadu
 
-### Community 261 - "ReviewerAssignmentWorkflowTest"
-Cohesion: 0.12
-Nodes (4): ProposalMember, ProposalDummyWorkflowSeeder, DosenFinalReportPdfComplianceTest, ReviewerAssignmentWorkflowTest
-
 ### Community 262 - "5.0.16 - 2019-09-24"
 Cohesion: 0.67
 Nodes (3): 5.0.16 - 2019-09-24, Added, Fixed
 
 ### Community 263 - "Proposal"
-Cohesion: 0.03
-Nodes (4): Proposal, Illuminate\Database\Eloquent\Relations\HasOne, DosenProposalSchemaBudgetSyncTest, DosenProposalTest
+Cohesion: 0.02
+Nodes (9): FinalReportController, ProposalProgressController, Proposal, Illuminate\Database\Eloquent\Relations\HasMany, Illuminate\Database\Eloquent\Relations\HasOne, DosenProposalSchemaBudgetSyncTest, DosenProposalTest, DosenProposalWizardTest (+1 more)
 
 ### Community 264 - "4.7.11 - 2018-04-11"
 Cohesion: 0.67
@@ -1441,6 +1413,10 @@ Nodes (4): AppServiceProvider, Illuminate\Auth\Middleware\RedirectIfAuthenticate
 Cohesion: 0.67
 Nodes (3): 6.8.3 - 2024-02-08, Changed, Fixed
 
+### Community 287 - "doctor.md"
+Cohesion: 0.25
+Nodes (7): Monorepo notes, Opting out of the boot check, Step 1: Run the pass, Step 2: Act by severity, Step 3: Deprecated fields are binding, Step 4: Do not overclaim on truth drift, What this owns, and what it does not
+
 ### Community 288 - "4.8.0 - 2018-06-27"
 Cohesion: 0.67
 Nodes (3): 4.8.0 - 2018-06-27, Added, Fixed
@@ -1454,8 +1430,8 @@ Cohesion: 0.25
 Nodes (7): 1. Temuan Ketidaksesuaian Awal (Over-Engineering & Hardcoded Inconsistencies), 2. Solusi Refaktorisasi yang Diterapkan, Analisis Kesesuaian Dokumen Kebutuhan & Anti Over-Engineering, Audit: Halaman Profil > Visi, Misi & Tujuan SIM P3M PKTJ, Keputusan, Ringkasan Skor, Temuan & Tindakan Perbaikan
 
 ### Community 292 - "AppNotification"
-Cohesion: 0.17
-Nodes (5): AppNotification, InAppNotificationService, Illuminate\Foundation\Inspiring, Illuminate\Support\Facades\Artisan, Illuminate\Support\Facades\Schedule
+Cohesion: 0.09
+Nodes (6): AppNotification, InAppNotificationService, Illuminate\Database\Eloquent\Builder, Illuminate\Foundation\Inspiring, Illuminate\Support\Facades\Artisan, Illuminate\Support\Facades\Schedule
 
 ### Community 293 - "Analisis Kesesuaian Dokumen Kebutuhan & Anti Over-Engineering"
 Cohesion: 0.29
@@ -1470,12 +1446,20 @@ Cohesion: 0.11
 Nodes (18): 1. Gambaran Besar Masalah dalam Dokumen, 2.1 Bagian Portal Publik (`Web P3M` — Hal. 1–2), 2.2 Bagian Administrator (`SI Admin` — Hal. 3–4), 2.3 Bagian Peneliti / Dosen (`SI Peneliti` — Hal. 5–14), 2.4 Bagian Penilai / Reviewer (`SI Reviewer` — Hal. 15–20), 2. Audit Lengkap Ketidaksinkronan (Halaman 1–20 PDF), 3.1 Portal Publik (`Web P3M`), 3.2 SIM Peneliti (Penyusutan Paling Besar: dari 22+ Sub-Menu x 2 Cabang -> 1 Ruang Kerja Kegiatan) (+10 more)
 
 ### Community 296 - "NotificationBell.php"
-Cohesion: 0.31
+Cohesion: 0.36
 Nodes (5): NotificationBell, Illuminate\Contracts\View\View, Illuminate\Database\QueryException, Illuminate\Support\Collection, Illuminate\View\Component
+
+### Community 297 - "Illuminate\Support\Facades\Schema"
+Cohesion: 0.04
+Nodes (3): Illuminate\Database\Migrations\Migration, Illuminate\Database\Schema\Blueprint, Illuminate\Support\Facades\Schema
 
 ### Community 298 - "Laporan Audit & Implementasi: Menu Jurnal & CMS Admin"
 Cohesion: 0.40
 Nodes (4): 1. Ringkasan Pekerjaan, 2. Kepatuhan Desain & Kode Bersih (*Clean Code & Anti-Slop*), 3. Hasil Pengujian (*Verification & Tests*), Laporan Audit & Implementasi: Menu Jurnal & CMS Admin
+
+### Community 299 - "UserFactory.php"
+Cohesion: 0.47
+Nodes (3): UserFactory, Illuminate\Database\Eloquent\Factories\Factory, static
 
 ### Community 300 - "4.5.3 - 2017-02-01"
 Cohesion: 0.67
@@ -1491,7 +1475,7 @@ Nodes (3): 5.0.0-preview-3 - 2018-10-18, Changed, Fixed
 
 ### Community 304 - "ProposalReview"
 Cohesion: 0.04
-Nodes (9): ProposalReview, ReviewRubricCriterion, Illuminate\Validation\ValidationException, AdminDecisionQueueTest, AdminDynamicReviewRubricTest, DosenMonevProgressTest, ReviewerAssignmentListModalTest, ReviewerReviewTest (+1 more)
+Nodes (10): ProposalReviewController, ProposalReview, ReviewRubricCriterion, Carbon\Carbon, AdminDecisionQueueTest, AdminDynamicReviewRubricTest, ReviewerAssignmentListModalTest, ReviewerAssignmentWorkflowTest (+2 more)
 
 ### Community 305 - "Laporan Audit: Eliminasi Eyebrow Pill Badge AI-Slop & Standardisasi Desain"
 Cohesion: 0.33
@@ -1607,15 +1591,11 @@ Nodes (4): 1. Ringkasan Eksekutif, 2. Penyesuaian Skema Database (Tanpa Tabel Ga
 
 ### Community 561 - "new-work.md"
 Cohesion: 0.06
-Nodes (31): Recommended Actions, Craft (deprecated alias), Monorepo notes, Opting out of the boot check, Step 1: Run the pass, Step 2: Act by severity, Step 3: Deprecated fields are binding, Step 4: Do not overclaim on truth drift (+23 more)
+Nodes (30): 1. Accessibility (VoiceOver / TalkBack), 2. Performance, 3. Appearance & Theming, 4. Platform Conformance (CRITICAL), 5. Adaptivity, Diagnostic Scan, Recommended Actions, Craft (deprecated alias) (+22 more)
 
 ### Community 562 - "Audit: Halaman Profil > Roadmap Penelitian SIM P3M PKTJ"
 Cohesion: 0.25
 Nodes (7): 1. Temuan Ketidaksesuaian Awal (Over-Engineering & Scope Creep), 2. Solusi Refaktorisasi yang Diterapkan, Analisis Kesesuaian Dokumen Kebutuhan & Anti Over-Engineering, Audit: Halaman Profil > Roadmap Penelitian SIM P3M PKTJ, Keputusan, Ringkasan Skor, Temuan & Tindakan Perbaikan
-
-### Community 570 - "Illuminate\View\View"
-Cohesion: 0.09
-Nodes (10): DocumentController, SettingController, GuidelineController, HomeController, ProfileController, PublicDocumentCenterController, Document, self (+2 more)
 
 ### Community 573 - "Laporan Audit & Implementasi: Role Peneliti (Dosen) - Halaman Review Proposal (Sub Menu 2. Revisi Proposal)"
 Cohesion: 0.25
@@ -1664,10 +1644,6 @@ Nodes (33): Apply at system scale, Audit before choosing, Choose a strategy, Con
 ### Community 624 - "injectSvelteComponentsFromManifest"
 Cohesion: 0.09
 Nodes (37): applyOriginalAttrsToSvelteAnchor(), buildSvelteExpressionTextMap(), buildSveltePropValuesFromLiveElement(), buildSveltePropValuesV2(), cloneWithoutElements(), collectTextNodes(), collectVisibleTexts(), commitAcceptedSvelteComponentToDom() (+29 more)
-
-### Community 625 - "GrantPeriod"
-Cohesion: 0.20
-Nodes (4): ProposalController, GrantPeriod, self, Carbon\Carbon
 
 ### Community 626 - "adapt.md"
 Cohesion: 0.08
@@ -1738,8 +1714,8 @@ Cohesion: 0.15
 Nodes (11): Act on the receipt, Assemble and review, Plan and asset review, Plan, capture, serve, Core Rule, Decision Comps, Impeccable Asset Producer, Input Contract (+3 more)
 
 ### Community 645 - "PERENCANAAN_PROYEK_P3M.md"
-Cohesion: 0.20
-Nodes (6): graphify, 1. Ringkasan & Tujuan Proyek, 2. Keputusan Tech Stack (Final), 4. Perancangan Struktur Basis Data (MySQL / phpMyAdmin), 5. Alur Kerja Git & Deployment cPanel, 6. Rencana Tahapan Eksekusi (Roadmap)
+Cohesion: 0.13
+Nodes (12): graphify, 1. Ringkasan & Tujuan Proyek, 2. Keputusan Tech Stack (Final), 4. Perancangan Struktur Basis Data (MySQL / phpMyAdmin), 5. Alur Kerja Git & Deployment cPanel, 6. Rencana Tahapan Eksekusi (Roadmap), Constraints, Platform (+4 more)
 
 ### Community 646 - "critique.md"
 Cohesion: 0.17
@@ -1850,8 +1826,8 @@ Cohesion: 0.40
 Nodes (4): Containment, Painted material, Region map, What varies independently
 
 ### Community 674 - "Operate mode depth (and Read notes)"
-Cohesion: 0.22
-Nodes (9): Color, Components, Layout, Motion, Operate mode depth (and Read notes), Product constraints, Product permissions, The product slop test (+1 more)
+Cohesion: 0.10
+Nodes (18): Craft floor, Refuse, Verify, Constraints, Failure modes, Flow, $impeccable hooks, Routing (+10 more)
 
 ### Community 676 - "Heuristics Scoring Guide"
 Cohesion: 0.50
@@ -1953,10 +1929,6 @@ Nodes (7): 1. Ringkasan Kebutuhan & Hasil Wawancara Pengguna, 2. Rincian Teknis 
 Cohesion: 0.40
 Nodes (4): 1. Ringkasan Eksekutif, 2. Rincian Pemenuhan Mandat Kebutuhan, 3. Hasil Pengujian & Verifikasi Mutu, Laporan Audit & Penyelarasan Modul Pendaftaran Proposal (Sub Menu: Jadwal Kegiatan)
 
-### Community 718 - "Diagnostic Scan"
-Cohesion: 0.33
-Nodes (6): 1. Accessibility (VoiceOver / TalkBack), 2. Performance, 3. Appearance & Theming, 4. Platform Conformance (CRITICAL), 5. Adaptivity, Diagnostic Scan
-
 ### Community 719 - "Laporan Audit & Implementasi: Role Peneliti (Dosen) - Halaman Review Monev (Sub Menu 1. Progres Monev)"
 Cohesion: 0.29
 Nodes (6): 1. Ringkasan Kebutuhan & Keputusan Klarifikasi Pengguna, 2. Rincian Perubahan Teknis, 3. Hasil Pengujian & Verifikasi Kualitas, A. Portal Peneliti (Dosen), B. Sinkronisasi Model, CMS Admin & Portal Reviewer, Laporan Audit & Implementasi: Role Peneliti (Dosen) - Halaman Review Monev (Sub Menu 1. Progres Monev)
@@ -1965,46 +1937,30 @@ Nodes (6): 1. Ringkasan Kebutuhan & Keputusan Klarifikasi Pengguna, 2. Rincian P
 Cohesion: 0.29
 Nodes (6): 1. Ringkasan Kebutuhan & Hasil Konfirmasi Pengguna, 2. Rincian Teknis Implementasi, 3. Hasil Pengujian & Verifikasi Kualitas, A. Kontroler: `App\Http\Controllers\Dosen\MonevController`, B. Antarmuka Pengguna (Blade Views), Laporan Audit & Implementasi: Role Peneliti (Dosen) - Halaman Monev (Sub Menu 3. Konfirmasi)
 
-### Community 721 - "Illuminate\Http\Request"
-Cohesion: 0.07
-Nodes (13): ReportController, ReviewRubricController, SchemePeriodController, PublicCommunityServiceCollaborationController, PublicCommunityServiceController, PublicCommunityServiceOutputController, PublicResearchController, DashboardController (+5 more)
+### Community 721 - "CheckRole.php"
+Cohesion: 0.24
+Nodes (7): CheckRole, Closure, Illuminate\Foundation\Application, Illuminate\Foundation\Configuration\Exceptions, Illuminate\Foundation\Configuration\Middleware, Illuminate\Support\Env, Symfony\Component\HttpFoundation\Response
 
 ### Community 723 - "enableInlineEdit"
 Cohesion: 0.40
 Nodes (5): collectEditableTextRows(), visit(), enableInlineEdit(), onInlineInput(), wrapMixedContentTextNodes()
 
-### Community 724 - "$impeccable hooks"
-Cohesion: 0.33
-Nodes (6): Constraints, Failure modes, Flow, $impeccable hooks, Routing, Triage findings
-
-### Community 730 - "bootstrap/app.php"
-Cohesion: 0.40
-Nodes (4): Illuminate\Foundation\Application, Illuminate\Foundation\Configuration\Exceptions, Illuminate\Foundation\Configuration\Middleware, Illuminate\Support\Env
-
 ### Community 731 - "CommunityServiceOutput"
-Cohesion: 0.06
-Nodes (4): CommunityServiceOutput, PublicCommunityServiceOutputPageTest, PublicDocumentCenterAndNavigationTest, RoleSupportPagesAndBankProfileTest
+Cohesion: 0.09
+Nodes (4): ReportController, CommunityServiceOutput, PublicCommunityServiceOutputPageTest, PublicDocumentCenterAndNavigationTest
 
 ### Community 751 - "impeccable/SKILL.md"
-Cohesion: 0.07
-Nodes (22): Before you finish, Scope is sovereign, The amplification, The skeleton test, Why it reads flat, Craft floor, Refuse, Verify (+14 more)
+Cohesion: 0.09
+Nodes (19): Before you finish, Scope is sovereign, The amplification, The skeleton test, Why it reads flat, Extract Flow, Step 1: Discover the Design System, Step 2: Identify Patterns (+11 more)
 
 ### Community 755 - "Impeccable Documenter"
 Cohesion: 0.40
 Nodes (4): Impeccable Documenter, Input Contract, Output Contract, Workflow
 
-### Community 756 - "Product"
-Cohesion: 0.33
-Nodes (6): Constraints, Platform, Positioning, Product, Product Purpose, Users
-
-### Community 759 - "6. Tata Letak & Gaya Komponen (Layout & Components)"
-Cohesion: 0.29
-Nodes (7): 6. Tata Letak & Gaya Komponen (Layout & Components), A. Header & Navigasi (Navbar), B. Hero Section, C. Kartu (Cards) & Wadah Konten, D. Tabel Akademik & Filter, E. Grafik Statistik (Chart.js / ApexCharts), F. Footer
-
 ## Knowledge Gaps
-- **2296 isolated node(s):** `name`, `type`, `description`, `keywords`, `license` (+2291 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4119 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **427 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **2306 isolated node(s):** `name`, `type`, `description`, `keywords`, `license` (+2301 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4128 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **405 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
@@ -2013,10 +1969,10 @@ _Questions this graph is uniquely positioned to answer:_
   _High betweenness centrality (0.057) - this node is a cross-community bridge._
 - **Why does `EditorManager` connect `EditorManager` to `Observable`, `tinymce.d.ts`?**
   _High betweenness centrality (0.041) - this node is a cross-community bridge._
-- **Why does `t()` connect `t` to `s`, `y`, `i`, `modern-screenshot.umd.js`, `theme.js`, `tinymce.js`, `model.js`, `c`, `tinymce.min.js`, `theme.min.js`, `m`, `i`, `l`, `a`, `h`, `h`, `a`, `n`, `a`, `C`?**
+- **Why does `t()` connect `t` to `model.js`, `modern-screenshot.umd.js`, `c`, `a`, `n`, `i`, `tinymce.min.js`, `a`, `theme.min.js`, `i`, `theme.js`, `m`, `C`, `l`, `a`, `h`, `h`, `tinymce.js`?**
   _High betweenness centrality (0.034) - this node is a cross-community bridge._
 - **What connects `name`, `type`, `description` to the rest of the system?**
-  _2296 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _2306 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `composer.json` be split into smaller, more focused modules?**
   _Cohesion score 0.044444444444444446 - nodes in this community are weakly interconnected._
 - **Should `package.json` be split into smaller, more focused modules?**

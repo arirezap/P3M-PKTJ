@@ -30,6 +30,14 @@ yarn-error.log
 /database excel p3m.pdf
 /Kebutuhan Website P3M rev.pdf
 /daftar_kredensial_testing.md
+/PROGRES_RILIS_P3M.md
+/PANDUAN_DEPLOY_CPANEL.md
+/audit.md
+/app_flow.md
+/kebutuhan aplikasi.md
+/daftar_tugas.md
+/rencana_penyempurnaan_pdf.md
+/docs/audit/
 
 # Artefak Bundler Vite Sementara
 vite.config.js.timestamp-*
