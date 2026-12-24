@@ -86,6 +86,16 @@ Artisan::command('data:backup {filename?}', function (?string $filename = null) 
         exec($cmd, $output, $returnCode);
 
         if ($returnCode === 0 && file_exists($targetFile) && filesize($targetFile) > 0) {
+            $sqlContent = file_get_contents($targetFile);
+            if ($sqlContent !== false) {
+                $normalizedSql = str_replace(
+                    ['utf8mb4_0900_ai_ci', 'utf8mb4_uca1400_ai_ci'],
+                    'utf8mb4_unicode_ci',
+                    $sqlContent
+                );
+                file_put_contents($targetFile, $normalizedSql);
+            }
+
             $this->info("[BERHASIL] Cadangan database berhasil disimpan di: {$targetFile}");
             $this->info('Ukuran berkas cadangan: '.round(filesize($targetFile) / 1024, 2).' KB');
 
