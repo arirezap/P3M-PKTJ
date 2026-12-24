@@ -1,13 +1,12 @@
----
 deployment:
   tasks:
     - export DEPLOYPATH=$HOME/p3m-app/
     - export PUBLICPATH=$HOME/public_html/
     - /bin/mkdir -p $DEPLOYPATH $PUBLICPATH
-    - /usr/bin/rsync -a --exclude='.git' --exclude='.env' --exclude='.env.*' --exclude='storage/app/public' --exclude='storage/logs' --exclude='vendor' --exclude='node_modules' --exclude='daftar_kredensial_testing.md' ./ $DEPLOYPATH
+    - /usr/bin/rsync -a --exclude='.git' --exclude='.env' --exclude='.env.*' --exclude='storage/app/public' --exclude='storage/logs' --exclude='vendor' --exclude='node_modules' --exclude='.agents' --exclude='graphify-out' --exclude='docs' --exclude='tests' --exclude='.codex' --exclude='.harness' --exclude='daftar_kredensial_testing.md' ./ $DEPLOYPATH
     - /bin/mkdir -p $DEPLOYPATH/storage/framework/cache/data $DEPLOYPATH/storage/framework/sessions $DEPLOYPATH/storage/framework/views $DEPLOYPATH/storage/logs $DEPLOYPATH/storage/app/public $DEPLOYPATH/bootstrap/cache
     - /bin/chmod -R 775 $DEPLOYPATH/storage $DEPLOYPATH/bootstrap/cache || true
     - /usr/bin/rsync -a --exclude='php.ini' --exclude='storage' ./public/ $PUBLICPATH
     - /bin/sed -i "s|__DIR__.'/../|__DIR__.'/../p3m-app/|g" $PUBLICPATH/index.php
     - /bin/ln -sfn $DEPLOYPATH/storage/app/public $PUBLICPATH/storage
-    - /bin/sh -c 'cd "$DEPLOYPATH" && if [ -f artisan ] && [ -f .env ] && [ -d vendor ]; then php artisan config:clear && php artisan route:clear && php artisan view:clear; fi'
+    - /bin/sh -c 'PHP_BIN=/opt/cpanel/ea-php83/root/usr/bin/php; [ -x "$PHP_BIN" ] || PHP_BIN=php; cd "$DEPLOYPATH" && if [ -f artisan ] && [ -f .env ] && [ -d vendor ]; then "$PHP_BIN" artisan config:clear && "$PHP_BIN" artisan route:clear && "$PHP_BIN" artisan view:clear; fi'
