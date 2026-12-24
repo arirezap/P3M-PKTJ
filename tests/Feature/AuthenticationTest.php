@@ -22,29 +22,17 @@ class AuthenticationTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('SIM P3M PKTJ');
-        $response->assertSee('Sistem Informasi Manajemen Penelitian dan Pengabdian kepada Masyarakat (SIM P3M)');
-        $response->assertSee('Sub Menu: Masuk');
-        $response->assertSee('Role Dosen Peneliti');
-        $response->assertSee('Akses Khusus Dosen Internal PKTJ');
-        $response->assertSee('Sistem hanya bisa diakses oleh dosen internal PKTJ');
-        $response->assertDontSee('Pintasan Akun Uji Coba:');
-        $response->assertDontSee('fillAccount');
-    }
-
-    public function test_peneliti_login_page_renders_sub_menu_masuk_and_internal_guidance(): void
-    {
-        $response = $this->get('/login');
-
-        $response->assertStatus(200);
-        $response->assertSee('Sub Menu: Masuk');
-        $response->assertSee('Role Dosen Peneliti');
-        $response->assertSee('Akses Khusus Dosen Internal PKTJ');
-        $response->assertSee('Sistem hanya bisa diakses oleh dosen internal PKTJ');
+        $response->assertSee('Sistem Informasi Manajemen Penelitian dan Pengabdian kepada Masyarakat');
         $response->assertSee('Nama Pengguna');
         $response->assertSee('Kata Sandi');
-        $response->assertSee('D4 RSTJ');
-        $response->assertSee('D4 TRO');
-        $response->assertSee('D3 TO');
+        $response->assertSee('Masuk ke SIM P3M');
+        $response->assertSee('autocomplete="username"', false);
+        $response->assertSee('autocomplete="current-password"', false);
+        $response->assertDontSee('Sub Menu: Masuk');
+        $response->assertDontSee('Role Dosen Peneliti');
+        $response->assertDontSee('Akses Khusus Dosen Internal PKTJ');
+        $response->assertDontSee('Pintasan Akun Uji Coba:');
+        $response->assertDontSee('fillAccount');
     }
 
     public function test_public_navbar_contains_login_button_on_desktop_and_mobile_drawer(): void

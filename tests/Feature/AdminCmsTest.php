@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Post;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -140,10 +141,49 @@ class AdminCmsTest extends TestCase
         $response->assertSee('lg:sticky lg:top-0', false);
         $response->assertSee('h-screen', false);
 
-        // High-availability logout buttons (in pinned sidebar footer and header)
+        // High-availability logout and public portal links (single source, no duplicates)
+        $content = $response->getContent();
+        $this->assertSame(1, substr_count($content, '<span>Keluar Sistem</span>'));
+        $this->assertSame(1, substr_count($content, '<span>Lihat Portal Publik</span>'));
         $response->assertSee('Keluar Sistem');
         $response->assertSee('Lihat Portal Publik');
-        $response->assertSee('Keluar');
         $response->assertSee(route('logout'), false);
+
+        // No duplicate collapse button, no raw markdown, no decorative pulse, no global TinyMCE
+        $response->assertDontSee('toggleCollapse');
+        $response->assertDontSee('Kecilkan');
+        $response->assertDontSee('Tutup Sidebar');
+        $response->assertDontSee('*submission*');
+        $response->assertDontSee('animate-pulse');
+        $response->assertDontSee('Sistem SIM Aktif & Terhubung', false);
+        $response->assertDontSee('tinymce.min.js');
+        $response->assertSee('Buka Menu');
+        $response->assertSee('PKTJ Tegal');
+    }
+
+    public function test_tinymce_is_only_loaded_on_post_editor_pages(): void
+    {
+        $post = Post::create([
+            'judul' => 'Berita Uji Editor',
+            'slug' => 'berita-uji-editor',
+            'kategori' => 'berita',
+            'ringkasan' => 'Ringkasan berita uji editor.',
+            'konten' => '<p>Isi berita uji editor.</p>',
+            'status' => 'published',
+            'tanggal_publikasi' => now()->toDateString(),
+            'user_id' => $this->admin->id,
+        ]);
+
+        $this->actingAs($this->admin)->get(route('admin.dashboard'))
+            ->assertStatus(200)
+            ->assertDontSee('tinymce.min.js');
+
+        $this->actingAs($this->admin)->get(route('admin.posts.create'))
+            ->assertStatus(200)
+            ->assertSee('tinymce.min.js');
+
+        $this->actingAs($this->admin)->get(route('admin.posts.edit', $post))
+            ->assertStatus(200)
+            ->assertSee('tinymce.min.js');
     }
 }

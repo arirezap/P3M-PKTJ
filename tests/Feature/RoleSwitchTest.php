@@ -68,6 +68,11 @@ class RoleSwitchTest extends TestCase
         $dashboardResponse->assertStatus(200);
         $dashboardResponse->assertSee('Mode: Dosen / Peneliti');
         $dashboardResponse->assertSee('Pindah Peran');
+        $this->assertSame(1, substr_count($dashboardResponse->getContent(), '>Pindah Peran</span>'));
+        $this->assertSame(1, substr_count($dashboardResponse->getContent(), '<span>Keluar Sistem</span>'));
+        $this->assertSame(1, substr_count($dashboardResponse->getContent(), '<span>Lihat Portal Publik</span>'));
+        $dashboardResponse->assertDontSee('toggleCollapse');
+        $dashboardResponse->assertDontSee('Kecilkan');
         $dashboardResponse->assertSee('Buat Usulan Baru');
         $dashboardResponse->assertSee('Beranda');
         $dashboardResponse->assertSee('Usulan & Kegiatan Saya');
@@ -87,6 +92,9 @@ class RoleSwitchTest extends TestCase
         $dashboardResponse->assertStatus(200);
         $dashboardResponse->assertSee('Mode: Reviewer');
         $dashboardResponse->assertSee('Pindah Peran');
+        $this->assertSame(1, substr_count($dashboardResponse->getContent(), '>Pindah Peran</span>'));
+        $this->assertSame(1, substr_count($dashboardResponse->getContent(), '<span>Keluar Sistem</span>'));
+        $dashboardResponse->assertDontSee('toggleCollapse');
         $dashboardResponse->assertSee('Beranda Penilai');
         $dashboardResponse->assertSee('Daftar Penugasan');
     }
@@ -104,6 +112,9 @@ class RoleSwitchTest extends TestCase
         $dashboardResponse->assertStatus(200);
         $dashboardResponse->assertSee('Mode: Administrator');
         $dashboardResponse->assertSee('Pindah Peran');
+        $this->assertSame(1, substr_count($dashboardResponse->getContent(), '>Pindah Peran</span>'));
+        $this->assertSame(1, substr_count($dashboardResponse->getContent(), '<span>Keluar Sistem</span>'));
+        $dashboardResponse->assertDontSee('toggleCollapse');
         $dashboardResponse->assertSee('Pengelolaan Usulan & Penugasan', false);
     }
 

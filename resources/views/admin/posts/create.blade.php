@@ -103,6 +103,7 @@
 @endsection
 
 @push('scripts')
+<script src="{{ asset('vendor/tinymce/tinymce.min.js') }}"></script>
 <script>
     document.addEventListener("DOMContentLoaded", function() {
         if (typeof tinymce !== 'undefined') {

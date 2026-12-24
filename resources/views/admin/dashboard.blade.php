@@ -12,38 +12,36 @@
             <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0B2A59] leading-8 sm:leading-9">
                 Selamat Datang, {{ Auth::user()->name }}
             </h1>
-            <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-2xl leading-5">
-                Pusat kendali Sistem Informasi Manajemen Penelitian dan Pengabdian kepada Masyarakat. Pilih modul kerja di bawah ini untuk mengelola pengajuan usulan, menugaskan reviewer, dan memantau progres kegiatan dari *submission* hingga *archive*.
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl leading-5">
+                Pusat kendali Sistem Informasi Manajemen Penelitian dan Pengabdian kepada Masyarakat. Pilih modul kerja di bawah ini untuk mengelola pengajuan usulan, menugaskan reviewer, dan memantau progres kegiatan mulai dari pengajuan usulan hingga pengarsipan akhir.
             </p>
         </div>
-        <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
-            @if(($pipelineStats['menunggu_keputusan'] ?? 0) > 0)
-                <a href="{{ route('admin.proposals.index', ['tab' => 'menunggu_keputusan']) }}"
-                   class="inline-flex items-center px-4 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100 min-h-[44px] leading-4">
-                    <span>{{ $pipelineStats['menunggu_keputusan'] }} Menunggu Keputusan</span>
-                </a>
-            @endif
-            @if(($pipelineStats['terlambat_review'] ?? 0) > 0)
-                <a href="{{ route('admin.proposals.index', ['tab' => 'sedang_ditugaskan']) }}"
-                   class="inline-flex items-center px-4 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-900 border border-rose-200 hover:bg-rose-100 min-h-[44px] leading-4">
-                    <span>{{ $pipelineStats['terlambat_review'] }} Review Terlambat</span>
-                </a>
-            @endif
-            <span class="inline-flex items-center px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 min-h-[44px] leading-4">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-pulse"></span>
-                <span>Sistem SIM Aktif & Terhubung</span>
-            </span>
-        </div>
+        @if(($pipelineStats['menunggu_keputusan'] ?? 0) > 0 || ($pipelineStats['terlambat_review'] ?? 0) > 0)
+            <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
+                @if(($pipelineStats['menunggu_keputusan'] ?? 0) > 0)
+                    <a href="{{ route('admin.proposals.index', ['tab' => 'menunggu_keputusan']) }}"
+                       class="inline-flex items-center px-4 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100 min-h-[44px] leading-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700">
+                        <span>{{ $pipelineStats['menunggu_keputusan'] }} Menunggu Keputusan</span>
+                    </a>
+                @endif
+                @if(($pipelineStats['terlambat_review'] ?? 0) > 0)
+                    <a href="{{ route('admin.proposals.index', ['tab' => 'sedang_ditugaskan']) }}"
+                       class="inline-flex items-center px-4 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-900 border border-rose-200 hover:bg-rose-100 min-h-[44px] leading-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-700">
+                        <span>{{ $pipelineStats['terlambat_review'] }} Review Terlambat</span>
+                    </a>
+                @endif
+            </div>
+        @endif
     </div>
 
     <!-- TIGA HUB PILIHAN UTAMA (Home Sub-Menu: Penelitian, Pengabdian, Pengaturan) -->
     <div class="space-y-4">
         <div class="flex items-center justify-between">
             <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 leading-4">Navigasi Utama SIM</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-600 leading-4">Navigasi Utama SIM</span>
                 <h2 class="text-lg font-bold text-[#0B2A59] leading-6">Pilihan Modul Kerja Utama</h2>
             </div>
-            <span class="text-xs text-slate-500">Pilih akses sesuai kebutuhan operasional</span>
+            <span class="text-xs text-slate-600">Pilih akses sesuai kebutuhan operasional</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -74,7 +72,7 @@
                     <!-- Mini Stats Grid Kelipatan 4px -->
                     <div class="pt-4 border-t border-slate-100 grid grid-cols-2 gap-3 text-xs leading-4">
                         <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
-                            <span class="text-slate-400 text-xs block">Total Usulan</span>
+                            <span class="text-slate-600 text-xs block">Total Usulan</span>
                             <strong class="text-slate-800 text-sm font-extrabold">{{ $penelitianStats['total'] }} Usulan</strong>
                         </div>
                         <div class="bg-amber-50/70 p-3 rounded-xl border border-amber-100">
@@ -121,7 +119,7 @@
                     <!-- Mini Stats Grid Kelipatan 4px -->
                     <div class="pt-4 border-t border-slate-100 grid grid-cols-2 gap-3 text-xs leading-4">
                         <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
-                            <span class="text-slate-400 text-xs block">Total Usulan PkM</span>
+                            <span class="text-slate-600 text-xs block">Total Usulan PkM</span>
                             <strong class="text-slate-800 text-sm font-extrabold">{{ $pengabdianStats['total'] }} Usulan</strong>
                         </div>
                         <div class="bg-amber-50/70 p-3 rounded-xl border border-amber-100">
@@ -169,11 +167,11 @@
                     <!-- Mini Stats Grid Kelipatan 4px -->
                     <div class="pt-4 border-t border-slate-100 grid grid-cols-2 gap-3 text-xs leading-4">
                         <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
-                            <span class="text-slate-400 text-xs block">Dosen Terdaftar</span>
+                            <span class="text-slate-600 text-xs block">Dosen Terdaftar</span>
                             <strong class="text-slate-800 text-sm font-extrabold">{{ $pengaturanStats['total_dosen'] }} Orang</strong>
                         </div>
                         <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
-                            <span class="text-slate-400 text-xs block">Reviewer Aktif</span>
+                            <span class="text-slate-600 text-xs block">Reviewer Aktif</span>
                             <strong class="text-slate-800 text-sm font-extrabold">{{ $pengaturanStats['reviewer_aktif'] }} Penilai</strong>
                         </div>
                     </div>
@@ -204,9 +202,9 @@
     <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 leading-4">Pemantauan Terpadu</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-600 leading-4">Pemantauan Terpadu</span>
                 <h2 class="text-lg font-bold text-[#0B2A59] leading-6">Pipeline Tahapan Kegiatan (Submission s.d. Archive)</h2>
-                <p class="text-xs text-slate-500 mt-1 leading-4">Rekapitulasi sebaran seluruh usulan penelitian dan pengabdian masyarakat pada tiap fase proses.</p>
+                <p class="text-xs text-slate-600 mt-1 leading-4">Rekapitulasi sebaran seluruh usulan penelitian dan pengabdian masyarakat pada tiap fase proses.</p>
             </div>
             <div class="text-xs font-semibold text-slate-600 bg-slate-100 px-4 py-2 rounded-xl border border-slate-200 self-start sm:self-auto leading-4">
                 Total {{ $penelitianStats['total'] + $pengabdianStats['total'] }} Usulan Terdata
@@ -218,79 +216,79 @@
             
             <!-- Tahap 1: Submission -->
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
-                <div class="flex items-center justify-between text-slate-400 text-xs font-bold leading-4">
+                <div class="flex items-center justify-between text-slate-600 text-xs font-bold leading-4">
                     <span>01</span>
                     <span class="w-2 h-2 rounded-full bg-blue-500"></span>
                 </div>
                 <div class="text-xl font-black text-[#0B2A59] leading-6">{{ $pipelineStats['submission'] }}</div>
                 <div class="text-xs font-bold text-slate-700 leading-4">Submission Masuk</div>
-                <div class="text-xs text-slate-400 leading-4">Tahap pengajuan</div>
+                <div class="text-xs text-slate-600 leading-4">Tahap pengajuan</div>
             </div>
 
             <!-- Tahap 2: Verifikasi Berkas -->
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
-                <div class="flex items-center justify-between text-slate-400 text-xs font-bold leading-4">
+                <div class="flex items-center justify-between text-slate-600 text-xs font-bold leading-4">
                     <span>02</span>
                     <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
                 </div>
                 <div class="text-xl font-black text-[#0B2A59] leading-6">{{ $pipelineStats['verifikasi'] }}</div>
                 <div class="text-xs font-bold text-slate-700 leading-4">Seleksi Berkas</div>
-                <div class="text-xs text-slate-400 leading-4">Administrasi</div>
+                <div class="text-xs text-slate-600 leading-4">Administrasi</div>
             </div>
 
             <!-- Tahap 3: Penugasan & Review -->
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
-                <div class="flex items-center justify-between text-slate-400 text-xs font-bold leading-4">
+                <div class="flex items-center justify-between text-slate-600 text-xs font-bold leading-4">
                     <span>03</span>
                     <span class="w-2 h-2 rounded-full bg-purple-500"></span>
                 </div>
                 <div class="text-xl font-black text-[#0B2A59] leading-6">{{ $pipelineStats['review'] }}</div>
                 <div class="text-xs font-bold text-slate-700 leading-4">Dalam Penilaian</div>
-                <div class="text-xs text-slate-400 leading-4">Reviewer substansi</div>
+                <div class="text-xs text-slate-600 leading-4">Reviewer substansi</div>
             </div>
 
             <!-- Tahap 4: Revisi Proposal -->
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
-                <div class="flex items-center justify-between text-slate-400 text-xs font-bold leading-4">
+                <div class="flex items-center justify-between text-slate-600 text-xs font-bold leading-4">
                     <span>04</span>
                     <span class="w-2 h-2 rounded-full bg-amber-500"></span>
                 </div>
                 <div class="text-xl font-black text-[#0B2A59] leading-6">{{ $pipelineStats['revisi'] }}</div>
                 <div class="text-xs font-bold text-slate-700 leading-4">Perbaikan Revisi</div>
-                <div class="text-xs text-slate-400 leading-4">Respons catatan</div>
+                <div class="text-xs text-slate-600 leading-4">Respons catatan</div>
             </div>
 
             <!-- Tahap 5: Penetapan / Didanai -->
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
-                <div class="flex items-center justify-between text-slate-400 text-xs font-bold leading-4">
+                <div class="flex items-center justify-between text-slate-600 text-xs font-bold leading-4">
                     <span>05</span>
                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                 </div>
                 <div class="text-xl font-black text-[#0B2A59] leading-6">{{ $pipelineStats['diterima'] }}</div>
                 <div class="text-xs font-bold text-slate-700 leading-4">Didanai / Lolos</div>
-                <div class="text-xs text-slate-400 leading-4">Kontrak DIPA</div>
+                <div class="text-xs text-slate-600 leading-4">Kontrak DIPA</div>
             </div>
 
             <!-- Tahap 6: Pelaksanaan & Monev -->
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
-                <div class="flex items-center justify-between text-slate-400 text-xs font-bold leading-4">
+                <div class="flex items-center justify-between text-slate-600 text-xs font-bold leading-4">
                     <span>06</span>
                     <span class="w-2 h-2 rounded-full bg-teal-500"></span>
                 </div>
                 <div class="text-xl font-black text-[#0B2A59] leading-6">{{ $pipelineStats['pelaksanaan'] }}</div>
                 <div class="text-xs font-bold text-slate-700 leading-4">Pelaksanaan</div>
-                <div class="text-xs text-slate-400 leading-4">Monev lapangan</div>
+                <div class="text-xs text-slate-600 leading-4">Monev lapangan</div>
             </div>
 
             <!-- Tahap 7: Archive (Arsip Selesai) -->
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
-                <div class="flex items-center justify-between text-slate-400 text-xs font-bold leading-4">
+                <div class="flex items-center justify-between text-slate-600 text-xs font-bold leading-4">
                     <span>07</span>
                     <span class="w-2 h-2 rounded-full bg-slate-500"></span>
                 </div>
                 <div class="text-xl font-black text-[#0B2A59] leading-6">{{ $pipelineStats['archive'] }}</div>
                 <div class="text-xs font-bold text-slate-700 leading-4">Arsip Selesai</div>
-                <div class="text-xs text-slate-400 leading-4">Archive permanen</div>
+                <div class="text-xs text-slate-600 leading-4">Archive permanen</div>
             </div>
 
         </div>
@@ -341,7 +339,7 @@
                             </td>
                             <td class="py-4 px-4">
                                 <div class="font-medium text-slate-800">{{ $prop->ketua->name }}</div>
-                                <div class="text-xs text-slate-400">Prodi: {{ $prop->prodi->kode_prodi }}</div>
+                                <div class="text-xs text-slate-600">Prodi: {{ $prop->prodi->kode_prodi }}</div>
                             </td>
                             <td class="py-4 px-4">
                                 <div class="font-semibold text-slate-700">TA {{ $prop->tahun_anggaran }}</div>
@@ -361,7 +359,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="p-8 text-center text-slate-400">
+                            <td colspan="6" class="p-8 text-center text-slate-600">
                                 Saat ini tidak ada pengajuan usulan baru yang membutuhkan penugasan reviewer.
                             </td>
                         </tr>
@@ -375,10 +373,10 @@
     <div class="space-y-4">
         <div class="flex items-center justify-between">
             <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 leading-4">Pendukung Portal</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-600 leading-4">Pendukung Portal</span>
                 <h2 class="text-base font-bold text-[#0B2A59] leading-6">CMS Konten Publik P3M</h2>
             </div>
-            <span class="text-xs text-slate-400">Data publikasi dan profil kelembagaan</span>
+            <span class="text-xs text-slate-600">Data publikasi dan profil kelembagaan</span>
         </div>
         
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -396,7 +394,7 @@
                     </p>
                 </div>
                 <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <span class="font-medium text-slate-400">{{ $stats['total_posts'] }} Konten Aktif</span>
+                    <span class="font-medium text-slate-600">{{ $stats['total_posts'] }} Konten Aktif</span>
                     <span class="font-semibold text-[#0B2A59] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                         <span>Kelola</span>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
@@ -417,7 +415,7 @@
                     </p>
                 </div>
                 <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <span class="font-medium text-slate-400">{{ $stats['total_documents'] }} File Terpasang</span>
+                    <span class="font-medium text-slate-600">{{ $stats['total_documents'] }} File Terpasang</span>
                     <span class="font-semibold text-[#0B2A59] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                         <span>Kelola</span>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
@@ -438,7 +436,7 @@
                     </p>
                 </div>
                 <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <span class="font-medium text-slate-400">{{ $stats['total_researches'] + $stats['total_community_services'] }} Data Rekap</span>
+                    <span class="font-medium text-slate-600">{{ $stats['total_researches'] + $stats['total_community_services'] }} Data Rekap</span>
                     <span class="font-semibold text-[#0B2A59] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                         <span>Kelola</span>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
