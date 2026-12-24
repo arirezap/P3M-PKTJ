@@ -14,6 +14,8 @@ class Output extends Model
         'kategori',
         'judul',
         'prodi_id',
+        'proposal_id',
+        'research_id',
         'user_id',
         'author_inventor',
         'penulis_korespondensi',
@@ -53,5 +55,15 @@ class Output extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function proposal(): BelongsTo
+    {
+        return $this->belongsTo(Proposal::class);
+    }
+
+    public function research(): BelongsTo
+    {
+        return $this->belongsTo(Research::class);
     }
 }

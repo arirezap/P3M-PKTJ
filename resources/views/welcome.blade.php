@@ -40,7 +40,7 @@
                         <!-- Headline & Identitas Kelembagaan -->
                         <div class="space-y-4 transition-all duration-300 ease-out transform"
                              :class="heroLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'">
-                            <h1 class="text-3xl sm:text-4xl lg:text-[40px] xl:text-[44px] font-extrabold text-slate-900 tracking-tight leading-[40px] sm:leading-[48px] lg:leading-[50px] xl:leading-[54px]">
+                            <h1 class="text-3xl sm:text-4xl lg:text-[40px] xl:text-[44px] font-extrabold text-slate-900 tracking-tight leading-[40px] sm:leading-[48px] lg:leading-[52px] xl:leading-[56px]">
                                 {!! $settings['hero_title'] ?? 'Riset Unggulan & Pengabdian Berbasis Keselamatan Transportasi Jalan' !!}
                             </h1>
                             <div class="w-20 h-1 bg-yellow-500 rounded"></div>

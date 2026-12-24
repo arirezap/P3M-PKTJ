@@ -130,8 +130,8 @@ class AdminCmsTest extends TestCase
 
         // Sidebar navigation items
         $response->assertSee('Dasbor Utama');
-        $response->assertSee('Proposal & Penugasan', false);
-        $response->assertSee('Akun Pengguna & Peran', false);
+        $response->assertSee('Pengelolaan Usulan & Penugasan', false);
+        $response->assertSee('Pengguna & Peran', false);
         $response->assertSee('Data Riset per Prodi');
         $response->assertSee('Luaran Riset (Publikasi & HKI)', false);
         $response->assertSee('Struktur Organisasi (SDM)', false);

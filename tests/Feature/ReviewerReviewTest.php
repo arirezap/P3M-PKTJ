@@ -89,6 +89,8 @@ class ReviewerReviewTest extends TestCase
             'proposal_id' => $this->proposalPenelitian->id,
             'reviewer_id' => $this->reviewer->id,
             'status_review' => 'menunggu',
+            'disetujui_review_at' => now(),
+            'persetujuan_komitmen' => true,
         ]);
 
         // Proposal Pengabdian kepada Masyarakat (PkM)
@@ -108,6 +110,8 @@ class ReviewerReviewTest extends TestCase
             'proposal_id' => $this->proposalPengabdian->id,
             'reviewer_id' => $this->reviewer->id,
             'status_review' => 'menunggu',
+            'disetujui_review_at' => now(),
+            'persetujuan_komitmen' => true,
         ]);
     }
 
@@ -204,11 +208,13 @@ class ReviewerReviewTest extends TestCase
 
         $this->reviewPenelitian->refresh();
         $this->assertEquals('revisi', $this->reviewPenelitian->rekomendasi);
+        $this->assertEquals(ProposalReview::STATUS_SELESAI, $this->reviewPenelitian->status_review);
         $this->assertNotNull($this->reviewPenelitian->file_catatan_revisi);
 
+        // Status proposal tetap menunggu keputusan Admin hingga Admin menetapkan keputusan akhir
         $this->proposalPenelitian->refresh();
-        $this->assertEquals('revisi', $this->proposalPenelitian->status);
-        $this->assertEquals($payload['catatan_reviewer'], $this->proposalPenelitian->catatan_admin);
+        $this->assertEquals('sedang_direview', $this->proposalPenelitian->status);
+        $this->assertTrue($this->proposalPenelitian->isStageAwaitingDecision(ProposalReview::STAGE_PROPOSAL));
     }
 
     public function test_submitting_invalid_score_such_as_4_is_rejected(): void
@@ -276,6 +282,8 @@ class ReviewerReviewTest extends TestCase
             'catatan_reviewer' => 'Kemajuan capaian monev sangat baik, segera finalisasi naskah publikasi menuju laporan akhir.',
         ];
 
+        $this->reviewPenelitian->update(['tahap_review' => ProposalReview::STAGE_MONEV]);
+
         $resUpdate = $this->actingAs($this->reviewer)
             ->put(route('reviewer.reviews.monev.update', $this->reviewPenelitian), $payloadMonev);
 
@@ -284,7 +292,7 @@ class ReviewerReviewTest extends TestCase
 
         $monev->refresh();
         $this->assertEquals(6.25, (float) $monev->total_skor_monev);
-        $this->assertEquals('dinilai', $monev->status_monev);
+        $this->assertEquals('menunggu_keputusan', $monev->status_monev);
         $this->assertEquals($payloadMonev['catatan_reviewer'], $monev->catatan_reviewer);
     }
 
@@ -319,6 +327,8 @@ class ReviewerReviewTest extends TestCase
             'catatan_reviewer' => 'Laporan akhir tersusun sangat rapi, analisis mendalam, dan luaran HKI telah didaftarkan.',
         ];
 
+        $this->reviewPenelitian->update(['tahap_review' => ProposalReview::STAGE_FINAL_REPORT]);
+
         $resUpdate = $this->actingAs($this->reviewer)
             ->put(route('reviewer.reviews.final-report.update', $this->reviewPenelitian), $payloadLaporan);
 
@@ -327,8 +337,9 @@ class ReviewerReviewTest extends TestCase
 
         $finalReport->refresh();
         $this->assertEquals(6.55, (float) $finalReport->total_skor_laporan);
-        $this->assertEquals('diterima', $finalReport->status_laporan);
+        $this->assertEquals('menunggu_keputusan', $finalReport->status_laporan);
         $this->assertEquals($payloadLaporan['catatan_reviewer'], $finalReport->catatan_reviewer);
+        $this->assertEquals('diterima', $this->reviewPenelitian->fresh()->rekomendasi);
     }
 
     public function test_dosen_cannot_access_reviewer_routes(): void
@@ -365,7 +376,12 @@ class ReviewerReviewTest extends TestCase
 
     public function test_reviewer_can_agree_to_assigned_review_request(): void
     {
-        $this->assertNull($this->reviewPenelitian->disetujui_review_at);
+        $this->reviewPenelitian->update([
+            'disetujui_review_at' => null,
+            'persetujuan_komitmen' => false,
+        ]);
+
+        $this->assertNull($this->reviewPenelitian->fresh()->disetujui_review_at);
 
         $response = $this->actingAs($this->reviewer)
             ->post(route('reviewer.reviews.agree', $this->reviewPenelitian), [
@@ -425,13 +441,16 @@ class ReviewerReviewTest extends TestCase
             'konfirmasi_hasil' => 'setuju',
         ];
 
+        $this->reviewPenelitian->update(['tahap_review' => ProposalReview::STAGE_FINAL_REPORT]);
+
         $response = $this->actingAs($this->reviewer)
             ->put(route('reviewer.reviews.final-report.update', $this->reviewPenelitian), $payload);
 
         $response->assertRedirect(route('reviewer.reviews.show', $this->reviewPenelitian));
 
         $finalReport->refresh();
-        $this->assertEquals('revisi', $finalReport->status_laporan);
+        $this->assertEquals('menunggu_keputusan', $finalReport->status_laporan);
+        $this->assertEquals('revisi', $this->reviewPenelitian->fresh()->rekomendasi);
         $this->assertNotNull($finalReport->file_catatan_revisi);
         Storage::disk('public')->assertExists($finalReport->file_catatan_revisi);
     }

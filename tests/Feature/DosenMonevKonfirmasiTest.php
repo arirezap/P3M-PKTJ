@@ -113,23 +113,12 @@ class DosenMonevKonfirmasiTest extends TestCase
         ]));
 
         $response->assertOk();
-        $response->assertSee('Sub Menu 3: Konfirmasi');
-        $response->assertSee('3. Konfirmasi Pelaporan Monev');
-        $response->assertSee('Pengirim cukup memilih Setuju untuk menyetujui ketentuan yang ada dan menyelesaikan kegiatan Monev yang dilakukan.');
-
-        // Opsi Radio Setuju / Tidak Setuju
-        $response->assertSee('Persetujuan Ketentuan Monev');
-        $response->assertSee('Setuju');
-        $response->assertSee('Tidak Setuju');
-
-        // Panel Rekapitulasi Pra-Pengiriman
-        $response->assertSee('Rekapitulasi Pra-Pengiriman Data Monev');
-        $response->assertSee('1. Identitas Usulan Kegiatan');
-        $response->assertSee('2. Laporan Monev dan Luaran');
-
-        // Pernyataan Integritas Data & Tombol Aksi Simpan
-        $response->assertSee('Pernyataan Kebenaran Data:');
-        $response->assertSee('Simpan dan Selesaikan Monev');
+        $response->assertSee('2. Ringkasan & Kirim Laporan Monev');
+        $response->assertSee('Indikator Capaian (PG)');
+        $response->assertSee('Evaluasi Pelaksanaan (Esai)');
+        $response->assertSee('Pernyataan Kebenaran Data Pelaporan Monev');
+        $response->assertSee('Simpan Draf');
+        $response->assertSee('Kirim Monev');
     }
 
     public function test_dosen_submits_monev_with_setuju_completes_monev(): void
@@ -146,7 +135,7 @@ class DosenMonevKonfirmasiTest extends TestCase
             $payload
         );
 
-        $response->assertRedirect(route('dosen.proposals.monev.show', $proposal));
+        $response->assertRedirect(route('dosen.proposals.show', ['proposal' => $proposal, 'tab' => 'monev']));
         $response->assertSessionHas('success');
 
         $this->assertDatabaseHas('proposal_monevs', [
@@ -174,11 +163,8 @@ class DosenMonevKonfirmasiTest extends TestCase
             $payload
         );
 
-        $response->assertRedirect(route('dosen.monev.create', [
-            'proposal' => $proposal,
-            'sub' => 3,
-        ]));
-        $response->assertSessionHas('warning');
+        $response->assertRedirect(route('dosen.monev.create', $proposal));
+        $response->assertSessionHas('success');
 
         $this->assertDatabaseHas('proposal_monevs', [
             'proposal_id' => $proposal->id,

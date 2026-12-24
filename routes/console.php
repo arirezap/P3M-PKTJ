@@ -1,8 +1,11 @@
 <?php
 
+use App\Services\InAppNotificationService;
+use Database\Seeders\ProductionRealDataSeeder;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schedule;
 use Illuminate\Support\Facades\Schema;
 
 Artisan::command('inspire', function () {
@@ -255,3 +258,83 @@ Artisan::command('data:restore-dummy {filename?}', function (?string $filename =
         return 0;
     }
 })->purpose('Memulihkan kembali seluruh data dummy dari berkas cadangan SQL atau seeder');
+
+Artisan::command('p3m:dispatch-reminders', function (InAppNotificationService $notificationService) {
+    $result = $notificationService->dispatchUpcomingDeadlineReminders();
+    $this->info("Pengingat dikirim — Review: {$result['review_reminders']}, Revisi: {$result['revision_reminders']}, Periode dibuka: {$result['period_notices']}.");
+
+    return 0;
+})->purpose('Mengirim pemberitahuan pengingat tenggat H-2 dan pembukaan periode Monev/Laporan Akhir');
+
+/**
+ * Perintah Artisan untuk membersihkan seluruh data dummy dari basis data aktif
+ * sambil mempertahankan data asli impor Excel (56 Riset, 184 Luaran, 74 PkM, 33 Luaran PkM),
+ * 3 Prodi PKTJ, 44 akun asli, skema hibah, rubrik baku, dan pengaturan situs.
+ */
+Artisan::command('data:clean-to-production', function () {
+    $this->info('1. Membuat cadangan SQL otomatis sebelum pembersihan data dummy...');
+    Artisan::call('data:backup', ['filename' => 'p3m_before_clean_production.sql']);
+    $this->line(trim(Artisan::output()));
+
+    $dummyEmails = ProductionRealDataSeeder::DUMMY_EMAILS;
+
+    Schema::disableForeignKeyConstraints();
+
+    $truncateTables = [
+        'app_notifications',
+        'proposal_final_reports',
+        'proposal_monevs',
+        'proposal_reviews',
+        'proposal_budgets',
+        'proposal_members',
+        'proposals',
+        'collaborations',
+        'organization_members',
+        'posts',
+        'documents',
+        'researches',
+        'outputs',
+        'community_services',
+        'community_service_outputs',
+    ];
+
+    $this->info('2. Mengosongkan seluruh tabel data dummy operasional & CMS contoh...');
+    foreach ($truncateTables as $table) {
+        if (Schema::hasTable($table)) {
+            $before = DB::table($table)->count();
+            DB::table($table)->truncate();
+            $this->line(" - {$table}: {$before} baris dibersihkan.");
+        }
+    }
+
+    $deletedDummyUsers = DB::table('users')->whereIn('email', $dummyEmails)->delete();
+    $this->line(" - users (6 akun fiktif): {$deletedDummyUsers} akun dihapus.");
+
+    Schema::enableForeignKeyConstraints();
+
+    $this->info('3. Memuat ulang hanya data asli impor Excel & master baku (tanpa data dummy)...');
+    Artisan::call('db:seed', ['--class' => ProductionRealDataSeeder::class, '--force' => true]);
+
+    Artisan::call('cache:clear');
+    Artisan::call('view:clear');
+
+    $this->newLine();
+    $this->info('[SELESAI] Basis data lokal kini bersih dari data dummy.');
+    $this->line(' - prodis: '.DB::table('prodis')->count());
+    $this->line(' - users: '.DB::table('users')->count());
+    $this->line(' - researches: '.DB::table('researches')->count());
+    $this->line(' - outputs: '.DB::table('outputs')->count());
+    $this->line(' - community_services: '.DB::table('community_services')->count());
+    $this->line(' - community_service_outputs: '.DB::table('community_service_outputs')->count());
+    $this->line(' - proposals: '.DB::table('proposals')->count());
+    $this->line(' - collaborations: '.DB::table('collaborations')->count());
+    $this->line(' - organization_members: '.DB::table('organization_members')->count());
+    $this->line(' - posts: '.DB::table('posts')->count());
+    $this->line(' - documents: '.DB::table('documents')->count());
+    $this->line(' - grant_schemes: '.DB::table('grant_schemes')->count());
+    $this->line(' - review_rubric_criteria: '.DB::table('review_rubric_criteria')->count());
+
+    return 0;
+})->purpose('Membersihkan seluruh data dummy dan mempertahankan hanya data asli impor Excel + master baku');
+
+Schedule::command('p3m:dispatch-reminders')->dailyAt('07:00');

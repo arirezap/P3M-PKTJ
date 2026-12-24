@@ -118,15 +118,18 @@ class DosenLaporanKegiatanIdentitasTest extends TestCase
             'status' => 'draft',
         ]);
 
-        $response = $this->actingAs($this->dosen)->get(route('dosen.final-reports.index'));
+        $redirectRes = $this->actingAs($this->dosen)->get(route('dosen.final-reports.index'));
+        $redirectRes->assertRedirect(route('dosen.activities.index', ['fase' => 'laporan']));
+
+        $response = $this->actingAs($this->dosen)
+            ->followingRedirects()
+            ->get(route('dosen.final-reports.index'));
 
         $response->assertOk();
-        $response->assertSee('Laporan Kegiatan (Laporan Akhir)');
-        $response->assertSee('1. Identitas Laporan');
+        $response->assertSee('Usulan &amp; Kegiatan Saya', false);
         $response->assertSee('Riset Rem Cerdas Terkendali');
         $response->assertDontSee('Usulan Draf Belum Disetujui');
-        $response->assertSee('Isi Identitas Laporan');
-        $response->assertSee('1 Usulan Menunggu Laporan Kegiatan');
+        $response->assertSee('Susun Laporan');
     }
 
     public function test_dosen_can_view_sub_menu_1_identitas_laporan_with_prefilled_data(): void
@@ -145,14 +148,11 @@ class DosenLaporanKegiatanIdentitasTest extends TestCase
         $response = $this->actingAs($this->dosen)->get(route('dosen.final-reports.create', $proposal));
 
         $response->assertOk();
-        $response->assertSee('1. Identitas Laporan');
-        $response->assertSee('1) Penelitian');
-        $response->assertSee('2) Pengabdian kepada Masyarakat');
-        $response->assertSee('2. Anggota');
-        $response->assertSee('3. Atribut Laporan');
-        $response->assertSee('4. Luaran / Capaian');
-        $response->assertSee('5. Anggaran');
-        $response->assertSee('6. Konfirmasi');
+        $response->assertSee('1. Verifikasi Identitas, Abstrak & Anggota Tim');
+        $response->assertSee('2. Berkas Laporan Akhir & Bukti Luaran Terealisasi');
+        $response->assertSee('3. Realisasi Anggaran 100% (Perbandingan RAB Awal)');
+        $response->assertSee('4. Ringkasan & Kirim Laporan Kegiatan');
+        $response->assertSee('Penelitian');
         $response->assertSee('Analisis Kebisingan Knalpot Angkutan Umum');
         $response->assertSee('Abstrak pengukuran intensitas desibel kendaraan angkutan kota.');
         $response->assertSee('Kebisingan, Knalpot, Emisi Suara');

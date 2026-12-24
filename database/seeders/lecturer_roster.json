@@ -35,7 +35,7 @@
     {
         "name": "Ir. Bambang Istiyanto, M.T.",
         "slug": "bambang-istiyanto",
-        "email": "bambang.istiyanto@pktj.ac.id",
+        "email": "bambangistiyanto@pktj.ac.id",
         "prodi": "RSTJ",
         "nidn": "196803121994031001",
         "role": "dosen",
@@ -47,12 +47,13 @@
             "bambang istiyanto",
             "bambang istyanto",
             "ir bambang istiyanto m t"
-        ]
+        ],
+        "nip": "197307011996021002"
     },
     {
         "name": "Anton Budiharjo, S.Si.T., M.T.",
         "slug": "anton-budiharjo",
-        "email": "anton.budiharjo@pktj.ac.id",
+        "email": "anton@pktj.ac.id",
         "prodi": "RSTJ",
         "nidn": "0614058301",
         "role": "dosen",
@@ -67,12 +68,13 @@
             "anton budiharjo s si t m t",
             "anton budiharjo s sit m t",
             "anton budiharjo s sit mt"
-        ]
+        ],
+        "nip": "198305042008121001"
     },
     {
         "name": "Brasie Pradana S.B.R.A, S.Pd., M.Pd.",
         "slug": "brasie-pradana",
-        "email": "brasie.pradana@pktj.ac.id",
+        "email": "brasie@pktj.ac.id",
         "prodi": "RSTJ",
         "nidn": "0621098801",
         "role": "dosen",
@@ -86,12 +88,13 @@
             "brasie pradana s b r a s pd m pd",
             "brasie pradana sela bunga riska ayu",
             "brasie pradana sela bunga dan inas fadiyah hanin"
-        ]
+        ],
+        "nip": "198712092019021001"
     },
     {
         "name": "Dani Fitria Brilianti, M.Pd.",
         "slug": "dani-fitria-brilianti",
-        "email": "dani.brilianti@pktj.ac.id",
+        "email": "d_fiabrilianti@pktj.ac.id",
         "prodi": "RSTJ",
         "nidn": "0605118701",
         "role": "dosen",
@@ -103,7 +106,8 @@
             "dani f brilianti",
             "dani f brilianti m pd",
             "dani fitria brilianti"
-        ]
+        ],
+        "nip": "198806092023212028"
     },
     {
         "name": "Frans Tohom, S.T., M.T.",
@@ -119,12 +123,13 @@
         "aliases": [
             "frans tohom",
             "frans tohom s t m t"
-        ]
+        ],
+        "nip": "198806052019021004"
     },
     {
         "name": "Joko Siswanto, S.Kom., M.Cs.",
         "slug": "joko-siswanto",
-        "email": "joko.siswanto@pktj.ac.id",
+        "email": "jokosis@pktj.ac.id",
         "prodi": "RSTJ",
         "nidn": "0629088401",
         "role": "dosen",
@@ -137,12 +142,13 @@
             "j siswanto",
             "joko siswanto dan suprapto hadi",
             "warto; anas azhimi qalban; joko siswanto; siti shofiah; muhammad iman nur hakim; yusuf heriyanto"
-        ]
+        ],
+        "nip": "198805282019021002"
     },
     {
         "name": "Muhammad Reza Artha N., S.ST., M.Sc.",
         "slug": "muhammad-reza-artha",
-        "email": "muhammad.reza.artha@pktj.ac.id",
+        "email": "rezaartha@pktj.ac.id",
         "prodi": "RSTJ",
         "nidn": "0603048901",
         "role": "dosen",
@@ -154,12 +160,13 @@
             "muhammad reza artha",
             "muhammad reza artha n",
             "muhammad reza artha n s st m sc"
-        ]
+        ],
+        "nip": "199702182020121008"
     },
     {
         "name": "Naomi Srie Kusumastutie, S.T., M.T.",
         "slug": "naomi-srie-kusumastutie",
-        "email": "naomi.kusumastutie@pktj.ac.id",
+        "email": "naomis@pktj.ac.id",
         "prodi": "RSTJ",
         "nidn": "0612108101",
         "role": "dosen",
@@ -170,7 +177,8 @@
         "aliases": [
             "naomi srie kusumastutie",
             "naomi srie kusumastutie s t m t"
-        ]
+        ],
+        "nip": "198002022008122001"
     },
     {
         "name": "Nurul Fitriani, S.Pd., M.T.",
@@ -187,12 +195,13 @@
             "nurul fitriani",
             "nurul fitriani s pd m t",
             "nurul fitriani m t"
-        ]
+        ],
+        "nip": "199104162019022002"
     },
     {
         "name": "Reza Yoga Anindita, S.Si., M.Si.",
         "slug": "reza-yoga-anindita",
-        "email": "reza.yoga.anindita@pktj.ac.id",
+        "email": "reza@pktj.ac.id",
         "prodi": "RSTJ",
         "nidn": "0617038801",
         "role": "dosen",
@@ -206,7 +215,8 @@
             "reza yoga a",
             "reza yoga a m si",
             "reza yoga anindita m si"
-        ]
+        ],
+        "nip": "198511282019021001"
     },
     {
         "name": "Riza Phahlevi Marwanto, M.T.",
@@ -225,12 +235,13 @@
             "riza phahlevi",
             "riza pahlevi",
             "riza phahlevi marwanto m t"
-        ]
+        ],
+        "nip": "198507162019021001"
     },
     {
         "name": "Rizal Aprianto, S.T., M.T.",
         "slug": "rizal-aprianto",
-        "email": "rizal.aprianto@pktj.ac.id",
+        "email": "rizal.apr@pktj.ac.id",
         "prodi": "RSTJ",
         "nidn": "0619018601",
         "role": "dosen",
@@ -241,12 +252,13 @@
         "aliases": [
             "rizal aprianto",
             "rizal aprianto s t m t"
-        ]
+        ],
+        "nip": "199104152019021005"
     },
     {
         "name": "Suprapto Hadi, S.Pd., M.T.",
         "slug": "suprapto-hadi",
-        "email": "suprapto.hadi@pktj.ac.id",
+        "email": "hadi@pktj.ac.id",
         "prodi": "RSTJ",
         "nidn": "0611048001",
         "role": "dosen",
@@ -259,7 +271,8 @@
             "suprato hadi",
             "suprapto hadi s pd m t",
             "suprapto hadi s pd"
-        ]
+        ],
+        "nip": "199112052019021002"
     },
     {
         "name": "Yogi Oktopianto, S.T., M.T.",
@@ -275,12 +288,13 @@
         "aliases": [
             "yogi oktopianto",
             "yogi oktopianto s t m t"
-        ]
+        ],
+        "nip": "199110242019021002"
     },
     {
         "name": "Agus Budi Purwantoro, M.T.",
         "slug": "agus-budi-purwantoro",
-        "email": "agus.budi.purwantoro@pktj.ac.id",
+        "email": "agusbp@pktj.ac.id",
         "prodi": "RSTJ",
         "nidn": "0602058101",
         "role": "dosen",
@@ -290,12 +304,13 @@
         "keahlian": "Material Perkerasan Lentur & Kelaikan Prasarana Transportasi",
         "aliases": [
             "agus budi purwantoro"
-        ]
+        ],
+        "nip": "196603261986031007"
     },
     {
         "name": "Ahmad Basuki, M.T.",
         "slug": "ahmad-basuki",
-        "email": "ahmad.basuki@pktj.ac.id",
+        "email": "basuki@pktj.ac.id",
         "prodi": "RSTJ",
         "nidn": "0615068201",
         "role": "dosen",
@@ -305,12 +320,13 @@
         "keahlian": "Struktur Jembatan Timbang & Analisis Beban Gandar Kendaraan",
         "aliases": [
             "ahmad basuki"
-        ]
+        ],
+        "nip": "198309252008121001"
     },
     {
         "name": "Ainun Rahmawati, S.T., M.Eng.",
         "slug": "ainun-rahmawati",
-        "email": "ainun.rahmawati@pktj.ac.id",
+        "email": "ainunrahmawati@pktj.ac.id",
         "prodi": "RSTJ",
         "nidn": "0622088901",
         "role": "dosen",
@@ -321,12 +337,13 @@
         "aliases": [
             "ainun rahmawati",
             "ainun rahmawati st m eng"
-        ]
+        ],
+        "nip": "199306172019022002"
     },
     {
         "name": "Alfan Baharuddin, M.T.",
         "slug": "alfan-baharuddin",
-        "email": "alfan.baharuddin@pktj.ac.id",
+        "email": "alfan@pktj.ac.id",
         "prodi": "RSTJ",
         "nidn": "0614098701",
         "role": "dosen",
@@ -337,12 +354,13 @@
         "aliases": [
             "alfan baharuddin",
             "alfan baharudin"
-        ]
+        ],
+        "nip": "198409232008121002"
     },
     {
         "name": "Edi Purwanto, S.T., M.T.",
         "slug": "edi-purwanto",
-        "email": "edi.purwanto@pktj.ac.id",
+        "email": "edip@pktj.ac.id",
         "prodi": "RSTJ",
         "nidn": "0609128301",
         "role": "dosen",
@@ -352,12 +370,13 @@
         "keahlian": "Fasilitas Perlengkapan Jalan, Rambu & Marka Keselamatan Lalu Lintas",
         "aliases": [
             "edi purwanto"
-        ]
+        ],
+        "nip": "196802071990031012"
     },
     {
         "name": "Setia Hadi Pramudi, M.T.",
         "slug": "setia-hadi-pramudi",
-        "email": "setia.hadi.pramudi@pktj.ac.id",
+        "email": "pramudi@pktj.ac.id",
         "prodi": "RSTJ",
         "nidn": "0627048501",
         "role": "dosen",
@@ -367,7 +386,8 @@
         "keahlian": "Audit Keselamatan Infrastruktur Jalan & Pengawasan Konstruksi",
         "aliases": [
             "setia hadi pramudi"
-        ]
+        ],
+        "nip": "198208132003121003"
     },
     {
         "name": "Dr. Ir. Hendro Wibowo, M.T.",
@@ -404,7 +424,7 @@
     {
         "name": "Destria Rahmita, M.T.",
         "slug": "destria-rahmita",
-        "email": "destria.rahmita@pktj.ac.id",
+        "email": "destria@pktj.ac.id",
         "prodi": "TRO",
         "nidn": "0626019001",
         "role": "dosen",
@@ -415,12 +435,13 @@
         "aliases": [
             "destria rahmita",
             "destria rachmita"
-        ]
+        ],
+        "nip": "198912272010122002"
     },
     {
         "name": "Dr. Ery Muthoriq, S.T., M.T.",
         "slug": "ery-muthoriq",
-        "email": "ery.muthoriq@pktj.ac.id",
+        "email": "eri.muthoriq@pktj.ac.id",
         "prodi": "TRO",
         "nidn": "0610087901",
         "role": "dosen",
@@ -431,12 +452,13 @@
         "aliases": [
             "ery muthoriq",
             "dr ery muthoriq s t m t"
-        ]
+        ],
+        "nip": "198307042009121004"
     },
     {
         "name": "Dr. Setya Wijayanta, M.T.",
         "slug": "setya-wijayanta",
-        "email": "setya.wijayanta@pktj.ac.id",
+        "email": "setya_w@pktj.ac.id",
         "prodi": "TRO",
         "nidn": "0604067801",
         "role": "dosen",
@@ -449,7 +471,8 @@
             "dr setya wijayanta",
             "dr setya wijayanta m t",
             "dr setya wijayanta mt"
-        ]
+        ],
+        "nip": "198105222008121002"
     },
     {
         "name": "Drs. Gunawan, M.T.",
@@ -466,12 +489,13 @@
             "gunawan",
             "drs gunawan",
             "drs gunawan mt"
-        ]
+        ],
+        "nip": "196212181989031006"
     },
     {
         "name": "Dwi Wahyu Hidayat, S.T., M.T.",
         "slug": "dwi-wahyu-hidayat",
-        "email": "dwi.wahyu.hidayat@pktj.ac.id",
+        "email": "wahyu@pktj.ac.id",
         "prodi": "TRO",
         "nidn": "0608058401",
         "role": "dosen",
@@ -483,12 +507,13 @@
             "dwi wahyu hidayat",
             "dwi wahyu hidayat s t m t",
             "dwi wahyu hidayat m t"
-        ]
+        ],
+        "nip": "198402292019021001"
     },
     {
         "name": "Faris Humami, M.Eng.",
         "slug": "faris-humami",
-        "email": "faris.humami@pktj.ac.id",
+        "email": "farishumami@pktj.ac.id",
         "prodi": "TRO",
         "nidn": "0616118801",
         "role": "dosen",
@@ -499,12 +524,13 @@
         "aliases": [
             "faris humami",
             "faris humami m eng"
-        ]
+        ],
+        "nip": "199011102019021002"
     },
     {
         "name": "Langgeng Asmoro, M.T.",
         "slug": "langgeng-asmoro",
-        "email": "langgeng.asmoro@pktj.ac.id",
+        "email": "langgeng@pktj.ac.id",
         "prodi": "TRO",
         "nidn": "0623038301",
         "role": "dosen",
@@ -514,12 +540,13 @@
         "keahlian": "Aerodinamika Kendaraan Berat & Efisiensi Hambatan Udara Drag",
         "aliases": [
             "langgeng asmoro"
-        ]
+        ],
+        "nip": "199309072019021001"
     },
     {
         "name": "Mokhammad Rifqi Tsani, M.Kom.",
         "slug": "mokhammad-rifqi-tsani",
-        "email": "mokhammad.rifqi.tsani@pktj.ac.id",
+        "email": "rifqi@pktj.ac.id",
         "prodi": "TRO",
         "nidn": "0617098601",
         "role": "dosen",
@@ -532,12 +559,13 @@
             "m rifqi tsani",
             "mokhammad rifqi tsani m kom",
             "edo panda mesakh silaban; muhammad heru dwi nugroho; mokhammad rifqi tsani"
-        ]
+        ],
+        "nip": "198908222019021001"
     },
     {
         "name": "Muhammad Iman Nur Hakim, M.T.",
         "slug": "muhammad-iman-nur-hakim",
-        "email": "muhammad.iman.nur.hakim@pktj.ac.id",
+        "email": "m.iman@pktj.ac.id",
         "prodi": "TRO",
         "nidn": "0605028901",
         "role": "dosen",
@@ -549,12 +577,13 @@
             "muhammad iman nur hakim",
             "m iman nur hakim",
             "m iman nur hakim m t"
-        ]
+        ],
+        "nip": "199301042019021002"
     },
     {
         "name": "Raka Pratindy, M.T.",
         "slug": "raka-pratindy",
-        "email": "raka.pratindy@pktj.ac.id",
+        "email": "raka@pktj.ac.id",
         "prodi": "TRO",
         "nidn": "0612088801",
         "role": "dosen",
@@ -565,12 +594,13 @@
         "aliases": [
             "raka pratindy",
             "raka pratindy m t"
-        ]
+        ],
+        "nip": "198508122019021001"
     },
     {
         "name": "Ramadhan Dwi Prasetyo, M.Sc.",
         "slug": "ramadhan-dwi-prasetyo",
-        "email": "ramadhan.dwi.prasetyo@pktj.ac.id",
+        "email": "ramadhan@pktj.ac.id",
         "prodi": "TRO",
         "nidn": "0628048701",
         "role": "dosen",
@@ -581,12 +611,13 @@
         "aliases": [
             "ramadhan dwi prasetyo",
             "ramadhan dwi prasetyo m sc"
-        ]
+        ],
+        "nip": "199403102022031011"
     },
     {
         "name": "Rifano, S.Pd., M.T.",
         "slug": "rifano",
-        "email": "rifano@pktj.ac.id",
+        "email": "rifano1504@pktj.ac.id",
         "prodi": "TRO",
         "nidn": "0601078701",
         "role": "dosen",
@@ -597,7 +628,8 @@
         "aliases": [
             "rifano",
             "rifano s pd m t"
-        ]
+        ],
+        "nip": "198504152019021003"
     },
     {
         "name": "Srianto, M.Si.",
@@ -613,7 +645,8 @@
         "aliases": [
             "srianto",
             "srianto m si"
-        ]
+        ],
+        "nip": "198707052019021003"
     },
     {
         "name": "Sugiyarto, S.Sos., M.M.",
@@ -630,7 +663,8 @@
             "sugiyarto",
             "sugianto",
             "sugiyarto dan nurul fitriani"
-        ]
+        ],
+        "nip": "198501072008121003"
     },
     {
         "name": "Siti Rahmawati, S.Si.T., M.T.",
@@ -667,7 +701,7 @@
     {
         "name": "Aat Eska Fahmadi, S.Pd., M.Pd.",
         "slug": "aat-eska-fahmadi",
-        "email": "aat.eska.fahmadi@pktj.ac.id",
+        "email": "aat@pktj.ac.id",
         "prodi": "TO",
         "nidn": "0614038801",
         "role": "dosen",
@@ -679,12 +713,13 @@
             "aat eska fahmadi",
             "aat eska fahmadi m pd",
             "aat eska fahmadi s pd m pd"
-        ]
+        ],
+        "nip": "198806272019021001"
     },
     {
         "name": "Buang Turasno, A.Td., M.T.",
         "slug": "buang-turasno",
-        "email": "buang.turasno@pktj.ac.id",
+        "email": "buangturasno@pktj.ac.id",
         "prodi": "TO",
         "nidn": "0606018101",
         "role": "dosen",
@@ -696,12 +731,13 @@
             "buang turasno",
             "buang turasno m t",
             "buang turasno a td mt"
-        ]
+        ],
+        "nip": "196502201988031007"
     },
     {
         "name": "Ethys Pranoto, S.T., M.T.",
         "slug": "ethys-pranoto",
-        "email": "ethys.pranoto@pktj.ac.id",
+        "email": "ethys@pktj.ac.id",
         "prodi": "TO",
         "nidn": "0625038301",
         "role": "dosen",
@@ -712,7 +748,8 @@
         "aliases": [
             "ethys pranoto",
             "ethys pranoto s t m t"
-        ]
+        ],
+        "nip": "198006022009121001"
     },
     {
         "name": "Helmi Wibowo, S.Pd., M.T.",
@@ -729,12 +766,13 @@
             "helmi wibowo",
             "helmi wibowo s pd m t",
             "helmi wibowo m t"
-        ]
+        ],
+        "nip": "199006212019021001"
     },
     {
         "name": "Moch. Aziz Kurniawan, S.Pd., M.T.",
         "slug": "moch-aziz-kurniawan",
-        "email": "moch.aziz.kurniawan@pktj.ac.id",
+        "email": "aziz@pktj.ac.id",
         "prodi": "TO",
         "nidn": "0607108901",
         "role": "dosen",
@@ -745,12 +783,13 @@
         "aliases": [
             "moch aziz kurniawan",
             "moch aziz kurniawan s pd m t"
-        ]
+        ],
+        "nip": "199210092019021002"
     },
     {
         "name": "Nanang Okta Widiandaru, S.Pd., M.Pd.",
         "slug": "nanang-okta-widiandaru",
-        "email": "nanang.okta.widiandaru@pktj.ac.id",
+        "email": "nanang@pktj.ac.id",
         "prodi": "TO",
         "nidn": "0615108801",
         "role": "dosen",
@@ -761,12 +800,13 @@
         "aliases": [
             "nanang okta widiandaru",
             "nanang okta widiandaru s pd m pd"
-        ]
+        ],
+        "nip": "197510282008121002"
     },
     {
         "name": "R. Arief Novianto, S.T., M.Sc.",
         "slug": "r-arief-novianto",
-        "email": "r.arief.novianto@pktj.ac.id",
+        "email": "ariefnovianto@pktj.ac.id",
         "prodi": "TO",
         "nidn": "0621128501",
         "role": "dosen",
@@ -780,7 +820,8 @@
             "arif novianto",
             "r arief novianto st m sc",
             "r arief novianto m sc"
-        ]
+        ],
+        "nip": "197411292006041001"
     },
     {
         "name": "Sihar Ambarita, S.H., M.H.",
@@ -796,12 +837,13 @@
         "aliases": [
             "sihar ambarita",
             "sihar ambarita s h m h"
-        ]
+        ],
+        "nip": "198505162009031006"
     },
     {
         "name": "Siti Shofiah, M.Sc.",
         "slug": "siti-shofiah",
-        "email": "siti.shofiah@pktj.ac.id",
+        "email": "sitishofiah@pktj.ac.id",
         "prodi": "TO",
         "nidn": "0609048801",
         "role": "dosen",
@@ -812,6 +854,7 @@
         "aliases": [
             "siti shofiah",
             "siti shofiah m sc"
-        ]
+        ],
+        "nip": "198909192019022001"
     }
 ]

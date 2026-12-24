@@ -112,7 +112,7 @@
                         </div>
                         <div class="flex items-center gap-2 pt-1">
                             @foreach($prodiStats as $ps)
-                                <span class="px-2 py-0.5 rounded-md bg-blue-50 border border-blue-200 text-[#0B2A59] font-bold text-xs leading-4" title="{{ $ps['nama'] }}: {{ $ps['total_riset'] }} riset">
+                                <span class="px-2 py-1 rounded-md bg-blue-50 border border-blue-200 text-[#0B2A59] font-bold text-xs leading-4" title="{{ $ps['nama'] }}: {{ $ps['total_riset'] }} riset">
                                     {{ $ps['kode'] }} ({{ $ps['total_riset'] }})
                                 </span>
                             @endforeach
@@ -168,7 +168,7 @@
                         <div class="border-b border-slate-100 pb-3">
                             <span class="text-xs font-bold uppercase tracking-wider text-yellow-600 leading-4">Distribusi Keilmuan</span>
                             <h3 class="text-base font-bold text-[#0B2A59] leading-6">Proporsi 3 Program Studi</h3>
-                            <p class="text-xs text-slate-500 mt-0.5 leading-4">Porsi serapan kegiatan riset vokasi PKTJ.</p>
+                            <p class="text-xs text-slate-500 mt-1 leading-4">Porsi serapan kegiatan riset vokasi PKTJ.</p>
                         </div>
 
                         <!-- Wadah Kanvas Chart.js Doughnut -->
@@ -212,7 +212,7 @@
                         <a href="{{ route('riset.penelitian', array_merge(request()->except('sumber_dana'), ['sumber_dana' => 'semua'])) }}"
                            class="inline-flex items-center gap-2 h-10 px-4 rounded-xl text-xs font-semibold leading-4 transition-all {{ $activeTab === 'semua' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                             <span>Semua Sumber Dana</span>
-                            <span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $activeTab === 'semua' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
+                            <span class="px-2 py-1 rounded-full text-xs font-semibold {{ $activeTab === 'semua' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
                                 {{ $tabCounts['semua'] }}
                             </span>
                         </a>
@@ -220,7 +220,7 @@
                         <a href="{{ route('riset.penelitian', array_merge(request()->except('sumber_dana'), ['sumber_dana' => 'dipa'])) }}"
                            class="inline-flex items-center gap-2 h-10 px-4 rounded-xl text-xs font-semibold leading-4 transition-all {{ $activeTab === 'dipa' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                             <span>DIPA PKTJ / Kemenhub</span>
-                            <span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $activeTab === 'dipa' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
+                            <span class="px-2 py-1 rounded-full text-xs font-semibold {{ $activeTab === 'dipa' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
                                 {{ $tabCounts['dipa'] }}
                             </span>
                         </a>
@@ -228,7 +228,7 @@
                         <a href="{{ route('riset.penelitian', array_merge(request()->except('sumber_dana'), ['sumber_dana' => 'kemdiktisaintek'])) }}"
                            class="inline-flex items-center gap-2 h-10 px-4 rounded-xl text-xs font-semibold leading-4 transition-all {{ $activeTab === 'kemdiktisaintek' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                             <span>Kemdiktisaintek / Nasional</span>
-                            <span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $activeTab === 'kemdiktisaintek' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
+                            <span class="px-2 py-1 rounded-full text-xs font-semibold {{ $activeTab === 'kemdiktisaintek' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
                                 {{ $tabCounts['kemdiktisaintek'] }}
                             </span>
                         </a>
@@ -236,7 +236,7 @@
                         <a href="{{ route('riset.penelitian', array_merge(request()->except('sumber_dana'), ['sumber_dana' => 'industri'])) }}"
                            class="inline-flex items-center gap-2 h-10 px-4 rounded-xl text-xs font-semibold leading-4 transition-all {{ $activeTab === 'industri' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                             <span>Mitra Industri / Eksternal</span>
-                            <span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $activeTab === 'industri' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
+                            <span class="px-2 py-1 rounded-full text-xs font-semibold {{ $activeTab === 'industri' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
                                 {{ $tabCounts['industri'] }}
                             </span>
                         </a>
@@ -244,7 +244,7 @@
                         <a href="{{ route('riset.penelitian', array_merge(request()->except('sumber_dana'), ['sumber_dana' => 'mandiri'])) }}"
                            class="inline-flex items-center gap-2 h-10 px-4 rounded-xl text-xs font-semibold leading-4 transition-all {{ $activeTab === 'mandiri' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                             <span>Mandiri / Swadana</span>
-                            <span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $activeTab === 'mandiri' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
+                            <span class="px-2 py-1 rounded-full text-xs font-semibold {{ $activeTab === 'mandiri' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
                                 {{ $tabCounts['mandiri'] }}
                             </span>
                         </a>
@@ -351,7 +351,7 @@
                                                 <div class="space-y-1">
                                                     @if($r->kode_penelitian)
                                                         <div class="flex items-center gap-2">
-                                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                                                            <span class="inline-flex items-center px-2 py-1 rounded text-xs font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200">
                                                                 {{ $r->kode_penelitian }}
                                                             </span>
                                                         </div>
@@ -365,7 +365,7 @@
                                                             {{ $r->abstrak }}
                                                         </p>
                                                     @endif
-                                                    <div class="flex items-center gap-2 pt-0.5">
+                                                    <div class="flex items-center gap-2 pt-1">
                                                         <span class="text-xs text-slate-400 font-mono">Skema: {{ $r->skema ?? 'Penelitian Terapan' }}</span>
                                                         <span class="text-slate-300">•</span>
                                                         <span class="inline-flex items-center text-xs font-semibold {{ $r->status === 'Selesai' ? 'text-emerald-700' : 'text-blue-700' }}">
@@ -384,7 +384,7 @@
 
                                             <!-- Tim Peneliti (Clickable jika akun dosen terdaftar) -->
                                             <td class="py-4 px-4">
-                                                <div class="space-y-0.5">
+                                                <div class="space-y-1">
                                                     @if($r->user && $r->user->status_aktif)
                                                         <a href="{{ route('profil.peneliti.show', $r->user) }}" 
                                                            title="Lihat portofolio riset dan publikasi dosen ini"
@@ -489,7 +489,7 @@
                 <div class="space-y-1">
                     <div class="flex items-center gap-2">
                         <template x-if="selectedResearch?.kode_penelitian">
-                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200"
+                            <span class="inline-flex items-center px-2 py-1 rounded text-xs font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200"
                                   x-text="selectedResearch?.kode_penelitian">
                             </span>
                         </template>

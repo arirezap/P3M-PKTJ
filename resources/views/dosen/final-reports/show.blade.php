@@ -81,13 +81,13 @@
             </div>
         </div>
 
-        <!-- Progress Laporan (PDF Hal. 9: 1. Terkirim, 2. Proses Review, 3. Revisi/Tanpa Revisi, 5. Selesai) -->
+        <!-- Progress Laporan (1. Terkirim, 2. Proses Penilaian, 3. Revisi, 4. Selesai) -->
         @php
             $reportSteps = [
                 1 => ['label' => '1. Terkirim', 'desc' => 'Laporan diserahkan ke P3M'],
-                2 => ['label' => '2. Proses Review', 'desc' => 'Penilaian oleh reviewer'],
-                3 => ['label' => '3. Revisi / Tanpa Revisi', 'desc' => 'Tindak lanjut hasil review'],
-                4 => ['label' => '5. Selesai', 'desc' => 'Laporan diterima definitif'],
+                2 => ['label' => '2. Proses Penilaian', 'desc' => 'Penilaian oleh penilai'],
+                3 => ['label' => '3. Revisi', 'desc' => 'Perbaikan laporan (bila diminta)'],
+                4 => ['label' => '4. Selesai', 'desc' => 'Laporan diterima definitif'],
             ];
 
             $currentReportStep = match($finalReport->status_laporan) {
@@ -132,6 +132,14 @@
                         {{ $finalReport->catatan_reviewer }}
                     </div>
                 @endif
+                @if($finalReport->file_catatan_revisi)
+                    <div>
+                        <a href="{{ asset('storage/' . $finalReport->file_catatan_revisi) }}" target="_blank" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold text-rose-900 bg-white border border-rose-300 hover:bg-rose-50 transition-colors leading-4">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                            <span>Unduh Berkas Catatan Revisi Penilai</span>
+                        </a>
+                    </div>
+                @endif
                 <form method="POST" action="{{ route('dosen.proposals.final-report.revision', $proposal) }}" enctype="multipart/form-data" class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                     @csrf
                     <input type="file" name="file_revisi_laporan" required accept=".pdf" class="text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-100 file:text-amber-900 hover:file:bg-amber-200">
@@ -159,6 +167,11 @@
         @endif
 
         <!-- Berkas Dokumen Unduhan -->
+        @if($finalReport->nama_berkas_laporan)
+            <div class="text-xs text-slate-600 leading-4">
+                <strong>Keterangan Berkas Laporan:</strong> {{ $finalReport->nama_berkas_laporan }}
+            </div>
+        @endif
         <div class="pt-2 flex flex-wrap items-center gap-3">
             @if($finalReport->file_laporan_akhir)
                 <a href="{{ asset('storage/' . $finalReport->file_laporan_akhir) }}" target="_blank" class="inline-flex items-center gap-2 h-10 px-4 rounded-xl text-xs font-semibold text-white bg-[#0B2A59] hover:bg-blue-900 transition-colors leading-4">
@@ -285,7 +298,12 @@
                                 <td class="py-3 px-4 font-semibold text-slate-700 capitalize whitespace-nowrap">
                                     {{ str_replace('_', ' ', $row['kategori'] ?? '-') }}
                                 </td>
-                                <td class="py-3 px-4 text-slate-800">{{ $row['uraian'] ?? '-' }}</td>
+                                <td class="py-3 px-4 text-slate-800">
+                                    {{ $row['uraian'] ?? '-' }}
+                                    @if(!empty($row['is_tambahan']))
+                                        <span class="ml-2 px-2 py-1 rounded bg-amber-100 text-amber-900 text-xs font-semibold">Pos Tambahan</span>
+                                    @endif
+                                </td>
                                 <td class="py-3 px-4 text-right whitespace-nowrap">
                                     Rp {{ number_format((float)($row['anggaran_usulan'] ?? 0), 0, ',', '.') }}
                                 </td>
@@ -322,8 +340,43 @@
                 <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700 leading-4">Pemutakhiran Luaran Akhir Definitif</h2>
             </div>
 
+            @php $luaran = $finalReport->capaian_luaran; @endphp
+
+            @if(!empty($luaran['items']) && is_array($luaran['items']))
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    @foreach($luaran['items'] as $outItem)
+                        @php
+                            $stCode = $outItem['status_capaian'] ?? 'proses';
+                            $stLabel = \App\Models\ProposalFinalReport::OUTPUT_STATUSES[$stCode] ?? 'Dalam Proses';
+                        @endphp
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-bold text-[#0B2A59] leading-4">{{ $outItem['jenis'] ?? 'Luaran' }}</span>
+                                <span class="px-2 py-1 rounded-lg text-xs font-semibold {{ $stCode === 'tercapai' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900' }}">
+                                    {{ $stLabel }}
+                                </span>
+                            </div>
+                            @if(!empty($outItem['keterangan']))
+                                <div class="text-slate-800 leading-5">{{ $outItem['keterangan'] }}</div>
+                            @endif
+                            <div class="flex flex-wrap items-center gap-3 pt-1">
+                                @if(!empty($outItem['tautan']))
+                                    <a href="{{ $outItem['tautan'] }}" target="_blank" class="inline-flex items-center gap-1 text-blue-700 hover:underline font-semibold">
+                                        <span>Buka Tautan</span>
+                                    </a>
+                                @endif
+                                @if(!empty($outItem['file_bukti']))
+                                    <a href="{{ asset('storage/' . $outItem['file_bukti']) }}" target="_blank" class="inline-flex items-center gap-1 text-[#0B2A59] hover:underline font-bold">
+                                        <span>Unduh Bukti Luaran</span>
+                                    </a>
+                                @endif
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
+
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                @php $luaran = $finalReport->capaian_luaran; @endphp
 
                 @if(!empty($luaran['jurnal']['nama_jurnal']) || !empty($luaran['jurnal']['doi_url']))
                     <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">

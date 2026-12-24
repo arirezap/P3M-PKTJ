@@ -391,7 +391,7 @@ Semua perintah dijalankan dari root proyek (`c:\laragon\www\p3m`) di PowerShell.
 ### D1. Pemeriksaan Wajib
 
 ```powershell
-php artisan test                                      # Seluruh test harus lulus (199 test)
+php artisan test                                      # Seluruh test harus lulus (383+ test)
 npm run build                                         # Build aset Vite harus sukses
 npx impeccable detect --no-advisory resources/views/  # Pemeriksaan anti-slop visual Impeccable (wajib 0 temuan)
 composer audit                                        # Celah keamanan dependensi PHP

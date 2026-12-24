@@ -14,61 +14,22 @@ use Illuminate\View\View;
 class ProposalProgressController extends Controller
 {
     /**
-     * Tampilkan daftar usulan proposal dan pemantauan progres 5 tahap.
+     * Alihkan rute daftar progres proposal lama secara aman ke halaman terpadu Usulan & Kegiatan Saya.
      */
-    public function index(Request $request): View
+    public function index(Request $request): RedirectResponse
     {
-        $user = Auth::user();
-        $tab = $request->query('tab', 'semua');
+        $tab = (string) $request->query('tab', 'semua');
 
-        // Query dasar usulan milik pengusul
-        $baseQuery = Proposal::where('user_id', $user->id);
-
-        // Hitung statistik untuk masing-masing dari 5 tahapan progres
-        $tabCounts = [
-            'semua' => (clone $baseQuery)->count(),
-            'terkirim' => (clone $baseQuery)->whereIn('status', ['draft', 'diajukan', 'verifikasi_administrasi'])->count(),
-            'proses_review' => (clone $baseQuery)->where('status', 'sedang_direview')->count(),
-            'revisi' => (clone $baseQuery)->where('status', 'revisi')->count(),
-            'diterima_ditolak' => (clone $baseQuery)->whereIn('status', ['diterima', 'ditolak'])->count(),
-            'selesai' => (clone $baseQuery)->whereIn('status', ['pelaksanaan', 'laporan_akhir', 'archive'])->count(),
-        ];
-
-        // Terapkan filter tab aktif
-        $proposalsQuery = (clone $baseQuery)->with(['prodi', 'reviews.reviewer'])->latest();
-
-        match ($tab) {
-            'terkirim' => $proposalsQuery->whereIn('status', ['draft', 'diajukan', 'verifikasi_administrasi']),
-            'proses_review' => $proposalsQuery->where('status', 'sedang_direview'),
-            'revisi' => $proposalsQuery->where('status', 'revisi'),
-            'diterima_ditolak' => $proposalsQuery->whereIn('status', ['diterima', 'ditolak']),
-            'selesai' => $proposalsQuery->whereIn('status', ['pelaksanaan', 'laporan_akhir', 'archive']),
-            default => null,
+        $fase = match ($tab) {
+            'revisi' => 'revisi',
+            'selesai' => 'selesai',
+            default => 'proposal',
         };
 
-        $proposals = $proposalsQuery->paginate(10)->withQueryString();
-
-        // Pemenuhan peran ganda: Periksa apakah dosen juga terdaftar sebagai reviewer
-        $isReviewer = $user->isReviewer();
-        $pendingReviewCount = 0;
-        $totalReviewCount = 0;
-
-        if ($isReviewer) {
-            $pendingReviewCount = ProposalReview::where('reviewer_id', $user->id)
-                ->where('status_review', 'menunggu')
-                ->count();
-            $totalReviewCount = ProposalReview::where('reviewer_id', $user->id)->count();
-        }
-
-        return view('dosen.proposals.progress.index', compact(
-            'proposals',
-            'tab',
-            'tabCounts',
-            'isReviewer',
-            'pendingReviewCount',
-            'totalReviewCount',
-            'user'
-        ));
+        return redirect()->route('dosen.activities.index', array_filter([
+            'fase' => $fase,
+            'search' => $request->query('search'),
+        ]));
     }
 
     /**
@@ -142,8 +103,11 @@ class ProposalProgressController extends Controller
         $proposal->update([
             'file_revisi' => $filePath,
             'status' => 'sedang_direview',
+            'batas_waktu_revisi' => null,
             'catatan_admin' => $proposal->catatan_admin ? ($proposal->catatan_admin.$catatanTambahan) : $catatanTambahan,
         ]);
+
+        $proposal->reopenStageReviewsForRevision(ProposalReview::STAGE_PROPOSAL);
 
         return redirect()->route('dosen.proposals.progress.show', $proposal)->with('success', 'Naskah perbaikan proposal berhasil diunggah. Usulan kini telah kembali masuk ke Tahap 2 (Proses Review) untuk dinilai oleh tim penilai.');
     }

@@ -121,14 +121,14 @@ class DosenMonevProgressTest extends TestCase
     public function test_dosen_sees_review_monev_menu_and_three_stages_on_progres_monev(): void
     {
         $response = $this->actingAs($this->dosen)
+            ->followingRedirects()
             ->get(route('dosen.monev.progress'));
 
         $response->assertStatus(200);
-        $response->assertSee('Review Monev');
-        $response->assertSee('1. Progres Monev');
-        $response->assertSee('1.) Terkirim');
-        $response->assertSee('2.) Proses Penilaian');
-        $response->assertSee('3.) Selesai');
+        $response->assertSee('Usulan &amp; Kegiatan Saya', false);
+        $response->assertSee('1. Terkirim');
+        $response->assertSee('2. Proses Penilaian');
+        $response->assertSee('3. Selesai');
         $response->assertDontSee('2. Revisi Monev');
     }
 
@@ -161,11 +161,17 @@ class DosenMonevProgressTest extends TestCase
         $this->createMonev($draftProposal, 'draft', ['tanggal_monev' => null]);
 
         $indexResponse = $this->actingAs($this->dosen)
+            ->followingRedirects()
             ->get(route('dosen.monev.progress'));
 
         $indexResponse->assertStatus(200);
         $indexResponse->assertSee('Terdapat 1 Laporan Monev Berstatus Draf');
-        $indexResponse->assertDontSee('Usulan Draf Monev Belum Terkirim');
+
+        $submittedResponse = $this->actingAs($this->dosen)
+            ->followingRedirects()
+            ->get(route('dosen.monev.progress', ['tahap' => 'terkirim']));
+        $submittedResponse->assertStatus(200);
+        $submittedResponse->assertDontSee('Usulan Draf Monev Belum Terkirim');
 
         $detailResponse = $this->actingAs($this->dosen)
             ->get(route('dosen.monev.progress.show', $draftProposal));
@@ -184,7 +190,7 @@ class DosenMonevProgressTest extends TestCase
         $adminIndex->assertStatus(200);
         $adminIndex->assertSee('Prof. Dr. Slamet Riyadi, M.T.');
         $adminIndex->assertSee('Optimasi Sistem Pengereman Darurat Berbasis Sensor Radar');
-        $adminIndex->assertSee('1. Terkirim');
+        $adminIndex->assertSee('1.) Terkirim');
 
         // Admin menugaskan dosen PKTJ berperan ganda sebagai penilai
         $assignResponse = $this->actingAs($this->admin)
@@ -233,6 +239,10 @@ class DosenMonevProgressTest extends TestCase
             ->assertRedirect(route('reviewer.dashboard'));
 
         $this->actingAs($this->dualRoleReviewer)
+            ->post(route('reviewer.reviews.agree', $review), ['persetujuan_komitmen' => '1'])
+            ->assertRedirect();
+
+        $this->actingAs($this->dualRoleReviewer)
             ->put(route('reviewer.reviews.monev.update', $review), [
                 'monev_1' => 6,
                 'monev_2' => 6,
@@ -251,6 +261,7 @@ class DosenMonevProgressTest extends TestCase
 
         // Nilai & catatan sementara TIDAK boleh muncul di halaman peneliti sebelum Selesai
         $stage2Index = $this->actingAs($this->dosen)
+            ->followingRedirects()
             ->get(route('dosen.monev.progress'));
         $stage2Index->assertStatus(200);
         $stage2Index->assertDontSee('CATATAN_DRAF_BELUM_FINAL_RAHASIA');
@@ -286,14 +297,26 @@ class DosenMonevProgressTest extends TestCase
             ])
             ->assertRedirect(route('reviewer.reviews.show', $review));
 
+        $this->assertEquals('menunggu_keputusan', $monev->fresh()->status_monev);
+        $this->assertEquals(6.25, (float) $monev->fresh()->total_skor_monev);
+
+        // 5. Admin menetapkan keputusan akhir Monev -> Tahap 3.) Selesai
+        $this->actingAs($this->admin)
+            ->post(route('admin.penelitian.decide', $this->proposal), [
+                'tahap' => 'monev',
+                'keputusan' => 'diterima',
+            ])
+            ->assertRedirect();
+
         $this->assertEquals('dinilai', $monev->fresh()->status_monev);
         $this->assertEquals(6.25, (float) $monev->fresh()->total_skor_monev);
 
         // Nilai & catatan kini muncul lengkap pada Tahap 3.) Selesai di portal Peneliti
         $stage3Index = $this->actingAs($this->dosen)
+            ->followingRedirects()
             ->get(route('dosen.monev.progress', ['tahap' => 'selesai']));
         $stage3Index->assertStatus(200);
-        $stage3Index->assertSee('3.) Selesai');
+        $stage3Index->assertSee('3. Selesai');
         $stage3Index->assertSee('6.25');
         $stage3Index->assertSee('CATATAN_FINAL_MONEV_TERBIT_UNTUK_PENGUSUL');
 
@@ -320,12 +343,13 @@ class DosenMonevProgressTest extends TestCase
             'status_review' => 'menunggu',
         ]);
 
-        // Penilai PKTJ yang juga merupakan peneliti melihat kartu peran ganda pada halaman 1. Progres Monev
+        // Penilai PKTJ yang juga merupakan peneliti melihat kartu peran ganda pada halaman Usulan & Kegiatan Saya
         $dualRes = $this->actingAs($this->dualRoleReviewer)
+            ->followingRedirects()
             ->get(route('dosen.monev.progress'));
         $dualRes->assertStatus(200);
         $dualRes->assertSee('Peran Ganda Dosen PKTJ');
-        $dualRes->assertSee('1 laporan Monev menunggu penilaian');
+        $dualRes->assertSee('penugasan penelaahan yang menunggu konfirmasi atau penilaian');
         $dualRes->assertSee('Buka Portal Reviewer');
 
         // Pengabdian PkM + Pencarian + Filter tahap untuk dosen pengusul biasa
@@ -345,6 +369,7 @@ class DosenMonevProgressTest extends TestCase
         $this->createMonev($pkmProposal, 'terkirim');
 
         $filterRes = $this->actingAs($this->dosen)
+            ->followingRedirects()
             ->get(route('dosen.monev.progress', ['tahap' => 'terkirim', 'jenis' => 'pengabdian', 'search' => 'Emisi']));
         $filterRes->assertStatus(200);
         $filterRes->assertSee('Pelatihan Uji Emisi Kendaraan Angkutan Umum');
@@ -355,6 +380,6 @@ class DosenMonevProgressTest extends TestCase
             ->get(route('admin.pengabdian.index', ['tab' => 'sedang_ditugaskan']));
         $adminPkmRes->assertStatus(200);
         $adminPkmRes->assertSee('Pelatihan Uji Emisi Kendaraan Angkutan Umum');
-        $adminPkmRes->assertSee('1. Terkirim');
+        $adminPkmRes->assertSee('1.) Terkirim');
     }
 }

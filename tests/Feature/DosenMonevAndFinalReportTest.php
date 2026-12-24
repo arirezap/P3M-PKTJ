@@ -148,7 +148,7 @@ class DosenMonevAndFinalReportTest extends TestCase
         $response = $this->actingAs($this->dosen)
             ->post(route('dosen.proposals.monev.store', $this->proposal), $payload);
 
-        $response->assertRedirect(route('dosen.proposals.monev.show', $this->proposal));
+        $response->assertRedirect(route('dosen.proposals.show', ['proposal' => $this->proposal, 'tab' => 'monev']));
         $response->assertSessionHas('success');
 
         $this->assertDatabaseHas('proposal_monevs', [
@@ -202,7 +202,7 @@ class DosenMonevAndFinalReportTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('Penyampaian Laporan Akhir Kegiatan');
-        $response->assertSee('Realisasi Serapan Anggaran Biaya (100%)');
+        $response->assertSee('3. Realisasi Anggaran 100% (Perbandingan RAB Awal)');
     }
 
     public function test_other_dosen_cannot_access_final_report_form(): void
@@ -259,7 +259,7 @@ class DosenMonevAndFinalReportTest extends TestCase
         $response = $this->actingAs($this->dosen)
             ->post(route('dosen.proposals.final-report.store', $this->proposal), $payload);
 
-        $response->assertRedirect(route('dosen.proposals.final-report.show', $this->proposal));
+        $response->assertRedirect(route('dosen.proposals.show', ['proposal' => $this->proposal, 'tab' => 'laporan']));
         $response->assertSessionHas('success');
 
         $this->assertDatabaseHas('proposal_final_reports', [

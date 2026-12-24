@@ -1,155 +1,152 @@
-﻿# Daftar Tugas & Rencana Eksekusi Proyek P3M PKTJ
+# Daftar Tugas Penataan Ulang & Penyelarasan Aplikasi Website dan SIM P3M PKTJ
 
-Dokumen ini adalah lembar kontrol (*task tracker*) pengembangan portal dan Sistem Informasi Manajemen Riset & Pengabdian kepada Masyarakat (SIM P3M) Politeknik Keselamatan Transportasi Jalan (PKTJ) Tegal.
-
----
-
-## Ketentuan Kunci & Standar Baku (Wajib Dipedomani)
-1. **Master Program Studi PKTJ Tegal (Hanya 3 Prodi)**:
-   - **D4 RSTJ**: Rekayasa Sistem Transportasi Jalan
-   - **D4 TRO**: Teknologi Rekayasa Otomotif
-   - **D3 TO**: Teknologi Otomotif
-2. **Sistem Spasial Grid 4px**: Seluruh margin, padding, gap, tinggi elemen, dan line-height wajib kelipatan 4px ($n \times 4\text{px}$).
-3. **Mandat Bebas Emoji (Zero-Emoji Policy)**: Dilarang keras menggunakan emoji di manapun pada antarmuka maupun dokumen proyek. Semua ikon wajib berformat SVG minimalis dan terukur.
-4. **Bahasa Lugas & Bebas Jargon IT Rumit**: Gunakan istilah akademik formal (Pengajuan Usulan, Unduh Berkas, Rincian Anggaran, Lembar Penilaian).
-5. **Larangan Kebocoran Catatan Teknis (Zero Dev-Notes Leakage)**: Dilarang keras memunculkan teks/label internal pengembang pada UI publik.
-6. **Peran Pengguna (3 Role)**:
-   - **Admin P3M**: Kelola CMS konten publik, buka/tutup periode usulan, verifikasi berkas, tetapkan reviewer, dan keputusan pemenang hibah.
-   - **Dosen / Peneliti**: Buat & kirim usulan proposal (Penelitian/Pengabdian), susun Rincian Anggaran Biaya (RAB), pantau status usulan, dan unggah revisi.
-   - **Reviewer**: Akses usulan yang ditugaskan, beri nilai kriteria rubrik, catatan evaluasi, dan rekomendasi hasil.
+**Dokumen Acuan Utama:** `kebutuhan aplikasi.md` (hasil audit sinkronisasi 20 halaman `Kebutuhan Website P3M rev.pdf`)  
+**Metode Pengerjaan:** Penataan ulang bertahap di tempat (*in-place evolution*) — dikerjakan **1 tugas per 1 tugas**, setiap tugas diakhiri pengujian otomatis lulus 100% sebelum lanjut ke tugas berikutnya.
 
 ---
 
-## Progres & Checklist Tahapan Pengerjaan
+## Ketentuan Baku (Wajib Dipatuhi di Setiap Tugas)
 
-### Tahap 1: Sinkronisasi Tampilan Publik & Basis Data Master
-- [x] Perbaikan layout navbar responsif anti-patah & anti-menabrak.
-- [x] Penerapan transisi animasi native halus pada landing page.
-- [x] Pembersihan teks teknis internal pengembang pada footer.
-- [x] Standardisasi Top Menu & Master Layout Publik (`layouts/public.blade.php`, `<x-public-navbar>`, `<x-public-footer>`):
-  - [x] Pencatatan bab baku di `design.md` (Mandat Konsistensi Desain Global & Clean Code).
-  - [x] Penghapusan duplikasi kode `<header>` dan `<footer>` di 8 berkas view publik (`welcome`, `profil/*`, `riset/*`).
-  - [x] Penyelarasan susunan 7 menu baku secara identik di Beranda dan seluruh sub-halaman.
-  - [x] Indikator visual otomatis (*Active State*): garis bawah kuning emas pada menu induk dan latar biru muda pada sub-menu yang sedang aktif.
-  - [x] Drawer navigasi mobile yang seragam dan stabil di seluruh halaman.
-- [x] Perbaikan data Program Studi di tampilan portal menjadi **D4 RSTJ, D4 TRO, D3 TO**.
-- [x] Pembuatan berkas migration database:
-  - [x] Tabel `prodis` (id, kode_prodi, nama_prodi, jenjang).
-  - [x] Pembaruan tabel `users` (tambah kolom: `role` [admin/dosen/reviewer], `nidn_nip`, `prodi_id`, `no_telp`, `avatar`, `status_aktif`).
-  - [x] Tabel `posts` (berita kegiatan, agenda, pengumuman call for proposals, status terbit).
-  - [x] Tabel `documents` (Renstra, Roadmap, SOP Penelitian, SOP Pengabdian, Panduan SIM).
-  - [x] Tabel `researches` & `community_services` (rekap data riset & PkM terfilter prodi/tahun).
-  - [x] Tabel `proposals` (judul, tipe [penelitian/pengabdian], skema, prodi_id, ketua_id, dana, status).
-  - [x] Tabel `proposal_members` (anggota tim dosen dan taruna/mahasiswa).
-  - [x] Tabel `proposal_budgets` (item rincian anggaran biaya / RAB).
-  - [x] Tabel `proposal_reviews` (penugasan reviewer, nilai rubrik, catatan rekomendasi).
-  - [x] Tabel `outputs` (Publikasi Jurnal, HKI Paten/Hak Cipta, Inovasi Produk/Jasa).
-- [x] Pembuatan Seeder data master:
-  - [x] Seeder 3 Program Studi: D4 RSTJ, D4 TRO, D3 TO.
-  - [x] Seeder akun uji coba awal:
-    - Akun Admin: `admin@pktj.ac.id` / password: `password`
-    - Akun Dosen: `dosen@pktj.ac.id` / password: `password`
-    - Akun Reviewer: `reviewer@pktj.ac.id` / password: `password`
-  - [x] Seeder data awal riset, dokumen SOP, dan berita.
+1. **Hanya 3 Program Studi PKTJ:** `D4 RSTJ` (Rekayasa Sistem Transportasi Jalan), `D4 TRO` (Teknologi Rekayasa Otomotif), dan `D3 TO` (Teknologi Otomotif).
+2. **Responsif Multi-Perangkat & Grid 4 px:** Rapi pada ponsel, tablet, laptop, dan komputer kerja; tanpa gulir horizontal tak disengaja; area sentuh minimal 44x44 px; seluruh ukuran spasial kelipatan 4 px.
+3. **Bebas Emoji & Bahasa Akademik Lugas:** Dilarang menggunakan emoji (gunakan ikon SVG minimalis kelipatan 4 px), patuhi seluruh larangan kata pada `AGENTS.md`, dan hindari jargon teknis komputer yang membingungkan dosen pada teks antarmuka.
+4. **Pengaman Migrasi & Transisi:** Perubahan basis data bersifat menambah (*additive*) terlebih dahulu dan rute lama dialihkan aman selama transisi agar tidak merusak fitur yang sudah berjalan.
+5. **Verifikasi Wajib Tiap Tugas Selesai:** Jalankan `php artisan test`, `npm run build` (bila ada perubahan tampilan), `vendor\bin\pint --test` pada berkas PHP yang disentuh, perbarui tanda `[x]` pada berkas ini, dan jalankan `python -m graphify update .`.
 
 ---
 
-### Tahap 2: Autentikasi Multi-Role & Halaman Login SIM P3M
-- [x] Pembuatan rute dan controller autentikasi (`LoginController`, `LogoutController`).
-- [x] Pembuatan tampilan halaman login SIM P3M (`resources/views/auth/login.blade.php`):
-  - [x] Desain elegan bernuansa wibawa Kementerian Perhubungan (Biru Deep `#0B2A59` & Kuning Emas).
-  - [x] Responsif di smartphone, tablet, laptop, dan desktop.
-  - [x] Formulir login (Email/NIDN, Kata Sandi, Ingat Saya).
-  - [x] Umpan balik validasi kesalahan yang ramah dan jelas.
-- [x] Sistem Middleware & Pengalihan Hak Akses (*Role-Based Redirect*):
-  - [x] Login sebagai **Admin** -> dialihkan ke Dashboard CMS (`/admin/dashboard`).
-  - [x] Login sebagai **Dosen** -> dialihkan ke Portal Usulan Riset (`/dosen/dashboard`).
-  - [x] Login sebagai **Reviewer** -> dialihkan ke Portal Penilaian (`/reviewer/dashboard`).
+## Ringkasan Fondasi yang Sudah Terbangun & Dipertahankan
+
+- [x] Otentikasi 1 pintu (`/login`) dan pengalih peran instan (`RoleSwitchController`) untuk akun multi-peran.
+- [x] Basis data & 17 model inti (`Proposal`, `ProposalMember`, `ProposalBudget`, `ProposalMonev`, `ProposalFinalReport`, `ProposalReview`, `User`, `Prodi`, dll.) beserta 329 pengujian otomatis awal.
+- [x] Panel CMS Admin untuk konten Portal Publik (Berita, Dokumen, Riset, Luaran, Kerjasama, Pengabdian, Visi Misi, Renstra, Roadmap, Struktur Organisasi, Pengaturan Header & Footer).
+- [x] Standar skala penilaian baku `1, 2, 3, 5, 6, 7` (tanpa skor 4) dan rubrik berbobot dasar.
 
 ---
 
-### Tahap 3: Panel CMS Pengelolaan Konten Publik (Admin P3M)
-- [x] Tata letak master panel admin (*Admin Layout*) dengan navigasi sidebar responsif.
-- [x] Pemasangan Rich Text Editor **TinyMCE Self-Hosted** (100% Free, tanpa API Key Cloud).
-- [x] Modul CMS Berita & Pengumuman (Tambah, edit, hapus, upload gambar sampul).
-- [x] Modul CMS Dokumen Unduhan (Unggah Renstra, Roadmap, SOP Penelitian & Pengabdian).
-- [x] Modul CMS Rekap Riset & PkM (Kelola data yang tampil pada grafik dan tabel portal publik per 3 Program Studi).
-- [x] Fitur Import Data Riset/PkM (Format CSV sederhana untuk input data tahunan massal).
-- [x] Modul Manajemen Usulan Proposal & Penugasan Reviewer (Verifikasi berkas & assign reviewer).
-- [x] Modul Manajemen Akun Pengguna (Kelola akun Dosen & Reviewer per 3 Program Studi).
+## Daftar Tugas Eksekusi (Kerjakan 1 per 1)
+
+### Fase 1 — Fondasi Data, Aturan Bisnis, & Sinkronisasi Portal Publik
+
+- [x] **Tugas 1.1 — Penyelarasan Skema, Sumber Dana, Tahun Anggaran, & RAB Otomatis**
+  - Lengkapi pilihan `Skema / Sumber Dana` (beserta aturan luaran wajib & kewajiban mitra) dan pastikan `Tahun Anggaran` selalu tercatat secara dinamis sejak `Identitas Usulan`.
+  - Hitung otomatis `total_anggaran` (`Usulan Biaya`) di server dari penjumlahan rincian RAB (`volume x harga_satuan`), dengan cadangan estimasi manual hanya saat draf belum memiliki item RAB.
+  - Seragamkan 6 kategori belanja RAB pada `ProposalBudget` (`Honorarium`, `Bahan Habis Pakai`, `Biaya Perjalanan`, `Biaya Sewa / Peralatan`, `Publikasi / HKI`, dan `Operasional & Lainnya`) pada formulir, modal, dan ringkasan.
+  - *Target Selesai:* Validasi, kalkulasi otomatis, dan uji fitur terkait lulus 100% (`335 passed`, `2034 assertions`).
+
+- [x] **Tugas 1.2 — Proteksi Konflik Kepentingan, Penugasan Bertahap, & Fitur Tolak Penugasan Penilai**
+  - Tambah kolom opsional pada `proposal_reviews` (`tahap_review` [`proposal`, `monev`, `laporan_akhir`], `alasan_penolakan`, `ditolak_review_at`).
+  - Cegah Admin menugaskan dosen sebagai Penilai pada usulan yang ia ketuai atau ikuti sebagai anggota tim (`proposal_members`).
+  - Tambah aksi **`Tolak Penugasan` (wajib isi alasan)** di sisi Penilai agar usulan otomatis kembali ke antrean `Belum Ditugaskan` dan alasan tercatat di sisi Admin.
+  - *Target Selesai:* Penugasan berkonflik ditolak sistem, alur penolakan penugasan tercatat rapi, dan uji fitur lulus 100% (`342 passed`, `2114 assertions`).
+
+- [x] **Tugas 1.3 — Sinkronisasi Otomatis Arsip SIM -> Portal Publik (Penelitian & Pengabdian)**
+  - Perbaiki pengambilan nominal dana pada `Proposal::syncWithCommunityService()` agar memakai realisasi anggaran Laporan Akhir (`total_realisasi_anggaran` bila > 0) dengan cadangan `total_anggaran` RAB (bukan kolom usang).
+  - Tambahkan `Proposal::syncWithResearch()`, `Proposal::syncWithResearchOutputs()`, dan `Proposal::syncToPublicPortal()` yang otomatis dijalankan saat Admin mengarsipkan/memulihkan/menetapkan status kegiatan maupun saat Penilai menerima Laporan Akhir (setara untuk Penelitian & Pengabdian).
+  - *Target Selesai:* Kegiatan Penelitian maupun Pengabdian yang disinkronkan otomatis memperbarui grafik, daftar kegiatan, dan luaran di Portal Publik tanpa duplikasi; terverifikasi lewat uji fitur (`346 passed`, `2168 assertions`).
 
 ---
 
-### Tahap 4: Portal Pengajuan Usulan & Rencana Anggaran Biaya (Dosen)
-- [x] Dashboard Dosen (Ringkasan usulan aktif, status penerimaan, notifikasi revisi).
-- [x] Formulir Pendaftaran Usulan Baru:
-  - [x] Pemilihan Kategori (Penelitian Keselamatan Transportasi / Pengabdian Vokasi).
-  - [x] Data Usulan (Judul, Abstrak, Skema Hibah, Tahun Anggaran, Target Luaran).
-  - [x] Tim Pengusul (Pencarian Dosen Anggota & Kolaborasi Mahasiswa).
-  - [x] Penyusunan Rincian Anggaran Biaya (RAB dinamis: belanja bahan, sewa alat, perjalanan, publikasi).
-  - [x] Unggah Berkas Proposal (Format PDF terstandar).
-- [x] Pemantauan Status Usulan (*Real-Time Tracker*):
-  - [x] Tahapan: *Draf -> Diajukan -> Seleksi Administrasi -> Sedang Dinilai -> Revisi -> Diterima / Belum Lolos*.
-  - [x] Halaman catatan reviewer dan formulir pengunggahan berkas revisi.
+### Fase 2 — Penataan Ulang UI/UX Peran Peneliti (Ruang Kerja 3 Fase)
+
+- [x] **Tugas 2.1 — Penyederhanaan Sidebar Peneliti (3 Menu) & Daftar `Usulan & Kegiatan Saya`**
+  - Ringkas sidebar Peneliti (`layouts/dashboard.blade.php`) menjadi **3 menu utama**: `Beranda`, `Usulan & Kegiatan Saya` (daftar terpadu dengan filter `Semua / Penelitian / Pengabdian`, fase, tahun, pencarian), dan `Panduan & Templat` (`/dosen/panduan`).
+  - Arahkan rute lama (`review-proposal/progres`, `review-proposal/revisi`, `monev`, `review-monev/progres`, `laporan-kegiatan`) secara aman ke halaman terpadu agar tidak ada tautan mati.
+  - *Target Selesai:* Sidebar bersih 3 menu dengan lencana notifikasi akurat, responsif di seluruh perangkat, dan uji fitur lulus 100% (`350 passed`, `2220 assertions`).
+
+- [x] **Tugas 2.2 — Ruang Kerja 1 Kegiatan dengan 3 Tab Fase (`Proposal`, `Monev`, `Laporan Kegiatan`)**
+  - Tata ulang `dosen/proposals/show.blade.php` menjadi Ruang Kerja terpadu 3 tab fase (`1. Proposal`, `2. Monev`, `3. Laporan Kegiatan`).
+  - Terapkan urutan status baku tanpa nomor lompat (`1..4` Proposal, `1..3` Monev, `1..4` Laporan), tampilkan hitung mundur tenggat revisi, tombol **Unduh Berkas Catatan Revisi Penilai**, serta form unggah revisi langsung di dalam tab fase terkait.
+  - *Target Selesai:* Seluruh pemantauan progres, hasil nilai/catatan (sesuai aturan kunci selesai), dan unggah revisi berjalan mulus dari 1 ruang kerja (`356 passed`, `2263 assertions`).
+
+- [x] **Tugas 2.3 — Ringkas Formulir Proposal (`8` -> `5` Langkah) + Simpan Draf & Kotak Centang Konfirmasi**
+  - Padatkan formulir Proposal menjadi 5 langkah berurutan: (1) Identitas & Skema, (2) Anggota Tim *(ketua otomatis + pencarian dosen PKTJ auto-fill)*, (3) Berkas Proposal & Luaran Target, (4) RAB & Jadwal, (5) Mitra, Ringkasan & Kirim.
+  - Ganti pilihan radio `Setuju / Tidak Setuju` menjadi **kotak centang pernyataan pertanggungjawaban** + 2 tombol eksplisit: `Simpan Draf` (bebas blokir validasi ketat) dan `Kirim Proposal`.
+  - *Target Selesai:* Alur 5 langkah nyaman di ponsel hingga desktop, data draf tersimpan aman, uji fitur lulus (`360 passed`, `2272 assertions`).
+
+- [x] **Tugas 2.4 — Penyeragaman Formulir Monev (`3` -> `2` Langkah) untuk Penelitian & Pengabdian**
+  - Ringkas formulir Monev menjadi 2 langkah: (1) Verifikasi Identitas *(terisi otomatis dari Proposal)* + 7 Pertanyaan Pilihan Ganda terstandar + 7 Esai Kesesuaian + Unggah Bukti Luaran opsional, (2) Ringkasan & Kirim Monev.
+  - Samakan mekanisme Monev untuk Penelitian dan Pengabdian, serta ganti radio `Setuju / Tidak Setuju` dengan kotak centang + `Simpan Draf` / `Kirim Monev`.
+  - *Target Selesai:* Alur Monev Penelitian & Pengabdian 100% seragam dan tersambung ke Penilai; uji fitur lulus (`363 passed`, `2290 assertions`).
+
+- [x] **Tugas 2.5 — Ringkas Formulir Laporan Kegiatan (`6` -> `4` Langkah) dengan Pewarisan Data Proposal**
+  - Ringkas formulir Laporan Akhir menjadi 4 langkah: (1) Verifikasi Identitas *(+ Abstrak)* & Pemutakhiran Anggota, (2) Berkas Laporan Akhir & Bukti Luaran Terealisasi, (3) Realisasi Anggaran 100% *(dengan tampilan pembanding RAB awal)*, (4) Ringkasan & Kirim Laporan.
+  - Bersihkan seluruh label agar dinamis mengikuti jenis kegiatan (`Penelitian` / `Pengabdian`), gunakan kotak centang + `Simpan Draf` / `Kirim Laporan`.
+  - *Target Selesai:* Data Proposal otomatis terwarisi, realisasi terbanding jelas dengan RAB awal, uji fitur lulus (`366 passed`, `2311 assertions`).
 
 ---
 
-### Tahap 5: Modul Penilaian Usulan (Reviewer)
-- [x] Dashboard Reviewer (Daftar usulan yang ditugaskan oleh Admin).
-- [x] Lembar Penilaian Online (Rubrik skor berstandar akademik PKTJ).
-- [x] Formulir Catatan Evaluasi & Penetapan Rekomendasi (*Diterima, Ditolak, Diterima dengan Revisi*).
+### Fase 3 — Penataan Ulang UI/UX Peran Penilai (*Split-View*)
+
+- [x] **Tugas 3.1 — Daftar Penugasan Terpadu & Modal Konfirmasi Kesediaan (`Setujui / Tolak`)**
+  - Tata ulang `reviewer/dashboard` menjadi `Daftar Penugasan` terpadu dengan filter Bidang (`Penelitian / Pengabdian`), Tahap (`Proposal / Monev / Laporan`), dan Status (`Menunggu Konfirmasi / Sedang Dinilai / Selesai`).
+  - Jadikan konfirmasi kesediaan berupa modal/kartu cepat langsung dari daftar dengan tombol `Setujui Penugasan` dan `Tolak Penugasan` *(wajib isi alasan)*.
+  - *Target Selesai:* Penilai tidak perlu memilih cabang menu ganda; konfirmasi dan penolakan bekerja lancar dan teruji (`370 passed`, `2341 assertions`).
+
+- [x] **Tugas 3.2 — Lembar Penilaian Layar Terbelah (*Split-View*) untuk Proposal, Monev, & Laporan**
+  - Ubah 3 layar penilaian (`Proposal`, `Monev`, `Laporan Akhir`) ke tata letak **Layar Terbelah** (desktop: kiri pratinjau PDF atau 14 jawaban Monev, kanan borang rubrik skor `1, 2, 3, 5, 6, 7` dengan hitung otomatis + `Komentar Penilai` wajib + unggah catatan revisi & rekomendasi tegas + kotak centang & tombol `Simpan Draf` / `Kirim Penilaian`).
+  - Lengkapi seluruh rubrik Pengabdian (Proposal 6 kriteria + Komentar, Monev 7 kriteria, Laporan 4 kriteria) dan bersihkan sisa teks salah salin-tempel.
+  - *Target Selesai:* Ketiga lembar penilaian seragam, responsif di seluruh perangkat, bebas rekomendasi bentrok, dan lolos uji fitur (`374 passed`, `2400 assertions`).
 
 ---
 
-### Tahap 6: Integrasi Data Dinamis ke Halaman Publik
-- [x] Menghubungkan Beranda publik dengan data dari basis data (Berita terbaru, pengumuman call for proposals).
-- [x] Mengaktifkan filter dinamis tabel riset publik berdasarkan 3 Prodi (D4 RSTJ, D4 TRO, D3 TO) dan Tahun.
-- [x] Menghubungkan tautan unduh dokumen SOP dan panduan ke berkas asli yang diunggah Admin.
-- [x] Pengujian menyeluruh responsivitas multi-device dan persiapan *deployment*.
+### Fase 4 — Konsolidasi Meja Kerja Admin & Perapian Portal Publik
+
+- [x] **Tugas 4.1 — Penyatuan Meja Kerja `Pengelolaan Usulan & Penugasan` Admin**
+  - Satukan pengalaman pengelolaan usulan Penelitian & Pengabdian ke 1 ruang kerja terpadu dengan pengalih bidang (`Semua / Penelitian / Pengabdian`), filter jenis berkas (`Proposal / Monev / Laporan`), dan 4 tab kerja (`Semua Masuk`, `Belum Ditugaskan`, `Sedang Ditugaskan`, `Arsip + Cetak Rekapitulasi`).
+  - Tampilkan usia antrean pada `Belum Ditugaskan`, tampilkan riwayat penolakan penilai bila ada, dan pensiunkan tampilan lama `AdminProposalController` yang tumpang tindih.
+  - *Target Selesai:* Admin mengelola seluruh usulan & penugasan bertahap dari 1 meja kerja bersih; uji fitur lulus (`377 passed`, `2423 assertions`).
+
+- [x] **Tugas 4.2 — Kelengkapan Profil Dosen pada Menu `Pengguna & Peran` Admin**
+  - Pastikan menu `Pengguna & Peran` menyediakan tambah/ubah profil dosen lengkap (NIDN, NIP/NIK, Jabatan Fungsional, Prodi `D4 RSTJ`/`D4 TRO`/`D3 TO`, status aktif) di samping tabel kotak centang multi-peran (`Admin`, `Penilai`, `Peneliti`).
+  - Pastikan data profil dosen terhubung konsisten ke `Profil Peneliti` Portal Publik dan pencarian `Anggota Internal` Peneliti.
+  - *Target Selesai:* Seluruh data personil dosen dikelola dari 1 pintu Admin dan teruji (`379 passed`, `2468 assertions`).
+
+- [x] **Tugas 4.3 — Perapian Navigasi Portal Publik, Simetri `Riset`/`Pengabdian`, & `Pusat Dokumen`**
+  - Rapikan bilah navigasi publik menjadi **5 menu utama** (`Beranda`, `Profil`, `Riset`, `Pengabdian`, `Pusat Dokumen`) + tautan `Jurnal` + tombol aksi **`Masuk SIM P3M`**.
+  - Samakan struktur sub-menu `Riset` dan `Pengabdian` (`Kegiatan & Statistik`, `Luaran` 3 tab + ringkasan dampak masyarakat untuk Pengabdian, `Kerjasama`).
+  - Gabungkan `Renstra`, `Roadmap`, `Panduan/Pedoman`, dan `SOP` ke halaman **Pusat Dokumen** bertab dengan pencarian dan pratinjau PDF di layar (pertahankan rute lama sebagai pengalihan ke tab terkait).
+  - *Target Selesai:* Portal publik ramping, simetris, bebas penomoran ganda, responsif, dan seluruh uji halaman publik lulus (`383 passed`, `2502 assertions`).
 
 ---
 
-### Tahap 7: Kebutuhan Website P3M PKTJ (Berdasarkan Dokumen Excel Pemangku Kepentingan)
-- [x] **Nomor 1: Homepage (Beranda Publik)**:
-  - [x] **Hero Banner & Video Profil Terintegrasi**: Video profil 16:9 disematkan langsung di kolom kanan Hero Banner atas (*above the fold*), langsung tampil dan dapat diputar seketika tanpa popup/kondisional tersembunyi.
-  - [x] **Tentang P3M PKTJ (Tata Letak Seimbang Anti-Gepeng)**: Perbaikan tata letak 2 kolom kokoh (`grid-cols-1 lg:grid-cols-2`), profil BPSDMP Kemenhub, mandat, 4 pilar layanan, 3 Program Studi (`D4 RSTJ`, `D4 TRO`, `D3 TO`), dan 3 kartu fasilitas/sarana riset lapangan.
-  - [x] **Panel CMS Pengaturan Beranda & Video Profil**: Modul di `/admin/settings/profile` untuk Admin mengelola URL YouTube (otomatis konversi berbagai format ke *privacy-enhanced embed* `youtube-nocookie.com`), judul, narasi, dan teks pengantar secara dinamis dengan fitur *Live Preview*.
-  - [x] **Berita Terkini**: Menampilkan diseminasi hasil riset dan berita kegiatan terkini, gambar sampul, ringkasan, dan jendela pembaca interaktif tanpa reload halaman.
-- [ ] **Nomor 2: Halaman Profil**:
-  - [x] **Rencana Strategis (Renstra)**: Halaman publik `/profil/rencana-strategis` memuat **Dokumen Rencana Strategis Penelitian 2026-2031** dan **Dokumen Rencana Strategis Pengabdian Kepada Masyarakat**, pilar 3 Program Studi (`D4 RSTJ`, `D4 TRO`, `D3 TO`), kartu aksi unduh berkas PDF terhitung, dan pratinjau dokumen interaktif, serta terintegrasi CMS Admin.
-  - [x] **Roadmap Penelitian**: Halaman publik `/profil/roadmap-penelitian` memuat **Dokumen Roadmap Penelitian Keselamatan Transportasi Terpadu**, visualisasi 3 fase riset (Fundamental, Inovasi Cerdas, Hilirisasi Industri), 3 klaster pohon kepakaran prodi terstandar (`D4 RSTJ`, `D4 TRO`, `D3 TO`), berkas PDF terhitung, reader modal interaktif, dan terkelola penuh via CMS Admin di `/admin/documents`.
-  - [x] **Visi, Misi & Tujuan**: Halaman publik `/profil/visi-misi` memuat pernyataan Visi kelembagaan hingga 2031, 5 butir misi institusi, 4 tujuan strategis & sasaran mutu, sinergi riset 3 Program Studi (`D4 RSTJ`, `D4 TRO`, `D3 TO`), dan panel CMS dinamis mandiri di `/admin/settings/visi-misi`.
-  - [x] **Profil Peneliti & Dosen**: Halaman publik `/profil/peneliti` memuat Direktori dosen dan peneliti aktif, filter 3 Program Studi (`D4 RSTJ`, `D4 TRO`, `D3 TO`), pencarian instan nama/NIDN/keahlian, kartu kepakaran, tautan profil akademik (SINTA ID, Scopus ID, Google Scholar), modal portofolio rekapitulasi riset terapan dan publikasi ilmiah luaran HKI, serta formulir penyuntingan profil peneliti terintegrasi CMS Admin di `/admin/users/{user}/edit`.
-  - [x] **Sumber Daya Manusia (Struktur Organisasi)**: Halaman publik `/profil/sdm` memuat bagan hierarki organisasi interaktif & unduh berkas gambar bagan visual, dasar hukum SK Direktur PKTJ, masa bakti kepengurusan, dan susunan personil berjenjang (Pengarah & Direktur PKTJ, Penanggung Jawab Akademik, Pimpinan P3M, Koordinator 3 Bidang Riset & Sentra HKI, Staf SIM P3M), serta terkelola penuh via panel CMS di `/admin/organization`.
-  - [ ] Sambutan Direktur Politeknik Keselamatan Transportasi Jalan (PKTJ).
-  - [ ] Profil P3M PKTJ (Tugas & Fungsi Kelembagaan).
-- [ ] **Nomor 3: Riset**:
-  - [x] **Kegiatan Penelitian**: Halaman publik `/riset/penelitian` (`route('riset.penelitian')`) memuat **Daftar kegiatan bidang penelitian beserta data pendukungnya berdasarkan sumber dana, tersusun per tahun**:
-    - Pembagian riset berdasarkan sumber pendanaan (Tab: Semua Sumber Dana, DIPA PKTJ / Kemenhub, Kemdiktisaintek / Nasional, Mitra Industri / Eksternal, Mandiri / Swadana).
-    - Visualisasi statistik grafik native SVG (Capaian riset dan alokasi dana per tahun) serta kartu persentase serapan 3 Program Studi (`D4 RSTJ`, `D4 TRO`, `D3 TO`).
-    - Tabel rekapitulasi riset tersusun kronologis per tahun anggaran descending dengan filter prodi, tahun, dan pencarian instan kata kunci.
-    - Data pendukung lengkap berupa modal detail (abstrak, skema, ketua & anggota, rincian dana) dan tombol unduh laporan akhir PDF (`route('riset.penelitian.unduh')`).
-  - [x] **Luaran Penelitian (Publikasi, HKI, Produk/Jasa)**: Halaman publik `/riset/luaran` (`route('riset.luaran')`) memuat:
-    - 3 Pilar Luaran Terpadu: 1. Publikasi Ilmiah (Jurnal SINTA/Scopus, Prosiding, Book Chapter), 2. Hak Kekayaan Intelektual (Paten, Hak Cipta Perangkat Lunak, Desain Industri), 3. Produk & Jasa Teknologi (Prototipe TKT 1-9, Alat Keselamatan Uji Lapang, Piranti Lunak, Dokumen Kebijakan).
-    - Pemenuhan 4 Kriteria Akreditasi & Audit Mutu:
-      1. Adopsi Lisensi Terbuka (Open License: CC BY, CC BY-SA, Open Access, Open Source Hardware/Software).
-      2. Penyelarasan Peta Jalan (Fase Roadmap Riset Keselamatan PKTJ & Deskripsi Kemanfaatan Nyata).
-      3. Kerjasama & Kemitraan Strategis (Mitra Industri, Instansi Transportasi, BPTD, Korlantas, Dishub, BUMN).
-      4. Realisasi Sumber Dana (DIPA PKTJ, Kemdiktisaintek, Mitra Industri, Swadana) dan nominal rupiah terealisasi.
-    - Data pendukung lengkap berupa unduhan berkas PDF bukti luaran (`route('riset.luaran.unduh')`) dan tautan eksternal (DOI, SINTA, DJKI).
-    - Filter multi-kriteria: 3 Pilar Tab, Filter 3 Program Studi (`D4 RSTJ`, `D4 TRO`, `D3 TO`), Filter Tahun Realisasi, Filter Lisensi Terbuka, dan Pencarian Judul/Inventor.
-    - Terkelola penuh via CMS Administrator di `/admin/outputs` (CRUD terintegrasi, unggah PDF, validasi berkas).
-  - [ ] Riset Unggulan Keselamatan Transportasi Jalan.
-  - [ ] Fasilitas Laboratorium Riset.
-  - [ ] Data Hasil Riset Dosen per 3 Program Studi.
-- [ ] **Nomor 4: Pengabdian kepada Masyarakat (PkM)**:
-  - [ ] Fasilitas & Sarana Pengabdian.
-  - [ ] Data Hasil Pengabdian Masyarakat & Binaan.
-- [ ] **Nomor 5: Layanan**:
-  - [ ] Layanan Sentra HKI & Paten.
-  - [ ] Layanan Publikasi Ilmiah SINTA.
-  - [ ] Layanan Penerbitan Buku & Prosiding.
-- [ ] **Nomor 6: Portal Rumah Jurnal (OJS PKTJ)**:
-  - [ ] Tautan dan etalase Indonesian Road Safety Journal (e-journal PKTJ).
-- [x] **Nomor 7: Login SIM P3M**:
-  - [x] Halaman login terintegrasi multi-role (Admin, Dosen, Reviewer).
+### Fase 5 — Pembersihan & Verifikasi Menyeluruh
+
+- [x] **Tugas 5.1 — Pembersihan Berkas Tampilan & Rute Usang**
+  - Hapus berkas view Blade, kontroler duplikat, dan kode tak terpakai setelah seluruh transisi fase 1–4 stabil.
+  - *Target Selesai:* Basis kode bersih tanpa file yatim maupun duplikasi logika (`383 passed`, `2502 assertions`).
+
+- [x] **Tugas 5.2 — Audit Akhir & Verifikasi Penuh**
+  - Jalankan verifikasi menyeluruh: `php artisan test` (lulus 100%), `npm run build`, `vendor\bin\pint --test`, pemindaian bebas emoji / kata terlarang / grid 4 px, pembaruan `audit.md`, dan `python -m graphify update .`.
+  - *Target Selesai:* Seluruh rangkaian pengujian dan standar mutu lulus bersih (`383 passed`, `2502 assertions`; laporan audit pada `docs/audit/2026-12-15-audit-akhir-fase-1-5.md`).
+
+---
+
+### Fase 6 — Penyelarasan Acuan Terbaru Kanit IT (`Flow Aplikasi SI P3M PKTJ.docx`)
+
+*Catatan cakupan: Fase 6 hanya mencakup peningkatan yang dapat dibangun langsung secara mandiri di dalam aplikasi. Integrasi dengan sistem/layanan luar tidak dicantumkan pada rencana ini.*
+
+- [x] **Tugas 6.1 — Antrean `Menunggu Keputusan` Admin & Pemisahan Rekomendasi Penilai**
+  - Pisahkan hasil penilaian Penilai dari keputusan final kegiatan: setelah Penilai mengirim skor dan rekomendasi, berkas masuk ke antrean `Menunggu Keputusan` di Meja Kerja Admin yang menampilkan rangkuman nilai serta rekomendasi seluruh Penilai (1 atau 2 penilai).
+  - Tambahkan penanda warna merah pada antrean `Sedang Ditugaskan` bila melewati batas waktu penilaian, serta aksi penetapan keputusan final Admin (`Diterima`, `Revisi` beserta batas waktu revisi, atau `Ditolak`) dengan tetap mempertahankan fitur `Tolak Penugasan` (wajib alasan) di sisi Penilai.
+  - *Target Selesai:* Pola 4 langkah seragam (*Pengiriman -> Penugasan -> Penilaian -> Keputusan Admin*) berjalan mulus pada Proposal, Monev, dan Laporan Akhir; seluruh uji fitur lulus 100% (`387 passed`, `2555 assertions`).
+
+- [x] **Tugas 6.2 — Pengaturan Skema, Plafon Dana, & Periode Hibah Dinamis oleh Admin**
+  - Sediakan menu pengelolaan `Skema & Periode` di Pengaturan Admin untuk menambah dan mengubah skema hibah (plafon anggaran, luaran wajib, syarat mitra) serta jadwal buka-tutup tahap `Proposal`, `Monev`, dan `Laporan Akhir`.
+  - Tampilkan pengumuman periode hibah yang sedang dibuka pada Beranda Dosen, aktifkan/kunci tombol pengajuan sesuai jadwal periode, dan tampilkan peringatan otomatis bila total RAB usulan melebihi plafon skema.
+  - *Target Selesai:* Skema dan jadwal periode dikelola penuh dari panel Admin dengan tetap menjaga kompatibilitas data usulan yang sudah ada; uji fitur lulus 100% (`392 passed`, `2595 assertions`).
+
+- [x] **Tugas 6.3 — Pemindahan Rekening Bank ke Profil Dosen & Halaman Pendukung Peran**
+  - Pindahkan pengelolaan data rekening bank dosen (`nama bank`, `nomor rekening`, `nama pemilik`) ke halaman `Profil Dosen` agar cukup diisi sekali dan tidak diulang pada setiap pengajuan proposal.
+  - Lengkapi tampilan pendukung sesuai acuan Kanit IT: tombol aksi cepat kontekstual pada kartu kegiatan Beranda Dosen, halaman `Publikasi Saya` untuk Dosen, menu/tampilan `Riwayat Review` untuk Penilai, serta halaman `Laporan & Statistik` khusus Admin.
+  - *Target Selesai:* Data rekening tersimpan terpusat di profil dosen, seluruh halaman pendukung peran terhubung konsisten dan responsif di semua perangkat; uji fitur lulus 100% (`397 passed`, `2630 assertions`).
+
+- [x] **Tugas 6.4 — Notifikasi Dalam Aplikasi & Pengingat Tenggat H-2 Otomatis**
+  - Bangun pusat pemberitahuan di dalam aplikasi untuk 7 kejadian utama: dokumen baru terkirim (Admin), penilai ditugaskan (Penilai), batas waktu penilaian tinggal 2 hari (Penilai), penilaian selesai (Admin), keputusan ditetapkan (Dosen), batas waktu revisi tinggal 2 hari (Dosen), dan periode Monev atau Laporan Akhir dibuka (Dosen dengan kegiatan aktif).
+  - Tambahkan tugas penjadwalan harian otomatis untuk menerbitkan pengingat H-2 tanpa duplikasi pemberitahuan.
+  - *Target Selesai:* Seluruh 7 pemicu pemberitahuan tampil akurat dengan penanda belum dibaca dan terverifikasi lewat uji otomatis (`401 passed`, `2658 assertions`).
+
+- [x] **Tugas 6.5 — Pengaturan Rubrik Penilaian Dinamis oleh Admin & Verifikasi Akhir Fase 6**
+  - Sediakan menu `Rubrik Penilaian` di Pengaturan Admin untuk mengelola kriteria dan bobot (wajib berjumlah 100%) per tahap (`Proposal`, `Monev`, `Laporan Akhir`) dan jenis kegiatan (`Penelitian`, `Pengabdian`), dengan data awal lengkap mengikuti rubrik Penelitian dan Pengabdian saat ini.
+  - Pastikan lembar penilaian layar terbelah membaca rubrik dinamis dengan aman tanpa mengubah riwayat skor penilaian yang sudah selesai, lalu jalankan verifikasi akhir penuh (`php artisan test`, `npm run build`, `vendor\bin\pint --test`, pemindaian grid 4 px / bebas emoji / kata terlarang, pembaruan laporan audit, dan `python -m graphify update .`).
+  - *Target Selesai:* Rubrik penilaian dapat dikelola mandiri oleh Admin dan seluruh rangkaian verifikasi akhir lulus bersih (`406 passed`, `2706 assertions`; laporan audit pada `docs/audit/2026-12-17-audit-akhir-fase-6.md`).

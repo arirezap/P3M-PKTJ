@@ -18,73 +18,24 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 class ProfileController extends Controller
 {
     /**
-     * Menampilkan halaman Profil > Rencana Strategis (Renstra Penelitian & Renstra Pengabdian).
+     * Mengalihkan rute lama Rencana Strategis ke Pusat Dokumen tab Renstra & Roadmap.
      */
-    public function rencanaStrategis(): View
+    public function rencanaStrategis(): RedirectResponse
     {
-        $settings = Setting::where('group', 'renstra')->pluck('value', 'key')->toArray();
-
-        $defaultSettings = [
-            'renstra_badge' => 'Arah Kebijakan Kelembagaan 2026 - 2031',
-            'renstra_title' => 'Rencana Strategis Penelitian & Pengabdian kepada Masyarakat',
-            'renstra_lead' => 'Dokumen Rencana Strategis Penelitian 2026-2031 dan Dokumen Rencana Strategis Pengabdian Kepada Masyarakat Politeknik Keselamatan Transportasi Jalan.',
-            'renstra_custom_html' => '',
-        ];
-
-        $mergedSettings = array_merge($defaultSettings, $settings);
-
-        // 1. Dokumen Rencana Strategis Penelitian 2026-2031
-        $renstraPenelitian = Document::where('kategori', 'renstra_penelitian')
-            ->orWhere(function ($q) {
-                $q->where('kategori', 'renstra')
-                    ->where('judul', 'like', '%penelitian%');
-            })
-            ->latest()
-            ->first();
-
-        // 2. Dokumen Rencana Strategis Pengabdian kepada Masyarakat
-        $renstraPengabdian = Document::where('kategori', 'renstra_pengabdian')
-            ->orWhere(function ($q) {
-                $q->where('kategori', 'renstra')
-                    ->where('judul', 'like', '%pengabdian%');
-            })
-            ->latest()
-            ->first();
-
-        return view('profil.rencana-strategis', [
-            'settings' => $mergedSettings,
-            'renstraPenelitian' => $renstraPenelitian,
-            'renstraPengabdian' => $renstraPengabdian,
+        return redirect()->route('pusat-dokumen.index', [
+            'tab' => 'renstra_roadmap',
+            'fokus' => 'renstra',
         ]);
     }
 
     /**
-     * Menampilkan halaman Profil > Roadmap Penelitian (Peta Jalan Riset Keselamatan PKTJ).
+     * Mengalihkan rute lama Roadmap Penelitian ke Pusat Dokumen tab Renstra & Roadmap.
      */
-    public function roadmapPenelitian(): View
+    public function roadmapPenelitian(): RedirectResponse
     {
-        $settings = Setting::where('group', 'roadmap')->pluck('value', 'key')->toArray();
-
-        $defaultSettings = [
-            'roadmap_badge' => 'Peta Jalan Riset Terapan PKTJ',
-            'roadmap_title' => 'Roadmap Penelitian',
-            'roadmap_lead' => 'Dokumen Roadmap Penelitian Politeknik Keselamatan Transportasi Jalan.',
-            'roadmap_custom_html' => '',
-        ];
-
-        $mergedSettings = array_merge($defaultSettings, $settings);
-
-        // Dokumen Utama Roadmap Penelitian
-        $roadmapDokumen = Document::where('kategori', 'roadmap')
-            ->orWhere(function ($q) {
-                $q->where('judul', 'like', '%roadmap%');
-            })
-            ->latest()
-            ->first();
-
-        return view('profil.roadmap-penelitian', [
-            'settings' => $mergedSettings,
-            'roadmapDokumen' => $roadmapDokumen,
+        return redirect()->route('pusat-dokumen.index', [
+            'tab' => 'renstra_roadmap',
+            'fokus' => 'roadmap',
         ]);
     }
 
@@ -207,6 +158,8 @@ class ProfileController extends Controller
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
                     ->orWhere('nidn_nip', 'like', "%{$search}%")
+                    ->orWhere('nip_nik', 'like', "%{$search}%")
+                    ->orWhere('jabatan_fungsional', 'like', "%{$search}%")
                     ->orWhere('keahlian', 'like', "%{$search}%");
             });
         }

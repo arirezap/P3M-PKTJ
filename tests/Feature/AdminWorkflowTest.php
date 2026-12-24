@@ -114,19 +114,19 @@ class AdminWorkflowTest extends TestCase
         $response = $this->actingAs($admin)->get(route('admin.penelitian.index'));
 
         $response->assertStatus(200);
-        $response->assertSee('Manajemen Usulan & Progres Kegiatan Penelitian', false);
-        $response->assertSee('Daftar Proposal dan Laporan Masuk');
+        $response->assertSee('Pengelolaan Usulan & Penugasan', false);
+        $response->assertSee('Semua Masuk');
         $response->assertSee('Belum Ditugaskan');
         $response->assertSee('Sedang Ditugaskan');
-        $response->assertSee('Arsip Selesai');
+        $response->assertSee('Arsip & Rekapitulasi', false);
         $response->assertSee('Program Studi');
         $response->assertSee('D4 RSTJ');
         $response->assertSee('D4 TRO');
         $response->assertSee('D3 TO');
 
-        // Memeriksa keberadaan bar visual Pipeline 7 Tahapan Siklus Penelitian
-        $response->assertSee('Pipeline Tahapan Siklus Penelitian');
-        $response->assertSee('1. Submission');
+        // Memeriksa keberadaan bar visual 7 Tahapan Siklus Kegiatan
+        $response->assertSee('Tahapan Siklus Kegiatan');
+        $response->assertSee('1. Usulan Masuk');
         $response->assertSee('2. Verifikasi');
         $response->assertSee('3. Penilaian');
         $response->assertSee('4. Revisi');
@@ -134,12 +134,12 @@ class AdminWorkflowTest extends TestCase
         $response->assertSee('6. Pelaksanaan');
         $response->assertSee('7. Arsip');
 
-        // Memeriksa pemenuhan Tiga Jenis File (Proposal Penelitian, Monev, Laporan Kegiatan)
+        // Memeriksa pemenuhan Tiga Jenis Berkas
         $response->assertSee('Tiga Jenis Berkas');
         $response->assertSee('1. Proposal');
         $response->assertSee('2. Monev');
         $response->assertSee('3. Laporan Kegiatan');
-        $response->assertSee('Kelengkapan Berkas');
+        $response->assertSee('Jenis Berkas');
     }
 
     public function test_admin_can_filter_penelitian_by_file_types(): void
@@ -200,19 +200,20 @@ class AdminWorkflowTest extends TestCase
         $response = $this->actingAs($admin)->get(route('admin.pengabdian.index'));
 
         $response->assertStatus(200);
-        $response->assertSee('Manajemen Usulan & Progres Pengabdian kepada Masyarakat (PkM)', false);
-        $response->assertSee('Daftar Proposal dan Laporan Masuk');
+        $response->assertSee('Pengelolaan Usulan & Penugasan', false);
+        $response->assertSee('Pengabdian kepada Masyarakat');
+        $response->assertSee('Semua Masuk');
         $response->assertSee('Belum Ditugaskan');
         $response->assertSee('Sedang Ditugaskan');
-        $response->assertSee('Arsip Selesai');
+        $response->assertSee('Arsip & Rekapitulasi', false);
         $response->assertSee('Program Studi');
         $response->assertSee('D4 RSTJ');
         $response->assertSee('D4 TRO');
         $response->assertSee('D3 TO');
 
-        // Memeriksa keberadaan bar visual Pipeline 7 Tahapan Siklus Pengabdian Masyarakat
-        $response->assertSee('Pipeline Tahapan Siklus Pengabdian Masyarakat');
-        $response->assertSee('1. Submission');
+        // Memeriksa keberadaan bar visual 7 Tahapan Siklus Kegiatan
+        $response->assertSee('Tahapan Siklus Kegiatan');
+        $response->assertSee('1. Usulan Masuk');
         $response->assertSee('2. Verifikasi');
         $response->assertSee('3. Penilaian');
         $response->assertSee('4. Revisi');
@@ -220,12 +221,12 @@ class AdminWorkflowTest extends TestCase
         $response->assertSee('6. Pelaksanaan');
         $response->assertSee('7. Arsip');
 
-        // Memeriksa pemenuhan Tiga Jenis File (Proposal Pengabdian, Monev, Laporan Kegiatan)
+        // Memeriksa pemenuhan Tiga Jenis Berkas
         $response->assertSee('Tiga Jenis Berkas');
         $response->assertSee('1. Proposal');
         $response->assertSee('2. Monev');
         $response->assertSee('3. Laporan Kegiatan');
-        $response->assertSee('Kelengkapan Berkas');
+        $response->assertSee('Jenis Berkas');
     }
 
     public function test_admin_can_filter_pengabdian_by_file_types(): void
@@ -266,12 +267,11 @@ class AdminWorkflowTest extends TestCase
     {
         $admin = User::where('role', 'admin')->first();
 
-        // 1. Tab Belum Ditugaskan (Sub Menu: Penugasan)
+        // 1. Tab Belum Ditugaskan
         $resBelum = $this->actingAs($admin)->get(route('admin.penelitian.index', ['tab' => 'belum_ditugaskan']));
         $resBelum->assertStatus(200);
         $resBelum->assertSee('Belum Ditugaskan');
-        $resBelum->assertSee('Penugasan');
-        $resBelum->assertSee('Antrean Usulan Belum Ditugaskan (Sub Menu Penugasan)');
+        $resBelum->assertSee('Antrean Usulan Belum Ditugaskan (Diurutkan dari Antrean Terlama)');
 
         // 2. Tab Sedang Ditugaskan
         $resSedang = $this->actingAs($admin)->get(route('admin.penelitian.index', ['tab' => 'sedang_ditugaskan']));
@@ -281,7 +281,7 @@ class AdminWorkflowTest extends TestCase
         // 3. Tab Arsip
         $resArsip = $this->actingAs($admin)->get(route('admin.penelitian.index', ['tab' => 'arsip']));
         $resArsip->assertStatus(200);
-        $resArsip->assertSee('Arsip Selesai');
+        $resArsip->assertSee('Arsip & Rekapitulasi', false);
 
         // 4. Pengabdian Tabs
         $resPkm = $this->actingAs($admin)->get(route('admin.pengabdian.index', ['tab' => 'belum_ditugaskan']));
@@ -296,13 +296,11 @@ class AdminWorkflowTest extends TestCase
         $response = $this->actingAs($admin)->get(route('admin.penelitian.index', ['tab' => 'belum_ditugaskan']));
 
         $response->assertStatus(200);
-        // Memeriksa dialog alur 2 langkah penugasan dan penunjukan berkas
         $response->assertSee('Pratinjau Usulan & Kesiapan Berkas', false);
-        $response->assertSee('Lakukan Penugasan Reviewer');
-        $response->assertSee('Penugasan Reviewer Usulan Penelitian');
-        $response->assertSee('Penunjukan Berkas ke Reviewer');
-        $response->assertSee('Batas Waktu Penilaian (Review Deadline)');
-        $response->assertSee('1. Proposal Penelitian');
+        $response->assertSee('Lakukan Penugasan Penilai');
+        $response->assertSee('Penugasan Penilai Usulan');
+        $response->assertSee('Batas Waktu Penilaian');
+        $response->assertSee('1. Proposal');
         $response->assertSee('2. Monev');
         $response->assertSee('3. Laporan Kegiatan');
     }
@@ -333,15 +331,14 @@ class AdminWorkflowTest extends TestCase
         $response = $this->actingAs($admin)->get(route('admin.pengabdian.index', ['tab' => 'belum_ditugaskan']));
 
         $response->assertStatus(200);
-        $response->assertSee('Antrean Usulan Belum Ditugaskan (Sub Menu Penugasan)');
+        $response->assertSee('Antrean Usulan Belum Ditugaskan (Diurutkan dari Antrean Terlama)');
         $response->assertSee('Pelatihan Keselamatan Pengemudi Angkutan Desa');
         $response->assertSee('Menunggu 4 hari di antrean');
-        $response->assertSee('Pratinjau Usulan & Kesiapan Berkas PkM', false);
-        $response->assertSee('Lakukan Penugasan Reviewer');
-        $response->assertSee('Penugasan Reviewer Usulan Pengabdian kepada Masyarakat');
-        $response->assertSee('Penunjukan Berkas ke Reviewer');
-        $response->assertSee('Batas Waktu Penilaian (Review Deadline)');
-        $response->assertSee('1. Proposal Pengabdian');
+        $response->assertSee('Pratinjau Usulan & Kesiapan Berkas', false);
+        $response->assertSee('Lakukan Penugasan Penilai');
+        $response->assertSee('Penugasan Penilai Usulan');
+        $response->assertSee('Batas Waktu Penilaian');
+        $response->assertSee('1. Proposal');
         $response->assertSee('2. Monev');
         $response->assertSee('3. Laporan Kegiatan');
     }
@@ -424,15 +421,14 @@ class AdminWorkflowTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('Sedang Ditugaskan');
-        $response->assertSee('Pemantauan Berkas');
         $response->assertSee('Riset Evaluasi Algoritma Lampu Lalu Lintas Cerdas Kota Tegal');
         $response->assertSee('Pantau Tahapan Berkas');
         $response->assertSee('Setuju Menilai');
         $response->assertSee('Sisa 7 hari');
-        $response->assertSee('Pemantauan Tahapan Berkas & Progres Reviewer', false);
-        $response->assertSee('1. Berkas Proposal Penelitian');
-        $response->assertSee('2. Berkas Monev (Laporan Kemajuan)');
-        $response->assertSee('3. Berkas Laporan Kegiatan (Laporan Akhir & SPJ)', false);
+        $response->assertSee('Pemantauan Tahapan Berkas & Progres Penilai', false);
+        $response->assertSee('1. Proposal');
+        $response->assertSee('2. Monev');
+        $response->assertSee('3. Laporan Kegiatan');
     }
 
     public function test_admin_can_view_pengabdian_sedang_ditugaskan_tab_with_file_stage_monitoring(): void
@@ -473,16 +469,14 @@ class AdminWorkflowTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('Sedang Ditugaskan');
-        $response->assertSee('Pemantauan Berkas');
-        $response->assertSee('Daftar Berkas PKM Sedang Ditugaskan (Pemantauan Berkas)');
         $response->assertSee('Pendampingan Standar Emisi dan Uji Kelayakan Kendaraan Bengkel Mitra');
         $response->assertSee('Pantau Tahapan Berkas');
-        $response->assertSee('Telah Setuju Menilai');
+        $response->assertSee('Setuju Menilai');
         $response->assertSee('Sisa 7 hari');
-        $response->assertSee('Pemantauan Tahapan Berkas & Progres Reviewer', false);
-        $response->assertSee('1. Berkas Proposal Pengabdian');
-        $response->assertSee('2. Berkas Monev (Laporan Kemajuan)');
-        $response->assertSee('3. Berkas Laporan Kegiatan (Laporan Akhir & SPJ)', false);
+        $response->assertSee('Pemantauan Tahapan Berkas & Progres Penilai', false);
+        $response->assertSee('1. Proposal');
+        $response->assertSee('2. Monev');
+        $response->assertSee('3. Laporan Kegiatan');
     }
 
     public function test_admin_can_update_status_and_archive_research_proposal(): void
@@ -648,16 +642,15 @@ class AdminWorkflowTest extends TestCase
         $response = $this->actingAs($admin)->get(route('admin.penelitian.index', ['tab' => 'arsip']));
 
         $response->assertStatus(200);
-        $response->assertSee('Arsip Selesai');
-        $response->assertSee('Berkas Tuntas');
-        $response->assertSee('Arsip Penelitian Selesai (Dokumentasi Permanen)');
+        $response->assertSee('Arsip & Rekapitulasi', false);
+        $response->assertSee('Arsip Kegiatan Selesai & Cetak Rekapitulasi', false);
         $response->assertSee('Riset Evaluasi Efektivitas Marka Kejut Jalan Tol Pejagan');
         $response->assertSee('Dokumentasi Tuntas Diarsipkan');
         $response->assertSee('Realisasi 100%');
         $response->assertSee('Dokumen Arsip Lengkap');
         $response->assertSee('Cetak Rekapitulasi');
-        $response->assertSee('Buka Kembali (Reopen)');
-        $response->assertSee('Dokumen Arsip Lengkap Penelitian Selesai');
+        $response->assertSee('Buka Kembali');
+        $response->assertSee('Dokumen Arsip Lengkap Kegiatan');
 
         // 2. Verifikasi pemulihan (restore / reopen) kembali ke status pelaksanaan
         $restoreResponse = $this->actingAs($admin)->post(route('admin.penelitian.restore', $proposal), [
@@ -706,16 +699,15 @@ class AdminWorkflowTest extends TestCase
         $response = $this->actingAs($admin)->get(route('admin.pengabdian.index', ['tab' => 'arsip']));
 
         $response->assertStatus(200);
-        $response->assertSee('Arsip Selesai');
-        $response->assertSee('Berkas Tuntas');
-        $response->assertSee('Dokumentasi Arsip Pengabdian kepada Masyarakat Selesai');
+        $response->assertSee('Arsip & Rekapitulasi', false);
+        $response->assertSee('Arsip Kegiatan Selesai & Cetak Rekapitulasi', false);
         $response->assertSee('Pelatihan Manajemen Bengkel Ramah Lingkungan untuk Karang Taruna');
         $response->assertSee('Dokumentasi Tuntas Diarsipkan');
         $response->assertSee('Realisasi 100%');
         $response->assertSee('Dokumen Arsip Lengkap');
         $response->assertSee('Cetak Rekapitulasi');
-        $response->assertSee('Buka Kembali (Reopen)');
-        $response->assertSee('Dokumen Arsip Lengkap Pengabdian kepada Masyarakat Selesai');
+        $response->assertSee('Buka Kembali');
+        $response->assertSee('Dokumen Arsip Lengkap Kegiatan');
 
         // 2. Verifikasi pemulihan (restore / reopen) kembali ke status pelaksanaan
         $restoreResponse = $this->actingAs($admin)->post(route('admin.pengabdian.restore', $proposal), [
@@ -736,9 +728,9 @@ class AdminWorkflowTest extends TestCase
         // 1. Uji Pengabdian: Akses dengan status=pelaksanaan
         $response = $this->actingAs($admin)->get(route('admin.pengabdian.index', ['status' => 'pelaksanaan', 'tab' => 'masuk']));
         $response->assertOk();
-        $response->assertSee('Pipeline Tahapan Siklus Pengabdian Masyarakat');
+        $response->assertSee('Tahapan Siklus Kegiatan');
         $response->assertSee('Hapus Filter Tahapan');
-        $response->assertSee('Batal ✕');
+        $response->assertSee('Batal');
 
         // Pastikan link pada kartu yang aktif mengarah ke URL toggle-off (tanpa parameter status)
         $toggleOffUrl = route('admin.pengabdian.index', ['tab' => 'masuk']);
@@ -751,9 +743,9 @@ class AdminWorkflowTest extends TestCase
         // 2. Uji Penelitian: Akses dengan status=sedang_direview
         $resPenelitian = $this->actingAs($admin)->get(route('admin.penelitian.index', ['status' => 'sedang_direview', 'tab' => 'masuk']));
         $resPenelitian->assertOk();
-        $resPenelitian->assertSee('Pipeline Tahapan Siklus Penelitian');
+        $resPenelitian->assertSee('Tahapan Siklus Kegiatan');
         $resPenelitian->assertSee('Hapus Filter Tahapan');
-        $resPenelitian->assertSee('Batal ✕');
+        $resPenelitian->assertSee('Batal');
 
         $penelitianToggleOffUrl = route('admin.penelitian.index', ['tab' => 'masuk']);
         $resPenelitian->assertSee($penelitianToggleOffUrl, false);

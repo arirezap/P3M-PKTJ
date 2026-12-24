@@ -13,9 +13,9 @@
             <p class="text-xs text-slate-500 mt-1 leading-4">Kelola narasi visi kelembagaan, butir misi institusi, dan sasaran strategis mutu P3M PKTJ yang tampil pada portal publik.</p>
         </div>
         <div class="flex items-center gap-2">
-            <a href="{{ route('profil.visi-misi') }}" target="_blank" class="inline-flex items-center gap-1.5 h-10 px-4 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-xl transition-all leading-4">
+            <a href="{{ route('profil.visi-misi') }}" target="_blank" class="inline-flex items-center gap-2 h-10 px-4 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-xl transition-all leading-4">
                 <span>Lihat Halaman Publik</span>
-                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                 </svg>
             </a>
@@ -62,7 +62,7 @@
             <div class="border-b border-slate-100 pb-4">
                 <span class="text-xs font-bold uppercase tracking-wider text-yellow-600 leading-4">Bagian 2</span>
                 <h2 class="text-lg font-bold text-[#0B2A59] leading-6">Pernyataan Visi P3M</h2>
-                <p class="text-xs text-slate-500 mt-0.5 leading-4">Visi jangka menengah dan komitmen institusional di bawah BPSDMP Kemenhub.</p>
+                <p class="text-xs text-slate-500 mt-1 leading-4">Visi jangka menengah dan komitmen institusional di bawah BPSDMP Kemenhub.</p>
             </div>
 
             <div class="space-y-4">
@@ -111,7 +111,7 @@
                 <div>
                     <span class="text-xs font-bold uppercase tracking-wider text-yellow-600 leading-4">Bagian 3</span>
                     <h2 class="text-lg font-bold text-[#0B2A59] leading-6">Butir Misi Kelembagaan</h2>
-                    <p class="text-xs text-slate-500 mt-0.5 leading-4">Pilar operasional riset terapan, pengabdian masyarakat, kemitraan strategis, dan tata kelola digital. Jumlah butir dapat ditambah atau dikurangi secara dinamis (minimal 1 butir).</p>
+                    <p class="text-xs text-slate-500 mt-1 leading-4">Pilar operasional riset terapan, pengabdian masyarakat, kemitraan strategis, dan tata kelola digital. Jumlah butir dapat ditambah atau dikurangi secara dinamis (minimal 1 butir).</p>
                 </div>
                 <div class="flex-shrink-0">
                     <button type="button" @click="addMisi()"
@@ -137,8 +137,8 @@
                             <button type="button" 
                                     x-show="misis.length > 1"
                                     @click="removeMisi(index)"
-                                    class="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 text-xs font-medium transition-colors leading-4">
-                                <svg class="w-3.5 h-3.5 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    class="inline-flex items-center gap-2 h-8 px-3 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 text-xs font-medium transition-colors leading-4">
+                                <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                                 </svg>
                                 <span>Hapus</span>
@@ -146,7 +146,7 @@
                         </div>
                         <textarea :name="'misi_items[]'" rows="2" required x-model="misis[index]"
                                   placeholder="Tuliskan pernyataan butir misi..."
-                                  class="w-full p-3.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#0B2A59] leading-5 bg-white"></textarea>
+                                  class="w-full p-4 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#0B2A59] leading-5 bg-white"></textarea>
                     </div>
                 </template>
             </div>
@@ -180,7 +180,7 @@
                 <div>
                     <span class="text-xs font-bold uppercase tracking-wider text-yellow-600 leading-4">Bagian 4</span>
                     <h2 class="text-lg font-bold text-[#0B2A59] leading-6">Tujuan Strategis & Sasaran Mutu</h2>
-                    <p class="text-xs text-slate-500 mt-0.5 leading-4">Indikator capaian strategis luaran riset dan dampak kelembagaan. Jumlah sasaran dapat ditambah atau dikurangi secara dinamis (minimal 1 butir).</p>
+                    <p class="text-xs text-slate-500 mt-1 leading-4">Indikator capaian strategis luaran riset dan dampak kelembagaan. Jumlah sasaran dapat ditambah atau dikurangi secara dinamis (minimal 1 butir).</p>
                 </div>
                 <div class="flex-shrink-0">
                     <button type="button" @click="addTujuan()"
@@ -198,7 +198,7 @@
                     Pengantar Sasaran Strategis
                 </label>
                 <textarea id="tujuan_lead" name="tujuan_lead" rows="2"
-                          class="w-full p-3.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#0B2A59] leading-5">{{ old('tujuan_lead', $settings['tujuan_lead'] ?? '') }}</textarea>
+                          class="w-full p-4 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#0B2A59] leading-5">{{ old('tujuan_lead', $settings['tujuan_lead'] ?? '') }}</textarea>
             </div>
 
             <!-- List Dinamis Sasaran Tujuan -->
@@ -214,8 +214,8 @@
                             <button type="button" 
                                     x-show="tujuans.length > 1"
                                     @click="removeTujuan(index)"
-                                    class="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 text-xs font-medium transition-colors leading-4">
-                                <svg class="w-3.5 h-3.5 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    class="inline-flex items-center gap-2 h-8 px-3 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 text-xs font-medium transition-colors leading-4">
+                                <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                                 </svg>
                                 <span>Hapus</span>
@@ -228,7 +228,7 @@
                                 </label>
                                 <input type="text" :name="'tujuan_items[' + index + '][title]'" required x-model="tujuan.title"
                                        placeholder="Contoh: Publikasi Internasional Bereputasi"
-                                       class="w-full h-10 px-3.5 border border-slate-300 rounded-lg text-xs leading-4 bg-white focus:ring-2 focus:ring-[#0B2A59]">
+                                       class="w-full h-10 px-4 border border-slate-300 rounded-lg text-xs leading-4 bg-white focus:ring-2 focus:ring-[#0B2A59]">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1 leading-4">
@@ -236,7 +236,7 @@
                                 </label>
                                 <textarea :name="'tujuan_items[' + index + '][desc]'" rows="3" required x-model="tujuan.desc"
                                           placeholder="Uraikan target capaian kuantitatif maupun kualitatif..."
-                                          class="w-full p-3.5 border border-slate-300 rounded-lg text-xs leading-5 bg-white focus:ring-2 focus:ring-[#0B2A59]"></textarea>
+                                          class="w-full p-4 border border-slate-300 rounded-lg text-xs leading-5 bg-white focus:ring-2 focus:ring-[#0B2A59]"></textarea>
                             </div>
                         </div>
                     </div>

@@ -127,8 +127,14 @@
                                                 {{ $dosen->name }}
                                             </a>
                                         </h2>
+                                        @if($dosen->jabatan_fungsional)
+                                            <p class="text-xs font-semibold text-[#0B2A59] mt-1 leading-4">{{ $dosen->jabatan_fungsional }}</p>
+                                        @endif
                                         <p class="text-xs text-slate-500 mt-1 leading-4">
-                                            NIDN/NIP: <span class="font-medium text-slate-700">{{ $dosen->nidn_nip ?? '-' }}</span>
+                                            NIDN: <span class="font-medium text-slate-700">{{ $dosen->nidn_nip ?? '-' }}</span>
+                                            @if($dosen->nip_nik)
+                                                &bull; NIP/NIK: <span class="font-medium text-slate-700">{{ $dosen->nip_nik }}</span>
+                                            @endif
                                         </p>
                                     </div>
                                 </div>

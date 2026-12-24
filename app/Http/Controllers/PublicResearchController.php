@@ -152,9 +152,9 @@ class PublicResearchController extends Controller
                 'kemdiktisaintek' => $kemdikCount,
                 'industri' => $industriCount,
                 'mandiri' => $mandiriCount,
-                'rstj' => $prodiCounts['D4 RSTJ'] ?? 0,
-                'tro' => $prodiCounts['D4 TRO'] ?? 0,
-                'to' => $prodiCounts['D3 TO'] ?? 0,
+                'rstj' => $prodiCounts['RSTJ'] ?? $prodiCounts['D4 RSTJ'] ?? 0,
+                'tro' => $prodiCounts['TRO'] ?? $prodiCounts['D4 TRO'] ?? 0,
+                'to' => $prodiCounts['TO'] ?? $prodiCounts['D3 TO'] ?? 0,
             ];
         });
 

@@ -438,7 +438,7 @@
 
                             <h3 class="text-base font-bold text-[#0B2A59] leading-6">Capaian 3 Program Studi</h3>
 
-                            <p class="text-xs text-slate-500 mt-0.5 leading-4">Proporsi kegiatan pengabdian masyarakat PKTJ.</p>
+                            <p class="text-xs text-slate-500 mt-1 leading-4">Proporsi kegiatan pengabdian masyarakat PKTJ.</p>
 
                         </div>
 
@@ -594,7 +594,7 @@
 
                             <span>Semua Sumber Dana</span>
 
-                            <span class="px-2 py-0.5 rounded-full text-xs {{ $activeTab === 'semua' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
+                            <span class="px-2 py-1 rounded-full text-xs {{ $activeTab === 'semua' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
 
                                 {{ $tabCounts['semua'] }}
 
@@ -610,7 +610,7 @@
 
                             <span>DIPA PKTJ / Internal</span>
 
-                            <span class="px-2 py-0.5 rounded-full text-xs {{ $activeTab === 'dipa' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
+                            <span class="px-2 py-1 rounded-full text-xs {{ $activeTab === 'dipa' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
 
                                 {{ $tabCounts['dipa'] }}
 
@@ -626,7 +626,7 @@
 
                             <span>Kemdiktisaintek / DRTPM</span>
 
-                            <span class="px-2 py-0.5 rounded-full text-xs {{ $activeTab === 'kemdiktisaintek' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
+                            <span class="px-2 py-1 rounded-full text-xs {{ $activeTab === 'kemdiktisaintek' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
 
                                 {{ $tabCounts['kemdiktisaintek'] }}
 
@@ -642,7 +642,7 @@
 
                             <span>Mitra Industri / CSR</span>
 
-                            <span class="px-2 py-0.5 rounded-full text-xs {{ $activeTab === 'industri' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
+                            <span class="px-2 py-1 rounded-full text-xs {{ $activeTab === 'industri' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
 
                                 {{ $tabCounts['industri'] }}
 
@@ -658,7 +658,7 @@
 
                             <span>Mandiri / Swadana</span>
 
-                            <span class="px-2 py-0.5 rounded-full text-xs {{ $activeTab === 'mandiri' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
+                            <span class="px-2 py-1 rounded-full text-xs {{ $activeTab === 'mandiri' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
 
                                 {{ $tabCounts['mandiri'] }}
 
@@ -684,7 +684,7 @@
 
                         <!-- Filter Program Studi -->
 
-                        <div class="lg:col-span-4 space-y-1.5">
+                        <div class="lg:col-span-4 space-y-2">
 
                             <label class="block text-xs font-semibold text-slate-700 leading-4">Program Studi</label>
 
@@ -710,7 +710,7 @@
 
                         <!-- Filter Tahun Anggaran -->
 
-                        <div class="lg:col-span-3 space-y-1.5">
+                        <div class="lg:col-span-3 space-y-2">
 
                             <label class="block text-xs font-semibold text-slate-700 leading-4">Tahun Anggaran</label>
 
@@ -736,7 +736,7 @@
 
                         <!-- Pencarian Kata Kunci -->
 
-                        <div class="lg:col-span-5 space-y-1.5">
+                        <div class="lg:col-span-5 space-y-2">
 
                             <label class="block text-xs font-semibold text-slate-700 leading-4">Cari Judul / Pelaksana / Lokasi / Mitra</label>
 
@@ -870,13 +870,13 @@
 
                                                         @if($item->kode_pkm)
                                                             <div class="mb-1">
-                                                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                                                                <span class="inline-flex items-center px-2 py-1 rounded text-xs font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200">
                                                                     {{ $item->kode_pkm }}
                                                                 </span>
                                                             </div>
                                                         @elseif($item->proposal)
                                                             <div class="mb-1">
-                                                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-mono font-bold bg-blue-50 text-[#0B2A59] border border-blue-200">
+                                                                <span class="inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-mono font-bold bg-blue-50 text-[#0B2A59] border border-blue-200">
                                                                     <svg class="w-3 h-3 text-[#0B2A59]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
                                                                     <span>SIM: {{ $item->proposal->kode_usulan ?? 'Usulan #'.$item->proposal->id }}</span>
                                                                 </span>
@@ -905,7 +905,7 @@
 
                                                         @if($item->skema)
 
-                                                            <div class="text-xs text-slate-400 mt-0.5">
+                                                            <div class="text-xs text-slate-400 mt-1">
 
                                                                 Skema: {{ $item->skema }}
 
@@ -931,7 +931,7 @@
 
                                                         @if($item->anggota)
 
-                                                            <div class="text-xs text-slate-400 mt-0.5 line-clamp-1" title="{{ $item->anggota }}">{{ $item->anggota }}</div>
+                                                            <div class="text-xs text-slate-400 mt-1 line-clamp-1" title="{{ $item->anggota }}">{{ $item->anggota }}</div>
 
                                                         @endif
 
@@ -967,7 +967,7 @@
 
                                                         @endphp
 
-                                                        <span class="px-2 py-0.5 rounded-md text-xs font-semibold border {{ $badgeClass }}">
+                                                        <span class="px-2 py-1 rounded-md text-xs font-semibold border {{ $badgeClass }}">
 
                                                             {{ $item->sumber_dana }}
 
@@ -1055,7 +1055,7 @@
 
                                                 </span>
 
-                                                <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200">
+                                                <span class="px-2 py-1 rounded-md text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200">
 
                                                     {{ $item->sumber_dana }}
 
@@ -1069,13 +1069,13 @@
 
                                             @if($item->kode_pkm)
                                                 <div class="mb-1">
-                                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                                                    <span class="inline-flex items-center px-2 py-1 rounded text-xs font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200">
                                                         {{ $item->kode_pkm }}
                                                     </span>
                                                 </div>
                                             @elseif($item->proposal)
                                                 <div class="mb-1">
-                                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-mono font-bold bg-blue-50 text-[#0B2A59] border border-blue-200">
+                                                    <span class="inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-mono font-bold bg-blue-50 text-[#0B2A59] border border-blue-200">
                                                         <svg class="w-3 h-3 text-[#0B2A59]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
                                                         <span>SIM: {{ $item->proposal->kode_usulan ?? 'Usulan #'.$item->proposal->id }}</span>
                                                     </span>
@@ -1291,12 +1291,12 @@
                     <div class="flex items-center gap-2 flex-wrap">
 
                         <template x-if="selectedService?.kode_pkm">
-                            <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200"
+                            <span class="px-2 py-1 rounded text-xs font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200"
                                   x-text="selectedService?.kode_pkm"></span>
                         </template>
 
                         <template x-if="selectedService?.proposal?.kode_usulan">
-                            <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-blue-50 text-[#0B2A59] border border-blue-200"
+                            <span class="px-2 py-1 rounded text-xs font-mono font-bold bg-blue-50 text-[#0B2A59] border border-blue-200"
                                   x-text="'SIM: ' + selectedService.proposal.kode_usulan"></span>
                         </template>
 
@@ -1308,7 +1308,7 @@
 
                               x-text="'Tahun Anggaran ' + selectedService?.tahun"></span>
 
-                        <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700"
+                        <span class="px-2 py-1 rounded-md text-xs font-semibold bg-slate-100 text-slate-700"
 
                               x-text="selectedService?.sumber_dana"></span>
 
@@ -1344,7 +1344,7 @@
 
                 <!-- Ringkasan Manfaat & Dampak -->
 
-                <div class="p-4 rounded-2xl bg-blue-50/50 border border-blue-100 space-y-1.5">
+                <div class="p-4 rounded-2xl bg-blue-50/50 border border-blue-100 space-y-2">
 
                     <h4 class="font-bold text-[#0B2A59] text-xs leading-4">Ringkasan Kegiatan & Manfaat bagi Masyarakat</h4>
 

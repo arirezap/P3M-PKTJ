@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Dosen;
 
 use App\Http\Controllers\Controller;
 use App\Models\Proposal;
+use App\Models\ProposalReview;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -14,60 +15,17 @@ use Illuminate\View\View;
 class ProposalRevisionController extends Controller
 {
     /**
-     * Tampilkan daftar usulan proposal yang membutuhkan revisi dan riwayat perbaikan.
+     * Alihkan rute daftar revisi proposal lama secara aman ke halaman terpadu Usulan & Kegiatan Saya.
      */
-    public function index(Request $request): View
+    public function index(Request $request): RedirectResponse
     {
-        $user = Auth::user();
-        $tab = $request->query('tab', 'perlu_revisi');
+        $tab = (string) $request->query('tab', 'perlu_revisi');
+        $fase = $tab === 'riwayat' ? 'proposal' : 'revisi';
 
-        // Usulan yang membutuhkan revisi aktif
-        $perluRevisiQuery = Proposal::where('user_id', $user->id)
-            ->where('status', 'revisi')
-            ->with(['prodi', 'reviews.reviewer'])
-            ->latest();
-
-        // Riwayat usulan yang berkas revisinya telah dikirimkan
-        $riwayatTerkirimQuery = Proposal::where('user_id', $user->id)
-            ->whereNotNull('file_revisi')
-            ->where('status', '!=', 'revisi')
-            ->with(['prodi', 'reviews.reviewer'])
-            ->latest();
-
-        $countPerluRevisi = (clone $perluRevisiQuery)->count();
-        $countRiwayatTerkirim = (clone $riwayatTerkirimQuery)->count();
-
-        // Hitung deadline untuk usulan revisi
-        $proposals = match ($tab) {
-            'riwayat' => $riwayatTerkirimQuery->paginate(10)->withQueryString(),
-            default => $perluRevisiQuery->paginate(10)->withQueryString(),
-        };
-
-        // Tambahkan atribut kalkulasi deadline pada setiap item usulan
-        $now = Carbon::now();
-        $proposals->getCollection()->transform(function ($prop) use ($now) {
-            $latestReview = $prop->reviews->sortByDesc('created_at')->first();
-            $deadline = $latestReview?->batas_waktu_review
-                ? Carbon::parse($latestReview->batas_waktu_review)->endOfDay()
-                : $prop->updated_at->copy()->addDays(7)->endOfDay();
-
-            $diffHours = $now->diffInHours($deadline, false);
-            $diffDays = (int) ceil($diffHours / 24);
-
-            $prop->deadline_at = $deadline;
-            $prop->sisa_hari = $diffDays;
-            $prop->is_expired = $diffHours < 0;
-
-            return $prop;
-        });
-
-        return view('dosen.proposals.revisi.index', compact(
-            'proposals',
-            'tab',
-            'countPerluRevisi',
-            'countRiwayatTerkirim',
-            'user'
-        ));
+        return redirect()->route('dosen.activities.index', array_filter([
+            'fase' => $fase,
+            'search' => $request->query('search'),
+        ]));
     }
 
     /**
@@ -138,8 +96,11 @@ class ProposalRevisionController extends Controller
         $proposal->update([
             'file_revisi' => $filePath,
             'status' => 'sedang_direview',
+            'batas_waktu_revisi' => null,
             'catatan_admin' => $proposal->catatan_admin ? ($proposal->catatan_admin.$catatanTambahan) : $catatanTambahan,
         ]);
+
+        $proposal->reopenStageReviewsForRevision(ProposalReview::STAGE_PROPOSAL);
 
         return redirect()->route('dosen.proposals.revisi.index')
             ->with('success', 'Naskah revisi proposal '.$proposal->kode_usulan.' berhasil diunggah dan disimpan dalam batas waktu. Usulan kini masuk kembali ke tahap penilaian reviewer.');

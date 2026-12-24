@@ -39,10 +39,16 @@ class LoginController extends Controller
         $password = $credentials['password'];
         $remember = $request->boolean('remember');
 
-        // Tentukan apakah input berupa email atau NIDN/NIP
-        $fieldType = filter_var($loginInput, FILTER_VALIDATE_EMAIL) ? 'email' : 'nidn_nip';
+        // Tentukan apakah input berupa email, NIDN, atau NIP/NIK
+        $attempted = false;
+        if (filter_var($loginInput, FILTER_VALIDATE_EMAIL)) {
+            $attempted = Auth::attempt(['email' => $loginInput, 'password' => $password], $remember);
+        } else {
+            $attempted = Auth::attempt(['nidn_nip' => $loginInput, 'password' => $password], $remember)
+                || Auth::attempt(['nip_nik' => $loginInput, 'password' => $password], $remember);
+        }
 
-        if (Auth::attempt([$fieldType => $loginInput, 'password' => $password], $remember)) {
+        if ($attempted) {
             $user = Auth::user();
 
             if (! $user->status_aktif) {

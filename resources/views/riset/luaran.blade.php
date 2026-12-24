@@ -146,7 +146,7 @@
                         <div class="border-b border-slate-100 pb-3">
                             <span class="text-xs font-bold uppercase tracking-wider text-blue-700 leading-4">Komposisi Portofolio</span>
                             <h3 class="text-base font-bold text-[#0B2A59] leading-6">3 Pilar Luaran Penelitian</h3>
-                            <p class="text-xs text-slate-500 mt-0.5 leading-4">Perbandingan Publikasi, HKI, serta Produk/Jasa Teknologi.</p>
+                            <p class="text-xs text-slate-500 mt-1 leading-4">Perbandingan Publikasi, HKI, serta Produk/Jasa Teknologi.</p>
                         </div>
 
                         <!-- Wadah Kanvas Chart.js Doughnut -->
@@ -155,7 +155,7 @@
                         </div>
 
                         <div class="pt-2 border-t border-slate-100 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2 leading-4">
-                            <span class="inline-flex items-center gap-2 font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">
+                            <span class="inline-flex items-center gap-2 font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-lg">
                                 <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                                 {{ $openLicenseCount }} Adopsi Lisensi Terbuka
                             </span>
@@ -168,7 +168,7 @@
                         <div class="border-b border-slate-200 pb-3">
                             <span class="text-xs font-bold uppercase tracking-wider text-yellow-600 leading-4">Distribusi Keilmuan</span>
                             <h3 class="text-base font-bold text-[#0B2A59] leading-6">Sebaran Luaran per Program Studi</h3>
-                            <p class="text-xs text-slate-500 mt-0.5 leading-4">Jumlah luaran per 3 program studi dengan komparasi 3 pilar dan serapan dana.</p>
+                            <p class="text-xs text-slate-500 mt-1 leading-4">Jumlah luaran per 3 program studi dengan komparasi 3 pilar dan serapan dana.</p>
                         </div>
 
                         <!-- Wadah Kanvas Chart.js Bar -->
@@ -179,10 +179,10 @@
                         <div class="space-y-2 pt-2 border-t border-slate-200 text-xs">
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                                 @foreach($prodiStats as $ps)
-                                    <div class="p-2.5 rounded-xl bg-white border border-slate-200 leading-4">
+                                    <div class="p-3 rounded-xl bg-white border border-slate-200 leading-4">
                                         <div class="font-bold text-slate-800">{{ $ps['jenjang'] ? $ps['jenjang'] . ' ' : '' }}{{ $ps['kode'] }}</div>
-                                        <div class="text-slate-500 mt-0.5">{{ $ps['count'] }} Luaran</div>
-                                        <div class="font-bold text-[#0B2A59] mt-0.5">Rp {{ number_format($ps['dana'] / 1000000, 1, ',', '.') }} Jt</div>
+                                        <div class="text-slate-500 mt-1">{{ $ps['count'] }} Luaran</div>
+                                        <div class="font-bold text-[#0B2A59] mt-1">Rp {{ number_format($ps['dana'] / 1000000, 1, ',', '.') }} Jt</div>
                                     </div>
                                 @endforeach
                             </div>
@@ -215,7 +215,7 @@
                         <a href="{{ route('riset.luaran', array_merge(request()->except('kategori', 'page'), ['kategori' => 'semua'])) }}"
                            class="inline-flex items-center gap-2 h-10 px-4 rounded-xl text-xs font-semibold leading-4 transition-all {{ $activeTab === 'semua' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                             <span>Semua Luaran</span>
-                            <span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $activeTab === 'semua' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
+                            <span class="px-2 py-1 rounded-full text-xs font-semibold {{ $activeTab === 'semua' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
                                 {{ $tabCounts['semua'] }}
                             </span>
                         </a>
@@ -223,7 +223,7 @@
                         <a href="{{ route('riset.luaran', array_merge(request()->except('kategori', 'page'), ['kategori' => 'publikasi'])) }}"
                            class="inline-flex items-center gap-2 h-10 px-4 rounded-xl text-xs font-semibold leading-4 transition-all {{ $activeTab === 'publikasi' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                             <span>1. Publikasi Ilmiah</span>
-                            <span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $activeTab === 'publikasi' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
+                            <span class="px-2 py-1 rounded-full text-xs font-semibold {{ $activeTab === 'publikasi' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
                                 {{ $tabCounts['publikasi'] }}
                             </span>
                         </a>
@@ -231,7 +231,7 @@
                         <a href="{{ route('riset.luaran', array_merge(request()->except('kategori', 'page'), ['kategori' => 'hki'])) }}"
                            class="inline-flex items-center gap-2 h-10 px-4 rounded-xl text-xs font-semibold leading-4 transition-all {{ $activeTab === 'hki' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                             <span>2. Hak Kekayaan Intelektual (HKI)</span>
-                            <span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $activeTab === 'hki' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
+                            <span class="px-2 py-1 rounded-full text-xs font-semibold {{ $activeTab === 'hki' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
                                 {{ $tabCounts['hki'] }}
                             </span>
                         </a>
@@ -239,7 +239,7 @@
                         <a href="{{ route('riset.luaran', array_merge(request()->except('kategori', 'page'), ['kategori' => 'produk'])) }}"
                            class="inline-flex items-center gap-2 h-10 px-4 rounded-xl text-xs font-semibold leading-4 transition-all {{ $activeTab === 'produk' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                             <span>3. Produk & Jasa Teknologi</span>
-                            <span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $activeTab === 'produk' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
+                            <span class="px-2 py-1 rounded-full text-xs font-semibold {{ $activeTab === 'produk' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
                                 {{ $tabCounts['produk'] }}
                             </span>
                         </a>
@@ -327,15 +327,15 @@
                                 <div class="flex items-center justify-between gap-2 flex-wrap">
                                     <div class="flex items-center gap-2 flex-wrap">
                                         @if($item->kategori === 'publikasi')
-                                            <span class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-100 text-blue-800 leading-4">
+                                            <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-100 text-blue-800 leading-4">
                                                 Publikasi Ilmiah
                                             </span>
                                         @elseif($item->kategori === 'hki')
-                                            <span class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 leading-4">
+                                            <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 leading-4">
                                                 Sentra HKI
                                             </span>
                                         @else
-                                            <span class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 leading-4">
+                                            <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 leading-4">
                                                 Produk & Jasa
                                             </span>
                                         @endif
@@ -370,17 +370,17 @@
                                 @if($item->nama_jurnal_penerbit)
                                     <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-100 text-xs text-blue-900 leading-4">
                                         <span class="font-semibold block text-slate-500">Wadah Publikasi:</span>
-                                        <span class="line-clamp-1 font-medium mt-0.5">{{ $item->nama_jurnal_penerbit }}</span>
+                                        <span class="line-clamp-1 font-medium mt-1">{{ $item->nama_jurnal_penerbit }}</span>
                                     </div>
                                 @elseif($item->nomor_registrasi_hki)
                                     <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-100 text-xs text-amber-900 leading-4">
                                         <span class="font-semibold block text-slate-500">No. Registrasi DJKI:</span>
-                                        <span class="font-mono font-medium mt-0.5">{{ $item->nomor_registrasi_hki }}</span>
+                                        <span class="font-mono font-medium mt-1">{{ $item->nomor_registrasi_hki }}</span>
                                     </div>
                                 @elseif($item->tingkat_kesiapan_terapan)
                                     <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100 text-xs text-emerald-900 leading-4">
                                         <span class="font-semibold block text-slate-500">Kesiapan Teknologi:</span>
-                                        <span class="font-medium mt-0.5">{{ $item->tingkat_kesiapan_terapan }} - Sistem Uji Operasional</span>
+                                        <span class="font-medium mt-1">{{ $item->tingkat_kesiapan_terapan }} - Sistem Uji Operasional</span>
                                     </div>
                                 @endif
 
@@ -486,9 +486,9 @@
             <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
                 <div class="space-y-2">
                     <div class="flex items-center gap-2 flex-wrap">
-                        <span class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-100 text-blue-900 leading-4" 
+                        <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-100 text-blue-900 leading-4" 
                               x-text="selectedOutput?.kategori?.toUpperCase()"></span>
-                        <span class="px-2.5 py-1 rounded-md bg-[#0B2A59]/10 text-[#0B2A59] font-bold text-xs leading-4"
+                        <span class="px-3 py-1 rounded-md bg-[#0B2A59]/10 text-[#0B2A59] font-bold text-xs leading-4"
                               x-text="(selectedOutput?.prodi?.jenjang ? selectedOutput.prodi.jenjang + ' ' : '') + (selectedOutput?.prodi?.kode_prodi || 'PKTJ')"></span>
                         <span class="text-xs font-semibold text-slate-400 leading-4" x-text="'Tahun ' + selectedOutput?.tahun"></span>
                     </div>
@@ -505,20 +505,20 @@
                 <!-- Tim Peneliti / Inventor -->
                 <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
                     <span class="text-slate-400 block text-xs leading-4">Penulis / Inventor:</span>
-                    <span class="font-bold text-slate-800 text-xs leading-5 mt-0.5 block" x-text="selectedOutput?.author_inventor"></span>
+                    <span class="font-bold text-slate-800 text-xs leading-5 mt-1 block" x-text="selectedOutput?.author_inventor"></span>
                 </div>
 
                 <!-- Rincian Identitas Publikasi / HKI / TKT & Lisensi Terbuka -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
                         <span class="text-slate-400 block text-xs leading-4">Wadah Terbit / Registrasi:</span>
-                        <span class="font-bold text-slate-800 text-xs leading-5 mt-0.5 block" 
+                        <span class="font-bold text-slate-800 text-xs leading-5 mt-1 block" 
                               x-text="selectedOutput?.nama_jurnal_penerbit || selectedOutput?.nomor_registrasi_hki || selectedOutput?.tingkat_kesiapan_terapan || 'Tervalidasi PKTJ'"></span>
                     </div>
 
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
                         <span class="text-slate-400 block text-xs leading-4">Adopsi Lisensi Luaran:</span>
-                        <span class="font-bold text-emerald-700 text-xs leading-5 mt-0.5 block" 
+                        <span class="font-bold text-emerald-700 text-xs leading-5 mt-1 block" 
                               x-text="selectedOutput?.lisensi || 'Lisensi Terbuka Kedinasan'"></span>
                     </div>
                 </div>
@@ -527,13 +527,13 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
                         <span class="text-slate-400 block text-xs leading-4">Mitra Kerjasama:</span>
-                        <span class="font-bold text-slate-800 text-xs leading-5 mt-0.5 block" 
+                        <span class="font-bold text-slate-800 text-xs leading-5 mt-1 block" 
                               x-text="selectedOutput?.mitra_kerjasama || 'Mandiri / Internal PKTJ'"></span>
                     </div>
 
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
                         <span class="text-slate-400 block text-xs leading-4">Realisasi Sumber Dana R&D:</span>
-                        <span class="font-bold text-slate-800 text-xs leading-5 mt-0.5 block" 
+                        <span class="font-bold text-slate-800 text-xs leading-5 mt-1 block" 
                               x-text="(selectedOutput?.sumber_dana || 'DIPA PKTJ') + ' • Rp ' + Number(selectedOutput?.realisasi_dana || 0).toLocaleString('id-ID')"></span>
                     </div>
                 </div>
@@ -541,7 +541,7 @@
                 <!-- Keselarasan Peta Jalan Riset Keselamatan -->
                 <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-100 text-blue-900">
                     <span class="text-blue-700 block text-xs font-semibold leading-4">Keselarasan Peta Jalan Riset Keselamatan:</span>
-                    <span class="font-bold text-xs leading-5 mt-0.5 block" x-text="selectedOutput?.fase_roadmap || 'Fase Peta Jalan Riset PKTJ Terpadu'"></span>
+                    <span class="font-bold text-xs leading-5 mt-1 block" x-text="selectedOutput?.fase_roadmap || 'Fase Peta Jalan Riset PKTJ Terpadu'"></span>
                 </div>
 
                 <!-- Deskripsi Keberlanjutan & Kemanfaatan -->

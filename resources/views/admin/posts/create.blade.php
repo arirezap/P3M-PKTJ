@@ -66,7 +66,7 @@
         <div>
             <label for="gambar_sampul" class="block text-xs font-semibold text-slate-700 mb-2 leading-4">Berkas Gambar Sampul (Opsional)</label>
             <input type="file" id="gambar_sampul" name="gambar_sampul" accept="image/*"
-                   class="w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-[#0B2A59] hover:file:bg-slate-200 leading-4">
+                   class="w-full text-xs text-slate-500 file:mr-4 file:py-3 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-[#0B2A59] hover:file:bg-slate-200 leading-4">
             <span class="text-[11px] text-slate-400 mt-1 block">Format: JPG, PNG, WebP. Maksimal 2 MB.</span>
             @error('gambar_sampul') <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span> @enderror
         </div>

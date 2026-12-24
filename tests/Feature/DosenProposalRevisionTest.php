@@ -108,16 +108,16 @@ class DosenProposalRevisionTest extends TestCase
             'batas_waktu_review' => Carbon::now()->addDays(5)->toDateString(),
         ]);
 
-        $response = $this->actingAs($this->dosen)->get(route('dosen.proposals.revisi.index'));
+        $redirectRes = $this->actingAs($this->dosen)->get(route('dosen.proposals.revisi.index'));
+        $redirectRes->assertRedirect(route('dosen.activities.index', ['fase' => 'revisi']));
+
+        $response = $this->actingAs($this->dosen)
+            ->followingRedirects()
+            ->get(route('dosen.proposals.revisi.index'));
 
         $response->assertOk();
-        $response->assertSee('Review Proposal: Revisi Proposal');
-        $response->assertSee('Revisi Proposal Usulan');
-        $response->assertSee('Perlu Revisi Segera');
+        $response->assertSee('Usulan &amp; Kegiatan Saya', false);
         $response->assertSee('Riset Perbaikan Geometrik Jalur Pantura');
-        $response->assertSee('Perbaiki rancangan sampel dan instrumen uji lapangan.');
-        $response->assertSee('Sisa ');
-        $response->assertSee('Hari');
         $response->assertSee('Unggah Revisi');
     }
 
@@ -129,12 +129,12 @@ class DosenProposalRevisionTest extends TestCase
             'file_revisi' => 'proposals_revisi/evaluasi-lampu-revisi.pdf',
         ]);
 
-        $response = $this->actingAs($this->dosen)->get(route('dosen.proposals.revisi.index', ['tab' => 'riwayat']));
+        $response = $this->actingAs($this->dosen)
+            ->followingRedirects()
+            ->get(route('dosen.proposals.revisi.index', ['tab' => 'riwayat']));
 
         $response->assertOk();
-        $response->assertSee('Riwayat Revisi Terkirim');
         $response->assertSee('Riset Evaluasi Lampu Jalan Cerdas');
-        $response->assertSee('Naskah Revisi Terkirim');
     }
 
     public function test_dosen_can_view_show_revision_page_for_own_proposal_in_revisi_status(): void
@@ -256,6 +256,7 @@ class DosenProposalRevisionTest extends TestCase
         $response = $this->actingAs($this->dosen)->get(route('dosen.dashboard'));
 
         $response->assertOk();
-        $response->assertSee('2. Revisi Proposal');
+        $response->assertSee('Usulan &amp; Kegiatan Saya', false);
+        $response->assertSee('1 kegiatan memerlukan tindak lanjut');
     }
 }

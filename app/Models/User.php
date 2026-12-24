@@ -13,6 +13,19 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
 
     /**
+     * Pilihan baku Jabatan Fungsional dosen PKTJ.
+     *
+     * @var list<string>
+     */
+    public const JABATAN_FUNGSIONAL_OPTIONS = [
+        'Tenaga Pengajar',
+        'Asisten Ahli',
+        'Lektor',
+        'Lektor Kepala',
+        'Guru Besar',
+    ];
+
+    /**
      * The attributes that are mass assignable.
      *
      * @var array<int, string>
@@ -24,6 +37,8 @@ class User extends Authenticatable
         'role',
         'roles',
         'nidn_nip',
+        'nip_nik',
+        'jabatan_fungsional',
         'prodi_id',
         'no_telp',
         'avatar',
@@ -31,6 +46,9 @@ class User extends Authenticatable
         'google_scholar',
         'scopus_id',
         'keahlian',
+        'bank_nama',
+        'bank_rekening',
+        'bank_pemilik',
         'status_aktif',
     ];
 
@@ -62,6 +80,30 @@ class User extends Authenticatable
     public function prodi(): BelongsTo
     {
         return $this->belongsTo(Prodi::class);
+    }
+
+    public function prodiLabel(): string
+    {
+        if (! $this->prodi) {
+            return 'Non-Prodi';
+        }
+
+        return trim(($this->prodi->jenjang ? $this->prodi->jenjang.' ' : '').$this->prodi->kode_prodi);
+    }
+
+    public function resolvedNipNik(): ?string
+    {
+        return $this->nip_nik ?: $this->nidn_nip;
+    }
+
+    public function hasBankAccount(): bool
+    {
+        return filled($this->bank_nama) && filled($this->bank_rekening);
+    }
+
+    public function resolvedBankPemilik(): string
+    {
+        return $this->bank_pemilik ?: $this->name;
     }
 
     public function proposals(): HasMany
@@ -184,6 +226,23 @@ class User extends Authenticatable
                 $q->where('role', 'reviewer')
                     ->orWhereJsonContains('roles', 'reviewer');
             });
+    }
+
+    /**
+     * Scope pengguna aktif yang memiliki peran Admin.
+     */
+    public function scopeActiveAdmins($query)
+    {
+        return $query->where('status_aktif', true)
+            ->where(function ($q) {
+                $q->where('role', 'admin')
+                    ->orWhereJsonContains('roles', 'admin');
+            });
+    }
+
+    public function appNotifications(): HasMany
+    {
+        return $this->hasMany(AppNotification::class);
     }
 
     /**

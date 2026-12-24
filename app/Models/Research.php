@@ -13,6 +13,7 @@ class Research extends Model
     protected $table = 'researches';
 
     protected $fillable = [
+        'proposal_id',
         'kode_penelitian',
         'judul',
         'abstrak',
@@ -45,5 +46,10 @@ class Research extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function proposal(): BelongsTo
+    {
+        return $this->belongsTo(Proposal::class);
     }
 }

@@ -20,6 +20,7 @@ class UserController extends Controller
     public function index(Request $request): View
     {
         $selectedRole = $request->input('role', 'semua');
+        $selectedProdi = $request->input('prodi', 'semua');
         $query = User::with('prodi')->latest();
 
         if ($selectedRole !== 'semua') {
@@ -35,17 +36,30 @@ class UserController extends Controller
             });
         }
 
+        if ($selectedProdi !== 'semua' && ! empty($selectedProdi)) {
+            $query->whereHas('prodi', function ($q) use ($selectedProdi) {
+                if (is_numeric($selectedProdi)) {
+                    $q->where('id', $selectedProdi);
+                } else {
+                    $q->where('kode_prodi', strtoupper((string) $selectedProdi));
+                }
+            });
+        }
+
         if ($request->filled('search')) {
             $search = $request->search;
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
                     ->orWhere('email', 'like', "%{$search}%")
-                    ->orWhere('nidn_nip', 'like', "%{$search}%");
+                    ->orWhere('nidn_nip', 'like', "%{$search}%")
+                    ->orWhere('nip_nik', 'like', "%{$search}%")
+                    ->orWhere('jabatan_fungsional', 'like', "%{$search}%");
             });
         }
 
         $users = $query->paginate(15)->withQueryString();
-        $prodis = Prodi::where('status_aktif', true)->get();
+        $prodis = Prodi::where('status_aktif', true)->orderBy('id')->get();
+        $jabatanOptions = User::JABATAN_FUNGSIONAL_OPTIONS;
 
         // Statistik jumlah pengguna untuk tab sub-menu
         $stats = [
@@ -55,7 +69,7 @@ class UserController extends Controller
             'peneliti' => User::whereIn('role', ['dosen', 'peneliti'])->orWhereJsonContains('roles', 'peneliti')->orWhereJsonContains('roles', 'dosen')->count(),
         ];
 
-        return view('admin.users.index', compact('users', 'prodis', 'stats', 'selectedRole'));
+        return view('admin.users.index', compact('users', 'prodis', 'stats', 'selectedRole', 'selectedProdi', 'jabatanOptions'));
     }
 
     /**
@@ -116,12 +130,16 @@ class UserController extends Controller
             'roles' => ['nullable', 'array', 'min:1'],
             'roles.*' => ['in:admin,reviewer,peneliti,dosen'],
             'nidn_nip' => ['nullable', 'string', 'max:30'],
+            'nip_nik' => ['nullable', 'string', 'max:40'],
+            'jabatan_fungsional' => ['nullable', 'string', Rule::in(User::JABATAN_FUNGSIONAL_OPTIONS)],
             'prodi_id' => ['nullable', 'exists:prodis,id'],
             'no_telp' => ['nullable', 'string', 'max:20'],
             'keahlian' => ['nullable', 'string', 'max:255'],
+            'status_aktif' => ['nullable', 'boolean'],
         ], [
             'email.unique' => 'Email tersebut sudah terdaftar.',
             'password.min' => 'Kata sandi minimal 6 karakter.',
+            'jabatan_fungsional.in' => 'Pilihan jabatan fungsional tidak valid.',
         ]);
 
         $rolesList = $request->input('roles', []);
@@ -144,10 +162,12 @@ class UserController extends Controller
             'role' => $primaryRole,
             'roles' => $rolesList,
             'nidn_nip' => $validated['nidn_nip'] ?? null,
+            'nip_nik' => $validated['nip_nik'] ?? null,
+            'jabatan_fungsional' => $validated['jabatan_fungsional'] ?? null,
             'prodi_id' => $validated['prodi_id'] ?? null,
             'no_telp' => $validated['no_telp'] ?? null,
             'keahlian' => $validated['keahlian'] ?? null,
-            'status_aktif' => true,
+            'status_aktif' => $request->has('status_aktif') ? $request->boolean('status_aktif') : true,
         ]);
 
         return redirect()->route('admin.users.index')->with('success', 'Akun pengguna berhasil ditambahkan.');
@@ -158,10 +178,11 @@ class UserController extends Controller
      */
     public function edit(User $user): View
     {
-        $prodis = Prodi::where('status_aktif', true)->get();
+        $prodis = Prodi::where('status_aktif', true)->orderBy('id')->get();
+        $jabatanOptions = User::JABATAN_FUNGSIONAL_OPTIONS;
         $user->load(['prodi', 'researches', 'outputs']);
 
-        return view('admin.users.edit', compact('user', 'prodis'));
+        return view('admin.users.edit', compact('user', 'prodis', 'jabatanOptions'));
     }
 
     /**
@@ -177,6 +198,8 @@ class UserController extends Controller
             'roles' => ['nullable', 'array', 'min:1'],
             'roles.*' => ['in:admin,reviewer,peneliti,dosen'],
             'nidn_nip' => ['nullable', 'string', 'max:30'],
+            'nip_nik' => ['nullable', 'string', 'max:40'],
+            'jabatan_fungsional' => ['nullable', 'string', Rule::in(User::JABATAN_FUNGSIONAL_OPTIONS)],
             'prodi_id' => ['nullable', 'exists:prodis,id'],
             'no_telp' => ['nullable', 'string', 'max:20'],
             'keahlian' => ['nullable', 'string', 'max:255'],
@@ -190,19 +213,27 @@ class UserController extends Controller
             'password.min' => 'Kata sandi baru minimal 6 karakter.',
             'avatar.max' => 'Ukuran foto maksimal 2 MB.',
             'roles.min' => 'Pilih minimal satu peran untuk pengguna ini.',
+            'jabatan_fungsional.in' => 'Pilihan jabatan fungsional tidak valid.',
         ]);
+
+        $statusAktif = $request->has('status_aktif') ? $request->boolean('status_aktif') : true;
+        if ($user->id === auth()->id() && ! $statusAktif) {
+            return back()->with('error', 'Anda tidak dapat menonaktifkan akun sendiri.');
+        }
 
         $data = [
             'name' => $validated['name'],
             'email' => $validated['email'],
             'nidn_nip' => $validated['nidn_nip'] ?? null,
+            'nip_nik' => $validated['nip_nik'] ?? null,
+            'jabatan_fungsional' => $validated['jabatan_fungsional'] ?? null,
             'prodi_id' => $validated['prodi_id'] ?? null,
             'no_telp' => $validated['no_telp'] ?? null,
             'keahlian' => $validated['keahlian'] ?? null,
             'sinta_id' => $validated['sinta_id'] ?? null,
             'scopus_id' => $validated['scopus_id'] ?? null,
             'google_scholar' => $validated['google_scholar'] ?? null,
-            'status_aktif' => $request->has('status_aktif') ? (bool) $request->status_aktif : true,
+            'status_aktif' => $statusAktif,
         ];
 
         $rolesList = $request->input('roles');

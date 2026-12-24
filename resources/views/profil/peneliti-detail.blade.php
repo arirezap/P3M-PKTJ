@@ -50,8 +50,17 @@
                             <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#0B2A59] tracking-tight leading-7 sm:leading-9">
                                 {{ $dosen->name }}
                             </h1>
+                            @if($dosen->jabatan_fungsional)
+                                <p class="text-xs sm:text-sm font-semibold text-[#0B2A59] mt-1 leading-5">
+                                    Jabatan Fungsional: {{ $dosen->jabatan_fungsional }}
+                                </p>
+                            @endif
                             <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-5">
-                                NIDN/NIP: <span class="font-semibold text-slate-800">{{ $dosen->nidn_nip ?? '-' }}</span>
+                                NIDN: <span class="font-semibold text-slate-800">{{ $dosen->nidn_nip ?? '-' }}</span>
+                                @if($dosen->nip_nik)
+                                    <span class="mx-2 text-slate-300">•</span>
+                                    NIP/NIK: <span class="font-semibold text-slate-800">{{ $dosen->nip_nik }}</span>
+                                @endif
                                 @if($dosen->email)
                                     <span class="mx-2 text-slate-300">•</span>
                                     <span>{{ $dosen->email }}</span>

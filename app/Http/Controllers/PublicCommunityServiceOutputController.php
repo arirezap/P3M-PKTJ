@@ -26,7 +26,9 @@ class PublicCommunityServiceOutputController extends Controller
 
         // Filter Tab Kategori Luaran
         $activeTab = $request->query('kategori', 'semua');
-        if ($activeTab !== 'semua') {
+        if ($activeTab === 'produk') {
+            $query->whereIn('kategori', ['ttg', 'modul']);
+        } elseif ($activeTab !== 'semua') {
             $query->where('kategori', $activeTab);
         }
 
@@ -66,12 +68,15 @@ class PublicCommunityServiceOutputController extends Controller
         $availableYears = CommunityServiceOutput::select('tahun')->distinct()->orderByDesc('tahun')->pluck('tahun');
 
         // 4. Hitung Metrik Tab Kategori Luaran (Global Counter)
+        $ttgCount = CommunityServiceOutput::where('kategori', 'ttg')->count();
+        $modulCount = CommunityServiceOutput::where('kategori', 'modul')->count();
         $tabCounts = [
             'semua' => CommunityServiceOutput::count(),
             'publikasi' => CommunityServiceOutput::where('kategori', 'publikasi')->count(),
-            'ttg' => CommunityServiceOutput::where('kategori', 'ttg')->count(),
-            'modul' => CommunityServiceOutput::where('kategori', 'modul')->count(),
             'hki' => CommunityServiceOutput::where('kategori', 'hki')->count(),
+            'produk' => $ttgCount + $modulCount,
+            'ttg' => $ttgCount,
+            'modul' => $modulCount,
             'desa_binaan' => CommunityServiceOutput::where('kategori', 'desa_binaan')->count(),
         ];
 

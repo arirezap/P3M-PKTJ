@@ -178,7 +178,7 @@ class AdminSettingTest extends TestCase
         $homeResponse->assertSee('Profil Unit');
         $homeResponse->assertSee('Riset Vokasi');
         $homeResponse->assertSee('PkM Vokasi');
-        $homeResponse->assertSee('Layanan Publik');
+        $homeResponse->assertSee('Pusat Dokumen');
         $homeResponse->assertSee('Portal Jurnal KTJ');
         $homeResponse->assertSee('Portal BPSDMP');
         $homeResponse->assertSee('Masuk Portal SIM');
@@ -234,8 +234,8 @@ class AdminSettingTest extends TestCase
             'value' => 'Rencana Strategis Mandiri Berkelanjutan',
         ]);
 
-        // Verifikasi halaman publik langsung memuat judul dan HTML kustom dari CMS
-        $publicResponse = $this->get(route('profil.rencana-strategis'));
+        // Verifikasi Pusat Dokumen langsung memuat judul dan HTML kustom dari CMS
+        $publicResponse = $this->followingRedirects()->get(route('profil.rencana-strategis'));
         $publicResponse->assertStatus(200);
         $publicResponse->assertSee('Rencana Strategis Mandiri Berkelanjutan');
         $publicResponse->assertSee('Dokumen panduan arah kebijakan riset dan pengabdian terpadu.');
@@ -284,8 +284,8 @@ class AdminSettingTest extends TestCase
             'value' => 'Roadmap Riset Keselamatan Jalan 2026-2031',
         ]);
 
-        // Verifikasi halaman publik langsung memuat judul dan HTML kustom dari CMS
-        $publicResponse = $this->get(route('profil.roadmap-penelitian'));
+        // Verifikasi Pusat Dokumen langsung memuat judul dan HTML kustom dari CMS
+        $publicResponse = $this->followingRedirects()->get(route('profil.roadmap-penelitian'));
         $publicResponse->assertStatus(200);
         $publicResponse->assertSee('Roadmap Riset Keselamatan Jalan 2026-2031');
         $publicResponse->assertSee('Haluan riset terpadu sivitas akademika PKTJ.');

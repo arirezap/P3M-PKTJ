@@ -3,7 +3,7 @@ pipeline:
   identifier: pipeline_p3m_pktj
   projectIdentifier: p3m_pktj
   orgIdentifier: default
-  description: Pipeline otomasi build frontend, pengujian 148 tes unit/fitur, audit dependensi, dan pemindaian keamanan kode.
+  description: Pipeline otomasi build frontend, pengujian 383 tes unit/fitur, audit dependensi, dan pemindaian keamanan kode.
   
   on:
     - push:
@@ -81,7 +81,7 @@ pipeline:
             container:
               image: php:8.2-cli-alpine
             script: |
-              echo "Menjalankan seluruh 148 tes unit dan fitur aplikasi..."
+              echo "Menjalankan seluruh 383 tes unit dan fitur aplikasi..."
               cp .env.example .env || true
               php artisan key:generate --env=testing
               php artisan test --parallel

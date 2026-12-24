@@ -64,7 +64,7 @@
             <div class="border-b border-slate-100 pb-4">
                 <span class="text-xs font-bold uppercase tracking-wider text-yellow-600 leading-4">Pengantar Beranda</span>
                 <h2 class="text-lg font-bold text-slate-900 mt-1 leading-6">Judul Utama & Narasi Tentang P3M PKTJ</h2>
-                <p class="text-xs text-slate-500 leading-4 mt-0.5">
+                <p class="text-xs text-slate-500 leading-4 mt-1">
                     Konfigurasi teks judul utama (Hero) dan uraian profil kelembagaan yang tampil pada sisi kiri halaman Beranda.
                 </p>
             </div>
@@ -129,7 +129,7 @@
             <div class="border-b border-slate-100 pb-4">
                 <span class="text-xs font-bold uppercase tracking-wider text-yellow-600 leading-4">Media Beranda</span>
                 <h2 class="text-lg font-bold text-slate-900 mt-1 leading-6">Pengaturan Pemutar Video Profil</h2>
-                <p class="text-xs text-slate-500 leading-4 mt-0.5">
+                <p class="text-xs text-slate-500 leading-4 mt-1">
                     Video profil disematkan pada sisi kanan berdampingan dengan narasi Tentang P3M PKTJ (rasio 16:9 responsif).
                 </p>
             </div>
@@ -149,7 +149,7 @@
                                class="w-full px-4 h-11 text-xs sm:text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0B2A59] focus:border-transparent transition-all"
                                placeholder="Contoh: https://www.youtube.com/watch?v=5F_fNlPGBdQ"
                                required>
-                        <p class="text-[11px] text-slate-400 mt-1.5 leading-4">
+                        <p class="text-[11px] text-slate-400 mt-2 leading-4">
                             Mendukung tautan standar YouTube, tautan pendek (youtu.be), maupun URL embed.
                         </p>
                     </div>
@@ -194,7 +194,7 @@
                 <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold text-slate-700 leading-4">Pratinjau Pemutar Video</span>
-                        <span class="text-[10px] font-semibold uppercase tracking-wider bg-blue-100 text-[#0B2A59] px-2 py-0.5 rounded leading-3">Live Preview</span>
+                        <span class="text-[10px] font-semibold uppercase tracking-wider bg-blue-100 text-[#0B2A59] px-2 py-1 rounded leading-3">Live Preview</span>
                     </div>
 
                     <!-- 16:9 Aspect Ratio Preview Container -->
@@ -221,7 +221,7 @@
             <div class="border-b border-slate-100 pb-4">
                 <span class="text-xs font-bold uppercase tracking-wider text-yellow-600 leading-4">Seksi Berita</span>
                 <h2 class="text-lg font-bold text-slate-900 mt-1 leading-6">Pengantar Seksi Berita Terkini</h2>
-                <p class="text-xs text-slate-500 leading-4 mt-0.5">
+                <p class="text-xs text-slate-500 leading-4 mt-1">
                     Konfigurasi judul dan subjudul yang tampil pada bagian Berita Terkini di halaman Beranda.
                 </p>
             </div>

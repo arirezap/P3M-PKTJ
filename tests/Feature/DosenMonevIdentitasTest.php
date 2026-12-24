@@ -88,12 +88,15 @@ class DosenMonevIdentitasTest extends TestCase
             'status' => 'diterima',
         ]);
 
-        $response = $this->actingAs($this->dosen)->get(route('dosen.monev.index'));
+        $redirectRes = $this->actingAs($this->dosen)->get(route('dosen.monev.index'));
+        $redirectRes->assertRedirect(route('dosen.activities.index', ['fase' => 'monev']));
+
+        $response = $this->actingAs($this->dosen)
+            ->followingRedirects()
+            ->get(route('dosen.monev.index'));
 
         $response->assertOk();
-        $response->assertSee('Pemantauan & Evaluasi (Monev) Kegiatan', false);
-        $response->assertSee('1. Identitas Laporan Monev');
-        $response->assertSee('Usulan Lolos Didanai');
+        $response->assertSee('Usulan &amp; Kegiatan Saya', false);
         $response->assertSee('Menunggu Pengisian');
         $response->assertSee('Riset Evaluasi Lampu PJU Tenaga Surya Ruas Pantura');
         $response->assertSee('Isi Monev');
@@ -116,8 +119,8 @@ class DosenMonevIdentitasTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('Instrumen Pemantauan dan Evaluasi (Monev)');
-        $response->assertSee('Sub Menu 1');
-        $response->assertSee('1. Identitas Laporan Monev');
+        $response->assertSee('Verifikasi Identitas Kegiatan');
+        $response->assertSee('Ubah Identitas');
         $response->assertSee('Audit Keselamatan Tikungan Tajam Kaligua Brebes');
         $response->assertSee('Analisis komprehensif geometrik jalan pegunungan...');
         $response->assertSee('Geometrik, Tikungan, Blackspot');
@@ -125,7 +128,7 @@ class DosenMonevIdentitasTest extends TestCase
         $response->assertSee('Audit Keselamatan Blackspot');
         $response->assertSee('2026');
         $response->assertSee('Jalur Wisata Kaligua Brebes');
-        $response->assertSee('Simpan Identitas & Lanjut', false);
+        $response->assertSee('Simpan Draf');
     }
 
     public function test_dosen_cannot_access_monev_of_another_lecturer(): void
@@ -209,7 +212,8 @@ class DosenMonevIdentitasTest extends TestCase
         $response = $this->actingAs($this->dosen)->get(route('dosen.dashboard'));
 
         $response->assertOk();
-        $response->assertSee('Monev');
-        $response->assertSee('1. Identitas Laporan Monev');
+        $response->assertSee('Usulan & Kegiatan Saya');
+        $response->assertSee('1 kegiatan memerlukan tindak lanjut');
+        $response->assertSee('Pengisian Monev');
     }
 }

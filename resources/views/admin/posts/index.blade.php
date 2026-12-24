@@ -51,40 +51,40 @@
             <table class="w-full text-left border-collapse text-xs">
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-slate-700 font-semibold uppercase tracking-wider leading-4">
-                        <th class="py-3.5 px-4">Judul Publikasi</th>
-                        <th class="py-3.5 px-4">Kategori</th>
-                        <th class="py-3.5 px-4">Tanggal Terbit</th>
-                        <th class="py-3.5 px-4">Status</th>
-                        <th class="py-3.5 px-4">Penulis</th>
-                        <th class="py-3.5 px-4 text-right">Aksi</th>
+                        <th class="py-4 px-4">Judul Publikasi</th>
+                        <th class="py-4 px-4">Kategori</th>
+                        <th class="py-4 px-4">Tanggal Terbit</th>
+                        <th class="py-4 px-4">Status</th>
+                        <th class="py-4 px-4">Penulis</th>
+                        <th class="py-4 px-4 text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse($posts as $post)
                         <tr class="hover:bg-slate-50/80 transition-colors">
-                            <td class="py-3.5 px-4 max-w-sm">
+                            <td class="py-4 px-4 max-w-sm">
                                 <div class="font-bold text-slate-900 leading-5 line-clamp-1">{{ $post->judul }}</div>
-                                <div class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">{{ $post->ringkasan }}</div>
+                                <div class="text-[11px] text-slate-400 mt-1 line-clamp-1">{{ $post->ringkasan }}</div>
                                 @if($post->is_pinned)
-                                    <span class="inline-block mt-1 text-[10px] font-bold text-yellow-700 bg-yellow-50 px-2 py-0.5 rounded border border-yellow-200">Disematkan</span>
+                                    <span class="inline-block mt-1 text-[10px] font-bold text-yellow-700 bg-yellow-50 px-2 py-1 rounded border border-yellow-200">Disematkan</span>
                                 @endif
                             </td>
-                            <td class="py-3.5 px-4">
+                            <td class="py-4 px-4">
                                 <span class="px-2 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider 
                                     {{ $post->kategori === 'pengumuman' ? 'bg-amber-100 text-amber-800' : ($post->kategori === 'agenda' ? 'bg-blue-100 text-blue-800' : 'bg-slate-100 text-slate-800') }}">
                                     {{ $post->kategori }}
                                 </span>
                             </td>
-                            <td class="py-3.5 px-4 text-slate-600">
+                            <td class="py-4 px-4 text-slate-600">
                                 {{ $post->tanggal_publikasi ? $post->tanggal_publikasi->translatedFormat('d F Y') : '-' }}
                             </td>
-                            <td class="py-3.5 px-4">
-                                <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase {{ $post->status === 'published' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600' }}">
+                            <td class="py-4 px-4">
+                                <span class="px-2 py-1 rounded text-[10px] font-bold uppercase {{ $post->status === 'published' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600' }}">
                                     {{ $post->status }}
                                 </span>
                             </td>
-                            <td class="py-3.5 px-4 text-slate-500">{{ $post->author->name ?? 'Admin' }}</td>
-                            <td class="py-3.5 px-4 text-right space-x-2">
+                            <td class="py-4 px-4 text-slate-500">{{ $post->author->name ?? 'Admin' }}</td>
+                            <td class="py-4 px-4 text-right space-x-2">
                                 <a href="{{ route('admin.posts.edit', $post) }}" class="text-[#0B2A59] hover:underline font-semibold">Ubah</a>
                                 <form method="POST" action="{{ route('admin.posts.destroy', $post) }}" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus publikasi ini?');">
                                     @csrf

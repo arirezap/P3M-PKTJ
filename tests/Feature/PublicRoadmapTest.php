@@ -21,10 +21,10 @@ class PublicRoadmapTest extends TestCase
 
     public function test_public_can_access_roadmap_penelitian_page(): void
     {
-        $response = $this->get(route('profil.roadmap-penelitian'));
+        $response = $this->followingRedirects()->get(route('profil.roadmap-penelitian'));
 
         $response->assertStatus(200);
-        $response->assertSee('Roadmap Penelitian');
+        $response->assertSee('Pusat Dokumen P3M PKTJ');
         $response->assertSee('Roadmap Penelitian Keselamatan Transportasi Terpadu');
         $response->assertSee('Unduh Berkas PDF');
         $response->assertSee('iframe', false);
@@ -83,8 +83,8 @@ class PublicRoadmapTest extends TestCase
             'judul' => 'Roadmap Penelitian Keselamatan Transportasi Terpadu Edisi 2026-2031',
         ]);
 
-        // Verifikasi halaman publik langsung menampilkan judul yang diperbarui
-        $publicResponse = $this->get(route('profil.roadmap-penelitian'));
+        // Verifikasi halaman Pusat Dokumen langsung menampilkan judul yang diperbarui
+        $publicResponse = $this->followingRedirects()->get(route('profil.roadmap-penelitian'));
         $publicResponse->assertStatus(200);
         $publicResponse->assertSee('Roadmap Penelitian Keselamatan Transportasi Terpadu Edisi 2026-2031');
     }

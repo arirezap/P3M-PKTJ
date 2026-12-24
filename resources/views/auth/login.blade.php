@@ -18,13 +18,7 @@
 </head>
 <body class="bg-slate-50 text-slate-700 antialiased font-sans min-h-screen flex flex-col justify-between"
       x-data="{
-          loginInput: '{{ old('login', '') }}',
-          passwordInput: '',
-          showPassword: false,
-          fillAccount(loginVal, passVal) {
-              this.loginInput = loginVal;
-              this.passwordInput = passVal;
-          }
+          showPassword: false
       }">
 
     <!-- Top Mini Bar (Identitas Kementerian Perhubungan) -->
@@ -124,7 +118,7 @@
                             <input id="login" 
                                    name="login" 
                                    type="text" 
-                                   x-model="loginInput"
+                                   value="{{ old('login', '') }}"
                                    required 
                                    autofocus
                                    placeholder="nama@pktj.ac.id atau 10 digit NIDN"
@@ -148,7 +142,6 @@
                             <input id="password" 
                                    name="password" 
                                    :type="showPassword ? 'text' : 'password'" 
-                                   x-model="passwordInput"
                                    required 
                                    placeholder="Masukkan kata sandi akun Anda"
                                    class="w-full h-12 px-4 rounded-xl border border-slate-300 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0B2A59] focus:border-[#0B2A59] transition-colors leading-5">
@@ -177,34 +170,6 @@
                         </button>
                     </div>
                 </form>
-
-                <!-- Alat Bantu Masuk Cepat untuk Pengujian (Tester Helper) -->
-                <div class="pt-4 border-t border-slate-100 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold text-slate-600 leading-4">Pintasan Akun Uji Coba:</span>
-                        <span class="text-xs text-slate-400 leading-4">Klik untuk isi otomatis</span>
-                    </div>
-                    <div class="grid grid-cols-3 gap-2">
-                        <button type="button" 
-                                @click="fillAccount('admin@pktj.ac.id', 'password')"
-                                class="h-12 px-2 rounded-xl border border-slate-200 hover:border-[#0B2A59] hover:bg-slate-50 text-xs font-medium text-slate-700 transition-colors flex flex-col items-center justify-center leading-4">
-                            <span class="font-bold text-[#0B2A59] text-xs">Admin</span>
-                            <span class="text-slate-500 text-xs">P3M</span>
-                        </button>
-                        <button type="button" 
-                                @click="fillAccount('dosen@pktj.ac.id', 'password')"
-                                class="h-12 px-2 rounded-xl border border-slate-200 hover:border-[#0B2A59] hover:bg-slate-50 text-xs font-medium text-slate-700 transition-colors flex flex-col items-center justify-center leading-4">
-                            <span class="font-bold text-[#0B2A59] text-xs">Dosen</span>
-                            <span class="text-slate-500 text-xs">Pengusul</span>
-                        </button>
-                        <button type="button" 
-                                @click="fillAccount('reviewer@pktj.ac.id', 'password')"
-                                class="h-12 px-2 rounded-xl border border-slate-200 hover:border-[#0B2A59] hover:bg-slate-50 text-xs font-medium text-slate-700 transition-colors flex flex-col items-center justify-center leading-4">
-                            <span class="font-bold text-[#0B2A59] text-xs">Reviewer</span>
-                            <span class="text-slate-500 text-xs">Penilai</span>
-                        </button>
-                    </div>
-                </div>
 
             </div>
 

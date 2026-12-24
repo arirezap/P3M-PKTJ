@@ -13,7 +13,7 @@
             <p class="text-xs text-slate-500 mt-1 leading-4">Tambahkan publikasi ilmiah, hak kekayaan intelektual (HKI), atau produk/jasa terapan hasil riset PKTJ.</p>
         </div>
         <a href="{{ route('admin.outputs.index') }}" 
-           class="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold leading-4">
+           class="inline-flex items-center gap-2 h-10 px-4 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold leading-4">
             <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
             <span>Kembali</span>
         </a>
@@ -36,7 +36,7 @@
                     <input type="radio" name="kategori" value="publikasi" x-model="kategori" class="text-[#0B2A59] focus:ring-[#0B2A59]">
                     <div>
                         <span class="block text-xs font-bold leading-4">1. Publikasi Ilmiah</span>
-                        <span class="text-[11px] text-slate-500 block leading-3 mt-0.5">Jurnal SINTA/Scopus, Prosiding</span>
+                        <span class="text-[11px] text-slate-500 block leading-3 mt-1">Jurnal SINTA/Scopus, Prosiding</span>
                     </div>
                 </label>
 
@@ -45,7 +45,7 @@
                     <input type="radio" name="kategori" value="hki" x-model="kategori" class="text-amber-600 focus:ring-amber-500">
                     <div>
                         <span class="block text-xs font-bold leading-4">2. Hak Kekayaan Intelektual</span>
-                        <span class="text-[11px] text-slate-500 block leading-3 mt-0.5">Paten, Hak Cipta, Desain</span>
+                        <span class="text-[11px] text-slate-500 block leading-3 mt-1">Paten, Hak Cipta, Desain</span>
                     </div>
                 </label>
 
@@ -54,7 +54,7 @@
                     <input type="radio" name="kategori" value="produk" x-model="kategori" class="text-emerald-600 focus:ring-emerald-500">
                     <div>
                         <span class="block text-xs font-bold leading-4">3. Produk / Jasa Teknologi</span>
-                        <span class="text-[11px] text-slate-500 block leading-3 mt-0.5">Prototipe TKT, Sistem, Kebijakan</span>
+                        <span class="text-[11px] text-slate-500 block leading-3 mt-1">Prototipe TKT, Sistem, Kebijakan</span>
                     </div>
                 </label>
             </div>
@@ -245,7 +245,7 @@
                         Unggah Bukti Berkas PDF (Maks. 10 MB)
                     </label>
                     <input type="file" name="berkas_luaran" accept="application/pdf"
-                           class="w-full h-11 border border-slate-300 rounded-xl text-xs leading-4 file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#0B2A59] file:text-white hover:file:bg-blue-900 cursor-pointer">
+                           class="w-full h-11 border border-slate-300 rounded-xl text-xs leading-4 file:mr-4 file:py-3 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#0B2A59] file:text-white hover:file:bg-blue-900 cursor-pointer">
                     @error('berkas_luaran')
                         <p class="text-xs text-rose-500 mt-1 leading-4">{{ $message }}</p>
                     @enderror

@@ -274,7 +274,10 @@ class PublicCommunityServicePageTest extends TestCase
         $review = ProposalReview::create([
             'proposal_id' => $proposal->id,
             'reviewer_id' => $reviewer->id,
+            'tahap_review' => ProposalReview::STAGE_FINAL_REPORT,
             'status_review' => 'disetujui',
+            'disetujui_review_at' => now(),
+            'persetujuan_komitmen' => true,
         ]);
 
         $response = $this->actingAs($reviewer)->put(route('reviewer.reviews.final-report.update', $review), [
@@ -288,6 +291,12 @@ class PublicCommunityServicePageTest extends TestCase
         ]);
 
         $response->assertRedirect(route('reviewer.reviews.show', $review));
+
+        $admin = User::where('role', 'admin')->first();
+        $this->actingAs($admin)->post(route('admin.pengabdian.decide', $proposal), [
+            'tahap' => 'laporan_akhir',
+            'keputusan' => 'diterima',
+        ])->assertRedirect();
 
         $this->assertDatabaseHas('community_services', [
             'proposal_id' => $proposal->id,

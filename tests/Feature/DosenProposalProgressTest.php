@@ -89,15 +89,12 @@ class DosenProposalProgressTest extends TestCase
 
         $response = $this->actingAs($this->dosen)->get(route('dosen.proposals.progress'));
 
-        $response->assertOk();
-        $response->assertSee('Review Proposal: Progres Proposal');
-        $response->assertSee('Progres Proposal Usulan');
-        $response->assertSee('1. Terkirim');
-        $response->assertSee('2. Proses Review');
-        $response->assertSee('3. Revisi');
-        $response->assertSee('4. Keputusan');
-        $response->assertSee('5. Selesai');
-        $response->assertSee('Riset Evaluasi Keselamatan Simpang Jalan Tol');
+        $response->assertRedirect(route('dosen.activities.index', ['fase' => 'proposal']));
+
+        $page = $this->actingAs($this->dosen)->followingRedirects()->get(route('dosen.proposals.progress'));
+        $page->assertOk();
+        $page->assertSee('Usulan &amp; Kegiatan Saya', false);
+        $page->assertSee('Riset Evaluasi Keselamatan Simpang Jalan Tol');
     }
 
     public function test_dosen_sees_dual_role_card_if_they_are_also_a_reviewer(): void
@@ -111,22 +108,23 @@ class DosenProposalProgressTest extends TestCase
             'status_review' => 'menunggu',
         ]);
 
-        $response = $this->actingAs($this->dosenReviewer)->get(route('dosen.proposals.progress'));
+        $response = $this->actingAs($this->dosenReviewer)
+            ->followingRedirects()
+            ->get(route('dosen.proposals.progress'));
 
         $response->assertOk();
-        $response->assertSee('Akses Peran Ganda Aktif');
-        $response->assertSee('Dosen Pengusul & Reviewer Penilai PKTJ', false);
-        $response->assertSee('Beralih ke Portal Reviewer');
-        $response->assertSee('1 Menunggu Telaah');
+        $response->assertSee('Peran Ganda Dosen PKTJ');
+        $response->assertSee('Buka Portal Reviewer');
     }
 
     public function test_dosen_does_not_see_dual_role_card_if_they_are_not_a_reviewer(): void
     {
-        $response = $this->actingAs($this->dosen)->get(route('dosen.proposals.progress'));
+        $response = $this->actingAs($this->dosen)
+            ->followingRedirects()
+            ->get(route('dosen.proposals.progress'));
 
         $response->assertOk();
-        $response->assertDontSee('Akses Peran Ganda Aktif');
-        $response->assertDontSee('Dosen Pengusul & Reviewer Penilai PKTJ');
+        $response->assertDontSee('Peran Ganda Dosen PKTJ');
     }
 
     public function test_dosen_can_filter_proposals_by_5_stages(): void
@@ -153,33 +151,29 @@ class DosenProposalProgressTest extends TestCase
 
         $this->createProposal([
             'judul' => 'Proposal Tahap Selesai',
-            'status' => 'pelaksanaan',
+            'status' => 'archive',
         ]);
 
-        // Filter tab terkirim
-        $resTerkirim = $this->actingAs($this->dosen)->get(route('dosen.proposals.progress', ['tab' => 'terkirim']));
-        $resTerkirim->assertSee('Proposal Tahap Terkirim');
-        $resTerkirim->assertDontSee('Proposal Tahap Review');
+        // Filter fase proposal
+        $resProposal = $this->actingAs($this->dosen)->get(route('dosen.activities.index', ['fase' => 'proposal']));
+        $resProposal->assertSee('Proposal Tahap Terkirim');
+        $resProposal->assertSee('Proposal Tahap Review');
+        $resProposal->assertDontSee('Proposal Tahap Diterima');
 
-        // Filter tab proses_review
-        $resReview = $this->actingAs($this->dosen)->get(route('dosen.proposals.progress', ['tab' => 'proses_review']));
-        $resReview->assertSee('Proposal Tahap Review');
-        $resReview->assertDontSee('Proposal Tahap Terkirim');
-
-        // Filter tab revisi
-        $resRevisi = $this->actingAs($this->dosen)->get(route('dosen.proposals.progress', ['tab' => 'revisi']));
+        // Filter fase revisi
+        $resRevisi = $this->actingAs($this->dosen)->get(route('dosen.activities.index', ['fase' => 'revisi']));
         $resRevisi->assertSee('Proposal Tahap Revisi');
         $resRevisi->assertDontSee('Proposal Tahap Review');
 
-        // Filter tab diterima_ditolak
-        $resKeputusan = $this->actingAs($this->dosen)->get(route('dosen.proposals.progress', ['tab' => 'diterima_ditolak']));
-        $resKeputusan->assertSee('Proposal Tahap Diterima');
-        $resKeputusan->assertDontSee('Proposal Tahap Revisi');
+        // Filter fase monev/laporan (usulan diterima & arsip)
+        $resMonev = $this->actingAs($this->dosen)->get(route('dosen.activities.index', ['fase' => 'monev']));
+        $resMonev->assertSee('Proposal Tahap Diterima');
+        $resMonev->assertDontSee('Proposal Tahap Revisi');
 
-        // Filter tab selesai
-        $resSelesai = $this->actingAs($this->dosen)->get(route('dosen.proposals.progress', ['tab' => 'selesai']));
+        // Filter fase selesai
+        $resSelesai = $this->actingAs($this->dosen)->get(route('dosen.activities.index', ['fase' => 'selesai']));
         $resSelesai->assertSee('Proposal Tahap Selesai');
-        $resSelesai->assertDontSee('Proposal Tahap Diterima');
+        $resSelesai->assertDontSee('Proposal Tahap Terkirim');
     }
 
     public function test_dosen_can_view_proposal_progress_show_page_with_5_stages(): void

@@ -66,7 +66,7 @@
                 <img src="{{ asset('images/logoPKTJ.png') }}" alt="Logo PKTJ" class="h-9 w-auto object-contain flex-shrink-0">
                 <div class="flex flex-col min-w-0" x-show="!sidebarCollapsed" x-transition>
                     <span class="text-sm font-bold tracking-tight text-white leading-4 whitespace-nowrap">CMS P3M</span>
-                    <span class="text-[10px] text-yellow-400 font-medium leading-3 truncate max-w-[150px]">Politeknik Keselamatan Transportasi Jalan</span>
+                    <span class="text-[10px] text-yellow-400 font-medium leading-3 truncate max-w-[152px]">Politeknik Keselamatan Transportasi Jalan</span>
                 </div>
             </a>
             <!-- Tombol Toggle Kecilkan / Perbesar di Sidebar (Desktop) -->
@@ -86,7 +86,7 @@
         <!-- Panel Profil Pengguna & Saklar Peran Terpadu di Sidebar -->
         <div class="p-3 border-b border-white/10 bg-[#071D3F]">
             <div class="p-3 rounded-xl bg-white/5 border border-white/10 space-y-2">
-                <div class="flex items-center gap-2.5 min-w-0">
+                <div class="flex items-center gap-3 min-w-0">
                     <div class="w-8 h-8 rounded-full bg-yellow-500 text-slate-900 font-bold text-xs flex items-center justify-center flex-shrink-0">
                         {{ substr(Auth::user()->name, 0, 1) }}
                     </div>
@@ -100,9 +100,9 @@
                     <div x-data="{ openRoleSwitch: false }" class="relative pt-1">
                         <button @click="openRoleSwitch = !openRoleSwitch" 
                                 type="button" 
-                                class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-semibold transition-colors focus:outline-none cursor-pointer">
-                            <span class="flex items-center gap-1.5">
-                                <svg class="w-3.5 h-3.5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                                class="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-semibold transition-colors focus:outline-none cursor-pointer">
+                            <span class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
                                 <span>Pindah Peran</span>
                             </span>
                             <svg class="w-3 h-3 text-slate-300 transition-transform duration-150" :class="openRoleSwitch ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -111,20 +111,20 @@
                         <div x-show="openRoleSwitch" 
                              @click.away="openRoleSwitch = false" 
                              x-cloak 
-                             class="mt-1.5 p-1 rounded-xl bg-slate-900/95 border border-white/20 shadow-xl space-y-0.5 text-xs text-white">
+                             class="mt-2 p-1 rounded-xl bg-slate-900/95 border border-white/20 shadow-xl space-y-1 text-xs text-white">
                             <div class="px-2 py-1 text-[10px] uppercase font-bold text-slate-400">Pilih Panel Peran</div>
-                            <a href="{{ route('role.switch', 'admin') }}" class="flex items-center justify-between px-2 py-1.5 rounded-lg bg-yellow-500/20 text-yellow-300 font-semibold">
+                            <a href="{{ route('role.switch', 'admin') }}" class="flex items-center justify-between px-2 py-2 rounded-lg bg-yellow-500/20 text-yellow-300 font-semibold">
                                 <span>1. Administrator</span>
-                                <span class="text-[9px] bg-yellow-500 text-slate-900 px-1 py-0.5 rounded font-bold">Aktif</span>
+                                <span class="text-[9px] bg-yellow-500 text-slate-900 px-1 py-1 rounded font-bold">Aktif</span>
                             </a>
                             @if(Auth::user()->isPeneliti())
-                                <a href="{{ route('role.switch', 'peneliti') }}" class="flex items-center justify-between px-2 py-1.5 rounded-lg hover:bg-white/10 text-slate-200 hover:text-white font-medium transition-colors">
+                                <a href="{{ route('role.switch', 'peneliti') }}" class="flex items-center justify-between px-2 py-2 rounded-lg hover:bg-white/10 text-slate-200 hover:text-white font-medium transition-colors">
                                     <span>2. Dosen / Peneliti</span>
                                     <span class="text-[10px] text-slate-400">&rarr;</span>
                                 </a>
                             @endif
                             @if(Auth::user()->isReviewer())
-                                <a href="{{ route('role.switch', 'reviewer') }}" class="flex items-center justify-between px-2 py-1.5 rounded-lg hover:bg-white/10 text-slate-200 hover:text-white font-medium transition-colors">
+                                <a href="{{ route('role.switch', 'reviewer') }}" class="flex items-center justify-between px-2 py-2 rounded-lg hover:bg-white/10 text-slate-200 hover:text-white font-medium transition-colors">
                                     <span>3. Reviewer</span>
                                     <span class="text-[10px] text-slate-400">&rarr;</span>
                                 </a>
@@ -136,7 +136,7 @@
         </div>
 
         <!-- Menu Navigasi Sidebar (Scroll Mandiri Bebas Hambatan) -->
-        <nav class="flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-5 text-xs leading-4 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.2)_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:bg-white/20 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-white/30 [&::-webkit-scrollbar-track]:bg-transparent">
+        <nav class="flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-5 text-xs leading-4 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.2)_transparent] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:bg-white/20 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-white/30 [&::-webkit-scrollbar-track]:bg-transparent">
             
             <!-- Kelompok 1: Navigasi Utama -->
             <div class="space-y-1">
@@ -150,31 +150,36 @@
             </div>
 
             <!-- Kelompok 2: Manajemen Usulan & Penugasan (SIM P3M) -->
+            @php
+                $isAdminProposalMenuActive = request()->routeIs('admin.proposals.*', 'admin.penelitian.*', 'admin.pengabdian.*');
+                $adminUnassignedCount = Auth::check() ? \App\Services\AdminProposalWorkspaceService::countTotalUnassigned() : 0;
+            @endphp
             <div class="space-y-1">
                 <div class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 leading-4">Manajemen Usulan (SIM)</div>
                 
                 <a href="{{ route('admin.proposals.index') }}" 
-                   class="flex items-center gap-3 px-3 py-2 rounded-xl font-medium transition-colors {{ request()->routeIs('admin.proposals.*') ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
-                    <span>Proposal & Penugasan</span>
-                </a>
-
-                <a href="{{ route('admin.penelitian.index') }}" 
-                   class="flex items-center gap-3 px-3 py-2 rounded-xl font-medium transition-colors {{ request()->routeIs('admin.penelitian.*') ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
-                    <span>Usulan Penelitian</span>
-                </a>
-
-                <a href="{{ route('admin.pengabdian.index') }}" 
-                   class="flex items-center gap-3 px-3 py-2 rounded-xl font-medium transition-colors {{ request()->routeIs('admin.pengabdian.*') ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-                    <span>Usulan Pengabdian</span>
+                   class="flex items-center justify-between gap-2 px-3 py-2 min-h-[44px] rounded-xl font-medium transition-colors {{ $isAdminProposalMenuActive ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                    <span class="flex items-center gap-3 min-w-0">
+                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+                        <span class="truncate">Pengelolaan Usulan & Penugasan</span>
+                    </span>
+                    @if($adminUnassignedCount > 0)
+                        <span class="px-2 py-1 rounded-full text-xs font-bold flex-shrink-0 {{ $isAdminProposalMenuActive ? 'bg-[#0B2A59] text-white' : 'bg-yellow-400 text-slate-900' }}">
+                            {{ $adminUnassignedCount }}
+                        </span>
+                    @endif
                 </a>
 
                 <a href="{{ route('admin.users.index') }}" 
-                   class="flex items-center gap-3 px-3 py-2 rounded-xl font-medium transition-colors {{ (request()->routeIs('admin.users.*') || request()->routeIs('admin.settings.users')) ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                   class="flex items-center gap-3 px-3 py-2 min-h-[44px] rounded-xl font-medium transition-colors {{ (request()->routeIs('admin.users.*') || request()->routeIs('admin.settings.users*')) ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
                     <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-                    <span>Akun Pengguna & Peran</span>
+                    <span>Pengguna &amp; Peran</span>
+                </a>
+
+                <a href="{{ route('admin.reports.index') }}" 
+                   class="flex items-center gap-3 px-3 py-2 min-h-[44px] rounded-xl font-medium transition-colors {{ request()->routeIs('admin.reports.*') ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    <span>Laporan &amp; Statistik</span>
                 </a>
             </div>
 
@@ -234,10 +239,16 @@
             <div class="space-y-1">
                 <div class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 leading-4">Profil & Pengaturan Portal</div>
 
-                <a href="{{ route('admin.settings.users') }}" 
-                   class="flex items-center gap-3 px-3 py-2 rounded-xl font-medium transition-colors {{ (request()->routeIs('admin.settings.users*') || request()->routeIs('admin.users.*')) ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-                    <span>User & Roles (Pengaturan Peran)</span>
+                <a href="{{ route('admin.settings.schemes-periods.index') }}" 
+                   class="flex items-center gap-3 px-3 py-2 min-h-[44px] rounded-xl font-medium transition-colors {{ request()->routeIs('admin.settings.schemes-periods*') ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    <span>Skema & Periode Hibah</span>
+                </a>
+
+                <a href="{{ route('admin.settings.rubrics.index') }}" 
+                   class="flex items-center gap-3 px-3 py-2 min-h-[44px] rounded-xl font-medium transition-colors {{ request()->routeIs('admin.settings.rubrics*') ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                    <span>Rubrik Penilaian</span>
                 </a>
 
                 <a href="{{ route('admin.settings.profile') }}" 
@@ -281,13 +292,13 @@
 
         <!-- Footer Utilitas Sidebar (Selalu menempel di bagian bawah layar) -->
         <div class="flex-shrink-0 p-3 border-t border-white/10 space-y-1 text-xs bg-[#071D3F]">
-            <a href="/" target="_blank" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors leading-4">
+            <a href="/" target="_blank" class="flex items-center gap-3 px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors leading-4">
                 <svg class="w-4 h-4 flex-shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                 <span>Lihat Portal Publik</span>
             </a>
             <form method="POST" action="{{ route('logout') }}" class="m-0">
                 @csrf
-                <button type="submit" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-rose-300 hover:text-white hover:bg-rose-900/60 transition-colors leading-4 cursor-pointer font-medium">
+                <button type="submit" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-rose-300 hover:text-white hover:bg-rose-900/60 transition-colors leading-4 cursor-pointer font-medium">
                     <svg class="w-4 h-4 flex-shrink-0 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
                     <span>Keluar Sistem</span>
                 </button>
@@ -309,7 +320,7 @@
                 <!-- Desktop: Tombol Sembunyikan / Tampilkan Sidebar (Hide / Show) -->
                 <button @click="toggleHide()" 
                         type="button" 
-                        class="hidden lg:inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors shadow-2xs cursor-pointer"
+                        class="hidden lg:inline-flex items-center gap-2 h-9 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors shadow-2xs cursor-pointer"
                         :title="sidebarHidden ? 'Tampilkan Menu Sidebar' : 'Sembunyikan Menu Sidebar'">
                     <svg class="w-4 h-4 text-[#0B2A59]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/>
@@ -321,7 +332,7 @@
                 <button @click="toggleCollapse()" 
                         type="button" 
                         x-show="!sidebarHidden"
-                        class="hidden lg:inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors shadow-2xs cursor-pointer"
+                        class="hidden lg:inline-flex items-center gap-2 h-9 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors shadow-2xs cursor-pointer"
                         :title="sidebarCollapsed ? 'Perbesar Menu Sidebar' : 'Kecilkan Menu Sidebar'">
                     <svg class="w-4 h-4 text-[#0B2A59] transition-transform duration-200" :class="sidebarCollapsed ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/>
@@ -336,6 +347,7 @@
 
             <!-- Profil User Admin & Role Switcher & Logout Cepat -->
             <div class="flex items-center gap-3">
+                <x-notification-bell />
                 @if(Auth::check() && Auth::user()->isMultiRole())
                     <div x-data="{ roleSwitcherOpen: false }" class="relative">
                         <button @click="roleSwitcherOpen = !roleSwitcherOpen" 
@@ -350,10 +362,10 @@
                              @click.away="roleSwitcherOpen = false" 
                              x-cloak 
                              class="absolute right-0 mt-2 w-56 rounded-xl bg-white shadow-xl border border-slate-200 py-2 z-50 text-xs">
-                            <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 leading-4">Pilih Panel Peran</div>
+                            <div class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-400 leading-4">Pilih Panel Peran</div>
                             <a href="{{ route('role.switch', 'admin') }}" class="flex items-center justify-between px-3 py-2 bg-purple-50 text-purple-900 font-semibold">
                                 <span>Panel Administrator</span>
-                                <span class="text-[10px] bg-purple-200 text-purple-800 px-1.5 py-0.5 rounded font-bold">Aktif</span>
+                                <span class="text-[10px] bg-purple-200 text-purple-800 px-2 py-1 rounded font-bold">Aktif</span>
                             </a>
                             @if(Auth::user()->isReviewer())
                                 <a href="{{ route('role.switch', 'reviewer') }}" class="flex items-center justify-between px-3 py-2 text-slate-700 hover:bg-amber-50 hover:text-amber-900 font-medium transition-colors">
@@ -375,7 +387,7 @@
                 <div x-data="{ userMenuOpen: false }" class="relative flex items-center">
                     <button @click="userMenuOpen = !userMenuOpen" 
                             type="button" 
-                            class="flex items-center gap-2.5 p-1 rounded-xl hover:bg-slate-100 transition-colors focus:outline-none cursor-pointer">
+                            class="flex items-center gap-3 p-1 rounded-xl hover:bg-slate-100 transition-colors focus:outline-none cursor-pointer">
                         <div class="text-right hidden sm:block">
                             <div class="text-xs font-bold text-slate-900 leading-4">{{ Auth::user()->name }}</div>
                             <div class="text-[10px] text-yellow-600 font-semibold leading-3">Administrator P3M</div>
@@ -393,7 +405,7 @@
                          class="absolute right-0 top-full mt-2 w-56 rounded-xl bg-white shadow-xl border border-slate-200 py-2 z-50 text-xs">
                         <div class="px-4 py-2 border-b border-slate-100">
                             <div class="font-bold text-slate-900 leading-4 truncate">{{ Auth::user()->name }}</div>
-                            <div class="text-[10px] text-slate-500 leading-3 mt-0.5 truncate">{{ Auth::user()->email ?? Auth::user()->username }}</div>
+                            <div class="text-[10px] text-slate-500 leading-3 mt-1 truncate">{{ Auth::user()->email ?? Auth::user()->username }}</div>
                         </div>
                         <a href="/" target="_blank" class="flex items-center gap-2 px-4 py-2 text-slate-700 hover:bg-slate-50 transition-colors leading-4">
                             <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
@@ -415,7 +427,7 @@
                     @csrf
                     <button type="submit" 
                             title="Keluar Sistem"
-                            class="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-xs font-semibold text-slate-600 transition-colors shadow-2xs cursor-pointer">
+                            class="inline-flex items-center gap-2 h-9 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-xs font-semibold text-slate-600 transition-colors shadow-2xs cursor-pointer">
                         <svg class="w-4 h-4 text-slate-500 hover:text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
                         <span>Keluar</span>
                     </button>

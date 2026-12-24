@@ -37,21 +37,19 @@
             <div class="lg:col-span-3 space-y-3">
                 <div class="text-xs font-bold uppercase tracking-wider text-white leading-4">{{ $nav['footer_nav_title'] ?? 'Navigasi Utama' }}</div>
                 <ul class="text-xs space-y-2 leading-4">
-                    <li><a href="{{ route('profil.rencana-strategis') }}" class="hover:text-yellow-400 transition-colors">Rencana Strategis (Renstra)</a></li>
-                    <li><a href="{{ route('profil.roadmap-penelitian') }}" class="hover:text-yellow-400 transition-colors">Roadmap Penelitian Keselamatan</a></li>
-                    <li><a href="{{ route('profil.visi-misi') }}" class="hover:text-yellow-400 transition-colors">Visi, Misi & Tujuan</a></li>
-                    <li><a href="{{ route('profil.peneliti') }}" class="hover:text-yellow-400 transition-colors">Profil Peneliti & Dosen</a></li>
-                    <li><a href="{{ route('profil.sdm') }}" class="hover:text-yellow-400 transition-colors">Struktur Organisasi (SDM)</a></li>
-                    <li><a href="{{ route('riset.penelitian') }}" class="hover:text-yellow-400 transition-colors">Kegiatan Penelitian Terapan</a></li>
-                    <li><a href="{{ route('riset.luaran') }}" class="hover:text-yellow-400 transition-colors">Luaran Riset (Publikasi & HKI)</a></li>
-                    <li><a href="{{ route('riset.kerjasama') }}" class="hover:text-yellow-400 transition-colors">Kerjasama Penelitian</a></li>
-                    <li><a href="{{ route('pengabdian.pkm') }}" class="hover:text-yellow-400 transition-colors">Pengabdian Kepada Masyarakat</a></li>
-                    <li><a href="{{ route('pengabdian.luaran') }}" class="hover:text-yellow-400 transition-colors">Hasil Analisis Luaran PkM</a></li>
-                    <li><a href="{{ route('pengabdian.kerjasama') }}" class="hover:text-yellow-400 transition-colors">Kerjasama Pengabdian Masyarakat</a></li>
-                    <li><a href="{{ route('layanan.panduan-pedoman') }}" class="hover:text-yellow-400 transition-colors">Panduan dan Pedoman</a></li>
-                    <li><a href="{{ route('layanan.sop') }}" class="hover:text-yellow-400 transition-colors">Standar Operasional Prosedur (SOP)</a></li>
+                    <li><a href="{{ route('profil.visi-misi') }}" class="hover:text-yellow-400 transition-colors">Visi, Misi &amp; Tujuan</a></li>
+                    <li><a href="{{ route('profil.sdm') }}" class="hover:text-yellow-400 transition-colors">Struktur Organisasi &amp; SDM</a></li>
+                    <li><a href="{{ route('profil.peneliti') }}" class="hover:text-yellow-400 transition-colors">Profil Peneliti &amp; Dosen</a></li>
+                    <li><a href="{{ route('riset.penelitian') }}" class="hover:text-yellow-400 transition-colors">Riset: Kegiatan &amp; Statistik</a></li>
+                    <li><a href="{{ route('riset.luaran') }}" class="hover:text-yellow-400 transition-colors">Riset: Luaran (Publikasi &amp; HKI)</a></li>
+                    <li><a href="{{ route('riset.kerjasama') }}" class="hover:text-yellow-400 transition-colors">Riset: Kerjasama</a></li>
+                    <li><a href="{{ route('pengabdian.pkm') }}" class="hover:text-yellow-400 transition-colors">Pengabdian: Kegiatan &amp; Statistik</a></li>
+                    <li><a href="{{ route('pengabdian.luaran') }}" class="hover:text-yellow-400 transition-colors">Pengabdian: Luaran &amp; Dampak</a></li>
+                    <li><a href="{{ route('pengabdian.kerjasama') }}" class="hover:text-yellow-400 transition-colors">Pengabdian: Kerjasama</a></li>
+                    <li><a href="{{ route('pusat-dokumen.index', ['tab' => 'renstra_roadmap']) }}" class="hover:text-yellow-400 transition-colors">Pusat Dokumen: Renstra &amp; Roadmap</a></li>
+                    <li><a href="{{ route('pusat-dokumen.index', ['tab' => 'panduan']) }}" class="hover:text-yellow-400 transition-colors">Pusat Dokumen: Panduan &amp; Pedoman</a></li>
+                    <li><a href="{{ route('pusat-dokumen.index', ['tab' => 'sop']) }}" class="hover:text-yellow-400 transition-colors">Pusat Dokumen: SOP Penelitian &amp; PkM</a></li>
                     <li><a href="{{ $nav['navbar_jurnal_url'] ?? 'https://ktj.pktj.ac.id/' }}" target="_blank" rel="noopener noreferrer" class="hover:text-yellow-400 transition-colors">{{ $nav['footer_link_3_label'] ?? 'Jurnal Ilmiah PKTJ' }}</a></li>
-
                 </ul>
             </div>
 

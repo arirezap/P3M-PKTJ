@@ -69,8 +69,9 @@ class RoleSwitchTest extends TestCase
         $dashboardResponse->assertSee('Mode: Dosen / Peneliti');
         $dashboardResponse->assertSee('Pindah Peran');
         $dashboardResponse->assertSee('Buat Usulan Baru');
-        $dashboardResponse->assertSee('Usulan Penelitian');
-        $dashboardResponse->assertSee('Usulan Pengabdian');
+        $dashboardResponse->assertSee('Beranda');
+        $dashboardResponse->assertSee('Usulan & Kegiatan Saya');
+        $dashboardResponse->assertSee('Panduan & Templat', false);
     }
 
     public function test_multi_role_user_can_switch_to_reviewer(): void
@@ -86,8 +87,8 @@ class RoleSwitchTest extends TestCase
         $dashboardResponse->assertStatus(200);
         $dashboardResponse->assertSee('Mode: Reviewer');
         $dashboardResponse->assertSee('Pindah Peran');
-        $dashboardResponse->assertSee('Telaah Penelitian');
-        $dashboardResponse->assertSee('Telaah Pengabdian');
+        $dashboardResponse->assertSee('Beranda Penilai');
+        $dashboardResponse->assertSee('Daftar Penugasan');
     }
 
     public function test_multi_role_user_can_switch_to_admin(): void
@@ -103,7 +104,7 @@ class RoleSwitchTest extends TestCase
         $dashboardResponse->assertStatus(200);
         $dashboardResponse->assertSee('Mode: Administrator');
         $dashboardResponse->assertSee('Pindah Peran');
-        $dashboardResponse->assertSee('Proposal & Penugasan', false);
+        $dashboardResponse->assertSee('Pengelolaan Usulan & Penugasan', false);
     }
 
     public function test_user_cannot_switch_to_unassigned_role(): void

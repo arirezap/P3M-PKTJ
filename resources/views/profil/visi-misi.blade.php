@@ -120,7 +120,7 @@
                 @foreach($tujuanList as $index => $tujuan)
                     <div class="bg-white border border-slate-200 hover:border-[#0B2A59] rounded-2xl p-6 sm:p-8 space-y-3 shadow-sm hover:shadow transition-all duration-200">
                         <div class="flex items-center gap-2">
-                            <span class="px-2.5 py-1 rounded bg-blue-50 text-[#0B2A59] text-[11px] font-bold uppercase tracking-wider leading-3">
+                            <span class="px-3 py-1 rounded bg-blue-50 text-[#0B2A59] text-[11px] font-bold uppercase tracking-wider leading-3">
                                 Sasaran {{ $index + 1 }}
                             </span>
                         </div>

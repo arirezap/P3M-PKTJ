@@ -18,7 +18,7 @@
                             <a href="{{ route('beranda') }}" class="hover:text-[#0B2A59] transition-colors">Beranda</a>
                         </li>
                         <li>
-                            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                             </svg>
                         </li>
@@ -26,7 +26,7 @@
                             <span class="text-slate-400">Profil</span>
                         </li>
                         <li>
-                            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                             </svg>
                         </li>
@@ -143,7 +143,7 @@
                                             </div>
                                         @endforeach
                                     </div>
-                                    <div class="w-0.5 h-6 bg-slate-300"></div>
+                                    <div class="w-1 h-6 bg-slate-300"></div>
                                 </div>
                             @endif
 
@@ -161,7 +161,7 @@
                                             </div>
                                         @endforeach
                                     </div>
-                                    <div class="w-0.5 h-6 bg-slate-300"></div>
+                                    <div class="w-1 h-6 bg-slate-300"></div>
                                 </div>
                             @endif
 
@@ -179,7 +179,7 @@
                                             </div>
                                         @endforeach
                                     </div>
-                                    <div class="w-0.5 h-6 bg-slate-300"></div>
+                                    <div class="w-1 h-6 bg-slate-300"></div>
                                 </div>
                             @endif
 
@@ -198,7 +198,7 @@
                                         @endforeach
                                     </div>
                                     @if($staf->isNotEmpty())
-                                        <div class="w-0.5 h-6 bg-slate-300"></div>
+                                        <div class="w-1 h-6 bg-slate-300"></div>
                                     @endif
                                 </div>
                             @endif
@@ -208,7 +208,7 @@
                                 <div class="flex flex-col items-center">
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl w-full">
                                         @foreach($staf as $p)
-                                            <div class="bg-slate-100 border border-slate-200 rounded-2xl p-3 text-center space-y-0.5">
+                                            <div class="bg-slate-100 border border-slate-200 rounded-2xl p-3 text-center space-y-1">
                                                 <span class="text-xs font-bold uppercase tracking-wider text-slate-500">{{ $p->jabatan }}</span>
                                                 <h3 class="text-xs font-bold text-slate-800 leading-4">{{ $p->nama }}</h3>
                                                 @if($p->nip_nidn)
@@ -262,12 +262,12 @@
                                                 </div>
                                             @endif
                                             <div>
-                                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold leading-4 {{ str_contains(strtolower($personil->jabatan), 'pengarah') || str_contains(strtolower($personil->jabatan), 'direktur') ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-[#0B2A59]' }}">
+                                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold leading-4 {{ str_contains(strtolower($personil->jabatan), 'pengarah') || str_contains(strtolower($personil->jabatan), 'direktur') ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-[#0B2A59]' }}">
                                                     {{ $personil->jabatan }}
                                                 </span>
                                                 <h4 class="text-sm font-bold text-slate-900 mt-1 leading-5">{{ $personil->nama }}</h4>
                                                 @if($personil->nip_nidn)
-                                                    <p class="text-xs text-slate-500 font-mono mt-0.5">NIP: {{ $personil->nip_nidn }}</p>
+                                                    <p class="text-xs text-slate-500 font-mono mt-1">NIP: {{ $personil->nip_nidn }}</p>
                                                 @endif
                                             </div>
                                         </div>
@@ -309,12 +309,12 @@
                                                 </div>
                                             @endif
                                             <div>
-                                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-800 leading-4">
+                                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-800 leading-4">
                                                     {{ $personil->jabatan }}
                                                 </span>
                                                 <h4 class="text-sm font-bold text-slate-900 mt-1 leading-5">{{ $personil->nama }}</h4>
                                                 @if($personil->nip_nidn)
-                                                    <p class="text-xs text-slate-500 font-mono mt-0.5">NIP: {{ $personil->nip_nidn }}</p>
+                                                    <p class="text-xs text-slate-500 font-mono mt-1">NIP: {{ $personil->nip_nidn }}</p>
                                                 @endif
                                             </div>
                                         </div>
@@ -356,12 +356,12 @@
                                                 </div>
                                             @endif
                                             <div>
-                                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 leading-4">
+                                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 leading-4">
                                                     {{ $personil->jabatan }}
                                                 </span>
                                                 <h4 class="text-sm font-bold text-slate-900 mt-1 leading-5">{{ $personil->nama }}</h4>
                                                 @if($personil->nip_nidn)
-                                                    <p class="text-xs text-slate-500 font-mono mt-0.5">NIP: {{ $personil->nip_nidn }}</p>
+                                                    <p class="text-xs text-slate-500 font-mono mt-1">NIP: {{ $personil->nip_nidn }}</p>
                                                 @endif
                                             </div>
                                         </div>
@@ -422,7 +422,7 @@
                 <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
                     <span class="text-slate-500 font-mono">{{ $settings['org_sk_number'] ?? '' }}</span>
                     <a href="{{ asset('storage/' . $settings['org_chart_image']) }}" download="Bagan_Struktur_Organisasi_P3M_PKTJ"
-                       class="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl text-xs font-semibold text-white bg-[#0B2A59] hover:bg-blue-900 transition-colors leading-4">
+                       class="inline-flex items-center gap-2 h-10 px-4 rounded-xl text-xs font-semibold text-white bg-[#0B2A59] hover:bg-blue-900 transition-colors leading-4">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                         </svg>

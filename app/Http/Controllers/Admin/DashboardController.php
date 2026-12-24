@@ -7,6 +7,7 @@ use App\Models\CommunityService;
 use App\Models\Document;
 use App\Models\Post;
 use App\Models\Proposal;
+use App\Models\ProposalReview;
 use App\Models\Research;
 use App\Models\User;
 use Illuminate\View\View;
@@ -61,6 +62,12 @@ class DashboardController extends Controller
             'diterima' => Proposal::where('status', 'diterima')->count(),
             'pelaksanaan' => Proposal::where('status', 'pelaksanaan')->count(),
             'archive' => Proposal::where('status', 'archive')->count(),
+            'menunggu_keputusan' => Proposal::query()->get()->filter(fn (Proposal $p) => $p->resolveDecisionStage() !== null)->count(),
+            'terlambat_review' => ProposalReview::query()
+                ->where('status_review', '!=', ProposalReview::STATUS_SELESAI)
+                ->where('status_review', '!=', ProposalReview::STATUS_DITOLAK)
+                ->whereDate('batas_waktu_review', '<', now()->toDateString())
+                ->count(),
         ];
 
         // 5. Usulan Mendesak yang Perlu Penugasan Reviewer / Verifikasi Admin

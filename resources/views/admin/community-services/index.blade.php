@@ -84,7 +84,7 @@
                                 <div class="font-semibold text-slate-900">{{ $com->judul }}</div>
                                 @if($com->proposal)
                                     <div class="mt-1">
-                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-mono font-semibold bg-blue-50 text-[#0B2A59] border border-blue-200">
+                                        <span class="inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-mono font-semibold bg-blue-50 text-[#0B2A59] border border-blue-200">
                                             <svg class="w-4 h-4 text-[#0B2A59]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
                                             <span>SIM: {{ $com->proposal->kode_usulan ?? 'Usulan #'.$com->proposal->id }}</span>
                                         </span>
@@ -105,7 +105,7 @@
                             <td class="py-4 px-4 text-slate-700 font-medium">
                                 {{ $com->ketua_pelaksana }}
                                 @if($com->anggota)
-                                    <div class="text-xs text-slate-400 mt-0.5 truncate max-w-40 leading-4">{{ $com->anggota }}</div>
+                                    <div class="text-xs text-slate-400 mt-1 truncate max-w-40 leading-4">{{ $com->anggota }}</div>
                                 @endif
                             </td>
                             <td class="py-4 px-4 text-slate-600">{{ $com->mitra ?? '-' }}</td>
@@ -164,7 +164,7 @@
             </div>
             <p class="text-xs text-slate-500 leading-5">
                 Gunakan format kolom CSV: <br>
-                <code class="bg-slate-100 px-2 py-0.5 rounded text-xs text-slate-800 break-all">Judul, KodeProdi, Ketua, Anggota, Tahun, Skema, Mitra, Lokasi, SumberDana, Anggaran, Status, Ringkasan</code>
+                <code class="bg-slate-100 px-2 py-1 rounded text-xs text-slate-800 break-all">Judul, KodeProdi, Ketua, Anggota, Tahun, Skema, Mitra, Lokasi, SumberDana, Anggaran, Status, Ringkasan</code>
                 <br>Contoh KodeProdi: <strong>RSTJ</strong>, <strong>TRO</strong>, <strong>TO</strong>.
             </p>
             <form method="POST" action="{{ route('admin.community-services.import') }}" enctype="multipart/form-data" class="space-y-4">

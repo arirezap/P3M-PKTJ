@@ -4,7 +4,7 @@
 @section('breadcrumb', 'Pengaturan / User & Roles')
 
 @section('content')
-<div class="space-y-6" x-data="{ userModalOpen: false }">
+<div class="space-y-6" x-data="{ userModalOpen: {{ $errors->any() ? 'true' : 'false' }} }" @keydown.escape.window="userModalOpen = false">
     
     <!-- Header Modul & Tombol Tambah Pengguna -->
     <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -67,16 +67,29 @@
 
     <!-- Filter & Pencarian -->
     <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-xs">
-        <form method="GET" action="{{ route('admin.users.index') }}" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <form method="GET" action="{{ route('admin.users.index') }}" class="grid grid-cols-1 sm:grid-cols-4 gap-4">
             <input type="hidden" name="role" value="{{ $selectedRole }}">
+            <div>
+                <label for="filter_prodi" class="block text-xs font-semibold text-slate-700 mb-1 leading-4">Program Studi PKTJ</label>
+                <select id="filter_prodi" name="prodi" onchange="this.form.submit()" class="w-full min-h-[44px] border-slate-300 rounded-xl text-xs leading-4">
+                    <option value="semua" {{ ($selectedProdi ?? 'semua') === 'semua' ? 'selected' : '' }}>Semua Prodi</option>
+                    @foreach($prodis as $prodi)
+                        <option value="{{ $prodi->kode_prodi }}" {{ ($selectedProdi ?? 'semua') == $prodi->kode_prodi ? 'selected' : '' }}>
+                            {{ $prodi->jenjang }} {{ $prodi->kode_prodi }} - {{ $prodi->nama_prodi }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
             <div class="sm:col-span-3">
-                <label class="block text-xs font-semibold text-slate-700 mb-1 leading-4">Cari Nama Pengguna / Email / NIDN</label>
-                <div class="flex gap-2">
-                    <input type="text" name="search" value="{{ request('search') }}" placeholder="Ketik nama dosen, email, atau NIDN/NIP..." class="w-full h-10 px-3 border-slate-300 rounded-lg text-xs leading-4">
-                    <button type="submit" class="h-10 px-6 bg-[#0B2A59] text-white text-xs font-semibold rounded-lg hover:bg-blue-900 leading-4">Cari</button>
-                    @if(request()->filled('search'))
-                        <a href="{{ route('admin.users.index', ['role' => $selectedRole]) }}" class="h-10 px-4 border border-slate-300 text-slate-600 text-xs font-medium rounded-lg hover:bg-slate-50 flex items-center leading-4">Reset</a>
-                    @endif
+                <label for="search_user" class="block text-xs font-semibold text-slate-700 mb-1 leading-4">Cari Nama Pengguna / Email / NIDN / NIP / Jabatan</label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input id="search_user" type="text" name="search" value="{{ request('search') }}" placeholder="Ketik nama dosen, email, NIDN, NIP/NIK, atau jabatan fungsional..." class="w-full min-h-[44px] px-3 border-slate-300 rounded-xl text-xs leading-4">
+                    <div class="flex gap-2">
+                        <button type="submit" class="min-h-[44px] px-6 bg-[#0B2A59] text-white text-xs font-semibold rounded-xl hover:bg-blue-900 leading-4">Cari</button>
+                        @if(request()->filled('search') || (($selectedProdi ?? 'semua') !== 'semua'))
+                            <a href="{{ route('admin.users.index', ['role' => $selectedRole]) }}" class="min-h-[44px] px-4 border border-slate-300 text-slate-600 text-xs font-medium rounded-xl hover:bg-slate-50 flex items-center leading-4">Reset</a>
+                        @endif
+                    </div>
                 </div>
             </div>
         </form>
@@ -110,7 +123,15 @@
                                     @endif
                                     <div>
                                         <div class="font-bold text-slate-900 leading-5">{{ $usr->name }}</div>
-                                        <div class="text-xs text-slate-400 mt-1 leading-4">NIDN/NIP: {{ $usr->nidn_nip ?? '-' }}</div>
+                                        @if($usr->jabatan_fungsional)
+                                            <div class="text-xs font-semibold text-[#0B2A59] leading-4">{{ $usr->jabatan_fungsional }}</div>
+                                        @endif
+                                        <div class="text-xs text-slate-500 mt-1 leading-4">
+                                            NIDN: {{ $usr->nidn_nip ?? '-' }}
+                                            @if($usr->nip_nik)
+                                                &bull; NIP/NIK: {{ $usr->nip_nik }}
+                                            @endif
+                                        </div>
                                     </div>
                                 </div>
                             </td>
@@ -150,7 +171,7 @@
                                 </form>
                             </td>
                             <td class="py-4 px-4 text-slate-700 font-medium leading-4">
-                                {{ $usr->prodi ? $usr->prodi->kode_prodi : 'Non-Prodi' }}
+                                {{ $usr->prodiLabel() }}
                             </td>
                             <td class="py-4 px-4">
                                 @if($usr->status_aktif)
@@ -201,72 +222,94 @@
     <!-- Modal Tambah Akun Baru -->
     <div x-show="userModalOpen" x-cloak class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4">
         <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm" @click="userModalOpen = false"></div>
-        <div class="relative bg-white border border-slate-200 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-xl">
+        <div class="relative bg-white border border-slate-200 rounded-2xl max-w-xl w-full p-6 space-y-4 shadow-xl my-8">
             <div class="flex items-center justify-between pb-3 border-b border-slate-200">
                 <h3 class="text-base font-bold text-[#0B2A59] leading-6">Daftarkan Akun Pengguna Baru</h3>
-                <button @click="userModalOpen = false" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">
+                <button type="button" @click="userModalOpen = false" aria-label="Tutup Modal" class="min-h-[44px] min-w-[44px] flex items-center justify-center text-slate-400 hover:text-slate-700 rounded-xl hover:bg-slate-100">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
             <form method="POST" action="{{ route('admin.users.store') }}" class="space-y-4">
                 @csrf
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1 leading-4">Nama Lengkap &amp; Gelar <span class="text-rose-500">*</span></label>
-                    <input type="text" name="name" required placeholder="Contoh: Dr. Ir. Budi Santoso, M.T." class="w-full h-10 px-3 border-slate-300 rounded-xl text-xs">
+                    <label for="new_name" class="block text-xs font-semibold text-slate-700 mb-1 leading-4">Nama Lengkap &amp; Gelar <span class="text-rose-500">*</span></label>
+                    <input id="new_name" type="text" name="name" value="{{ old('name') }}" required placeholder="Contoh: Dr. Ir. Budi Santoso, M.T." class="w-full min-h-[44px] px-3 border-slate-300 rounded-xl text-xs">
                 </div>
-                <div class="grid grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1 leading-4">Email Pengguna <span class="text-rose-500">*</span></label>
-                        <input type="email" name="email" required placeholder="nama@pktj.ac.id" class="w-full h-10 px-3 border-slate-300 rounded-xl text-xs">
+                        <label for="new_email" class="block text-xs font-semibold text-slate-700 mb-1 leading-4">Email Pengguna <span class="text-rose-500">*</span></label>
+                        <input id="new_email" type="email" name="email" value="{{ old('email') }}" required placeholder="nama@pktj.ac.id" class="w-full min-h-[44px] px-3 border-slate-300 rounded-xl text-xs">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1 leading-4">Kata Sandi Awal <span class="text-rose-500">*</span></label>
-                        <input type="password" name="password" required placeholder="Minimal 6 karakter" class="w-full h-10 px-3 border-slate-300 rounded-xl text-xs">
+                        <label for="new_password" class="block text-xs font-semibold text-slate-700 mb-1 leading-4">Kata Sandi Awal <span class="text-rose-500">*</span></label>
+                        <input id="new_password" type="password" name="password" required placeholder="Minimal 6 karakter" class="w-full min-h-[44px] px-3 border-slate-300 rounded-xl text-xs">
                     </div>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-2 leading-4">Peran Pengguna (Dapat Memilih Lebih dari Satu) <span class="text-rose-500">*</span></label>
                     <div class="flex flex-wrap items-center gap-4 p-3 rounded-xl border border-slate-200 bg-slate-50/50">
-                        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none min-h-[44px]">
                             <input type="checkbox" name="roles[]" value="peneliti" checked class="w-4 h-4 text-[#0B2A59] border-slate-300 rounded focus:ring-[#0B2A59]">
                             <span class="text-xs font-medium text-slate-700">Peneliti</span>
                         </label>
-                        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none min-h-[44px]">
                             <input type="checkbox" name="roles[]" value="reviewer" class="w-4 h-4 text-[#0B2A59] border-slate-300 rounded focus:ring-[#0B2A59]">
                             <span class="text-xs font-medium text-slate-700">Reviewer</span>
                         </label>
-                        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none min-h-[44px]">
                             <input type="checkbox" name="roles[]" value="admin" class="w-4 h-4 text-[#0B2A59] border-slate-300 rounded focus:ring-[#0B2A59]">
                             <span class="text-xs font-medium text-slate-700">Admin</span>
                         </label>
                     </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1 leading-4">Program Studi PKTJ</label>
-                    <select name="prodi_id" class="w-full h-10 border-slate-300 rounded-xl text-xs">
-                        <option value="">Non-Prodi / Umum</option>
-                        @foreach($prodis as $prodi)
-                            <option value="{{ $prodi->id }}">{{ $prodi->kode_prodi }} - {{ $prodi->nama_prodi }}</option>
-                        @endforeach
-                    </select>
-                </div>
-                <div class="grid grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1 leading-4">NIDN / NIP</label>
-                        <input type="text" name="nidn_nip" placeholder="10 digit NIDN" class="w-full h-10 px-3 border-slate-300 rounded-xl text-xs">
+                        <label for="new_nidn" class="block text-xs font-semibold text-slate-700 mb-1 leading-4">NIDN</label>
+                        <input id="new_nidn" type="text" name="nidn_nip" value="{{ old('nidn_nip') }}" placeholder="Nomor Induk Dosen Nasional" class="w-full min-h-[44px] px-3 border-slate-300 rounded-xl text-xs">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1 leading-4">No. Kontak / WhatsApp</label>
-                        <input type="text" name="no_telp" placeholder="0812xxxxxxxx" class="w-full h-10 px-3 border-slate-300 rounded-xl text-xs">
+                        <label for="new_nip_nik" class="block text-xs font-semibold text-slate-700 mb-1 leading-4">NIP / NIK</label>
+                        <input id="new_nip_nik" type="text" name="nip_nik" value="{{ old('nip_nik') }}" placeholder="Nomor Induk Pegawai / NIK" class="w-full min-h-[44px] px-3 border-slate-300 rounded-xl text-xs">
                     </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1 leading-4">Bidang Fokus / Kepakaran</label>
-                    <input type="text" name="keahlian" placeholder="Contoh: Keselamatan Transportasi, Otomasi Kendaraan..." class="w-full h-10 px-3 border-slate-300 rounded-xl text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="new_jabatan" class="block text-xs font-semibold text-slate-700 mb-1 leading-4">Jabatan Fungsional</label>
+                        <select id="new_jabatan" name="jabatan_fungsional" class="w-full min-h-[44px] border-slate-300 rounded-xl text-xs">
+                            <option value="">-- Pilih Jabatan Fungsional --</option>
+                            @foreach(($jabatanOptions ?? \App\Models\User::JABATAN_FUNGSIONAL_OPTIONS) as $jabatan)
+                                <option value="{{ $jabatan }}" {{ old('jabatan_fungsional') === $jabatan ? 'selected' : '' }}>{{ $jabatan }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div>
+                        <label for="new_prodi" class="block text-xs font-semibold text-slate-700 mb-1 leading-4">Program Studi PKTJ</label>
+                        <select id="new_prodi" name="prodi_id" class="w-full min-h-[44px] border-slate-300 rounded-xl text-xs">
+                            <option value="">Non-Prodi / Umum</option>
+                            @foreach($prodis as $prodi)
+                                <option value="{{ $prodi->id }}" {{ old('prodi_id') == $prodi->id ? 'selected' : '' }}>{{ $prodi->jenjang }} {{ $prodi->kode_prodi }} - {{ $prodi->nama_prodi }}</option>
+                            @endforeach
+                        </select>
+                    </div>
                 </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="new_telp" class="block text-xs font-semibold text-slate-700 mb-1 leading-4">No. Kontak / WhatsApp</label>
+                        <input id="new_telp" type="text" name="no_telp" value="{{ old('no_telp') }}" placeholder="0812xxxxxxxx" class="w-full min-h-[44px] px-3 border-slate-300 rounded-xl text-xs">
+                    </div>
+                    <div>
+                        <label for="new_keahlian" class="block text-xs font-semibold text-slate-700 mb-1 leading-4">Bidang Fokus / Kepakaran</label>
+                        <input id="new_keahlian" type="text" name="keahlian" value="{{ old('keahlian') }}" placeholder="Contoh: Keselamatan Transportasi" class="w-full min-h-[44px] px-3 border-slate-300 rounded-xl text-xs">
+                    </div>
+                </div>
+                <label class="inline-flex items-center gap-2 cursor-pointer min-h-[44px]">
+                    <input type="hidden" name="status_aktif" value="0">
+                    <input type="checkbox" name="status_aktif" value="1" checked class="w-4 h-4 text-[#0B2A59] border-slate-300 rounded focus:ring-[#0B2A59]">
+                    <span class="text-xs font-semibold text-slate-700">Akun aktif &amp; tampil di Direktori Peneliti Publik</span>
+                </label>
                 <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
-                    <button type="button" @click="userModalOpen = false" class="h-10 px-4 border border-slate-300 text-xs font-semibold text-slate-700 rounded-xl hover:bg-slate-50">Batal</button>
-                    <button type="submit" class="h-10 px-6 bg-[#0B2A59] hover:bg-blue-900 text-white text-xs font-semibold rounded-xl shadow-xs">Simpan Akun</button>
+                    <button type="button" @click="userModalOpen = false" class="min-h-[44px] px-4 border border-slate-300 text-xs font-semibold text-slate-700 rounded-xl hover:bg-slate-50">Batal</button>
+                    <button type="submit" class="min-h-[44px] px-6 bg-[#0B2A59] hover:bg-blue-900 text-white text-xs font-semibold rounded-xl shadow-xs">Simpan Akun</button>
                 </div>
             </form>
         </div>

@@ -191,7 +191,7 @@
                 </svg>
                 <span>Mohon periksa kembali isian formulir:</span>
             </div>
-            <ul class="list-disc list-inside pl-4 space-y-0.5 leading-4">
+            <ul class="list-disc list-inside pl-4 space-y-1 leading-4">
                 @foreach($errors->all() as $err)
                     <li>{{ $err }}</li>
                 @endforeach
@@ -205,7 +205,7 @@
             <div>
                 <span class="text-xs font-bold uppercase tracking-wider text-yellow-600 leading-4">Bagian 1</span>
                 <h2 class="text-lg font-bold text-[#0B2A59] leading-6">Pengaturan Bagan Visual & Dasar Hukum SK</h2>
-                <p class="text-xs text-slate-500 mt-0.5 leading-4">Bagan hierarki organisasi dan surat keputusan penetapan struktur pengelola P3M.</p>
+                <p class="text-xs text-slate-500 mt-1 leading-4">Bagan hierarki organisasi dan surat keputusan penetapan struktur pengelola P3M.</p>
             </div>
             <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 leading-4">
                 Periode: {{ $settings['org_period'] ?? '-' }}
@@ -279,7 +279,7 @@
 
                         <div class="space-y-2 flex-1">
                             <input type="file" name="org_chart_image" accept="image/png,image/jpeg,image/webp"
-                                   class="block w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#0B2A59] file:text-white hover:file:bg-blue-900 cursor-pointer">
+                                   class="block w-full text-xs text-slate-500 file:mr-4 file:py-3 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#0B2A59] file:text-white hover:file:bg-blue-900 cursor-pointer">
                             <p class="text-xs text-slate-400 leading-4">Format berkas: JPG, PNG, atau WEBP. Ukuran file maksimal 3 MB. Direkomendasikan gambar diagram landscape dengan resolusi minimal 1200 x 800 pixel.</p>
                         </div>
                     </div>
@@ -301,12 +301,12 @@
             <div>
                 <span class="text-xs font-bold uppercase tracking-wider text-yellow-600 leading-4">Bagian 2</span>
                 <h2 class="text-lg font-bold text-[#0B2A59] leading-6">Susunan Pejabat & Pengurus Struktural</h2>
-                <p class="text-xs text-slate-500 mt-0.5 leading-4">
+                <p class="text-xs text-slate-500 mt-1 leading-4">
                     Geser baris (drag and drop) atau gunakan tombol panah untuk mengatur urutan hierarki personil. Perubahan langsung disimpan otomatis.
                 </p>
             </div>
             <div class="flex items-center gap-3">
-                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-50 text-[#0B2A59] text-xs font-semibold leading-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-blue-50 text-[#0B2A59] text-xs font-semibold leading-4">
                     <span x-show="isSaving" class="inline-block w-2 h-2 rounded-full bg-yellow-500 animate-ping mr-1"></span>
                     <span x-text="isSaving ? 'Menyimpan...' : 'Tersinkronisasi'"></span>
                 </div>
@@ -321,13 +321,13 @@
             <table class="w-full text-left border-collapse text-xs">
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-slate-700 font-semibold uppercase tracking-wider leading-4">
-                        <th class="py-3.5 px-3 w-12 text-center" title="Geser untuk mengatur urutan">Seret</th>
-                        <th class="py-3.5 px-3 w-16 text-center">Urutan</th>
-                        <th class="py-3.5 px-4">Nama Lengkap & NIP</th>
-                        <th class="py-3.5 px-4">Jabatan Struktural</th>
-                        <th class="py-3.5 px-4">Deskripsi Tugas & Peran</th>
-                        <th class="py-3.5 px-4 text-center">Status</th>
-                        <th class="py-3.5 px-4 text-right">Aksi</th>
+                        <th class="py-4 px-3 w-12 text-center" title="Geser untuk mengatur urutan">Seret</th>
+                        <th class="py-4 px-3 w-16 text-center">Urutan</th>
+                        <th class="py-4 px-4">Nama Lengkap & NIP</th>
+                        <th class="py-4 px-4">Jabatan Struktural</th>
+                        <th class="py-4 px-4">Deskripsi Tugas & Peran</th>
+                        <th class="py-4 px-4 text-center">Status</th>
+                        <th class="py-4 px-4 text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -343,25 +343,25 @@
                             class="hover:bg-slate-50/80 transition-all cursor-move select-none">
                             
                             <!-- Grip Drag Handle -->
-                            <td class="py-3.5 px-3 text-center text-slate-400 hover:text-[#0B2A59]">
+                            <td class="py-4 px-3 text-center text-slate-400 hover:text-[#0B2A59]">
                                 <svg class="w-4 h-4 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16" />
                                 </svg>
                             </td>
 
                             <!-- Nomor Urut & Tombol Naik/Turun -->
-                            <td class="py-3.5 px-3 text-center">
+                            <td class="py-4 px-3 text-center">
                                 <div class="flex items-center justify-center gap-1">
                                     <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-slate-100 text-[#0B2A59] font-bold text-xs"
                                           x-text="m.urutan">
                                     </span>
-                                    <div class="flex flex-col gap-0.5">
+                                    <div class="flex flex-col gap-1">
                                         <button @click="moveUp(index)" type="button" :disabled="index === 0"
-                                                class="w-4 h-3.5 flex items-center justify-center text-slate-400 hover:text-[#0B2A59] disabled:opacity-20 disabled:cursor-not-allowed">
+                                                class="w-4 h-4 flex items-center justify-center text-slate-400 hover:text-[#0B2A59] disabled:opacity-20 disabled:cursor-not-allowed">
                                             <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
                                         </button>
                                         <button @click="moveDown(index)" type="button" :disabled="index === members.length - 1"
-                                                class="w-4 h-3.5 flex items-center justify-center text-slate-400 hover:text-[#0B2A59] disabled:opacity-20 disabled:cursor-not-allowed">
+                                                class="w-4 h-4 flex items-center justify-center text-slate-400 hover:text-[#0B2A59] disabled:opacity-20 disabled:cursor-not-allowed">
                                             <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                         </button>
                                     </div>
@@ -369,7 +369,7 @@
                             </td>
 
                             <!-- Profil & Nama -->
-                            <td class="py-3.5 px-4">
+                            <td class="py-4 px-4">
                                 <div class="flex items-center gap-3">
                                     <template x-if="m.foto_url">
                                         <img :src="m.foto_url" :alt="m.nama" 
@@ -382,14 +382,14 @@
                                     </template>
                                     <div>
                                         <div class="font-bold text-slate-900 leading-5 text-sm" x-text="m.nama"></div>
-                                        <div class="text-xs text-slate-500 mt-0.5 font-mono" x-text="m.nip_nidn ? 'NIP: ' + m.nip_nidn : 'NIP: -'"></div>
+                                        <div class="text-xs text-slate-500 mt-1 font-mono" x-text="m.nip_nidn ? 'NIP: ' + m.nip_nidn : 'NIP: -'"></div>
                                     </div>
                                 </div>
                             </td>
 
                             <!-- Jabatan Struktural -->
-                            <td class="py-3.5 px-4">
-                                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold leading-4"
+                            <td class="py-4 px-4">
+                                <span class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-semibold leading-4"
                                       :class="{
                                           'bg-amber-100 text-amber-800': m.jabatan.toLowerCase().includes('pengarah') || m.jabatan.toLowerCase().includes('direktur'),
                                           'bg-blue-100 text-[#0B2A59]': m.jabatan.toLowerCase().includes('kepala') || m.jabatan.toLowerCase().includes('sekretaris') || m.jabatan.toLowerCase().includes('penanggung jawab'),
@@ -400,27 +400,27 @@
                             </td>
 
                             <!-- Deskripsi Tugas -->
-                            <td class="py-3.5 px-4 max-w-xs text-slate-600 leading-5">
+                            <td class="py-4 px-4 max-w-xs text-slate-600 leading-5">
                                 <p class="line-clamp-2 text-xs" x-text="m.deskripsi_tugas || '-'"></p>
                             </td>
 
                             <!-- Status Keaktifan -->
-                            <td class="py-3.5 px-4 text-center">
+                            <td class="py-4 px-4 text-center">
                                 <form method="POST" :action="m.toggle_url">
                                     @csrf
                                     @method('PATCH')
                                     <button type="submit" 
-                                            class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold leading-4 transition-colors"
+                                            class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold leading-4 transition-colors"
                                             :class="m.status_aktif ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'">
-                                        <span class="w-1.5 h-1.5 rounded-full mr-1.5" :class="m.status_aktif ? 'bg-emerald-500' : 'bg-slate-400'"></span>
+                                        <span class="w-2 h-2 rounded-full mr-2" :class="m.status_aktif ? 'bg-emerald-500' : 'bg-slate-400'"></span>
                                         <span x-text="m.status_aktif ? 'Aktif' : 'Nonaktif'"></span>
                                     </button>
                                 </form>
                             </td>
 
                             <!-- Tombol Aksi -->
-                            <td class="py-3.5 px-4 text-right">
-                                <div class="inline-flex items-center gap-1.5">
+                            <td class="py-4 px-4 text-right">
+                                <div class="inline-flex items-center gap-2">
                                     <button @click="openEdit(m)" type="button" 
                                             title="Ubah Data Pengurus"
                                             class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-slate-600 hover:text-[#0B2A59] hover:bg-slate-100 transition-colors">
@@ -460,7 +460,7 @@
             <div>
                 <span class="text-xs font-bold uppercase tracking-wider text-yellow-600 leading-4">Pratinjau & Edit Langsung</span>
                 <h2 class="text-lg font-bold text-[#0B2A59] leading-6">Pohon Struktur Organisasi Dinamis</h2>
-                <p class="text-xs text-slate-500 mt-0.5 leading-4">Susunan hierarki pengurus P3M. Klik pada kartu mana saja untuk mengubah data personil secara langsung.</p>
+                <p class="text-xs text-slate-500 mt-1 leading-4">Susunan hierarki pengurus P3M. Klik pada kartu mana saja untuk mengubah data personil secara langsung.</p>
             </div>
             <button @click="showTreePreview = !showTreePreview" type="button" 
                     class="inline-flex items-center gap-2 h-9 px-3 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors leading-4">
@@ -477,8 +477,8 @@
                         <template x-for="p in pengarahMembers" :key="p.id">
                             <div @click="openEdit(p)" 
                                  class="group relative bg-[#0B2A59] text-white border-2 border-yellow-400 rounded-2xl p-4 shadow-sm w-full max-w-sm text-center space-y-1 cursor-pointer hover:shadow-md hover:ring-2 hover:ring-yellow-400/50 transition-all">
-                                <div class="absolute top-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity bg-white/20 hover:bg-white/30 rounded-lg p-1 text-white" title="Ubah data pengurus">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                <div class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity bg-white/20 hover:bg-white/30 rounded-lg p-1 text-white" title="Ubah data pengurus">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                 </div>
                                 <span class="text-xs font-bold uppercase tracking-wider text-yellow-300" x-text="p.jabatan"></span>
                                 <h3 class="text-sm font-bold text-white leading-5" x-text="p.nama"></h3>
@@ -486,7 +486,7 @@
                             </div>
                         </template>
                     </div>
-                    <div class="w-0.5 h-6 bg-slate-300"></div>
+                    <div class="w-1 h-6 bg-slate-300"></div>
                 </div>
 
                 <!-- Tingkat 2: Penanggung Jawab Akademik & Riset -->
@@ -495,8 +495,8 @@
                         <template x-for="p in penanggungJawabMembers" :key="p.id">
                             <div @click="openEdit(p)" 
                                  class="group relative bg-white border-2 border-[#0B2A59] rounded-2xl p-4 shadow-sm w-full max-w-sm text-center space-y-1 cursor-pointer hover:shadow-md hover:ring-2 hover:ring-[#0B2A59]/20 transition-all">
-                                <div class="absolute top-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-100 hover:bg-slate-200 rounded-lg p-1 text-slate-700" title="Ubah data pengurus">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                <div class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-100 hover:bg-slate-200 rounded-lg p-1 text-slate-700" title="Ubah data pengurus">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                 </div>
                                 <span class="text-xs font-bold uppercase tracking-wider text-blue-700" x-text="p.jabatan"></span>
                                 <h3 class="text-sm font-bold text-[#0B2A59] leading-5" x-text="p.nama"></h3>
@@ -504,7 +504,7 @@
                             </div>
                         </template>
                     </div>
-                    <div class="w-0.5 h-6 bg-slate-300"></div>
+                    <div class="w-1 h-6 bg-slate-300"></div>
                 </div>
 
                 <!-- Tingkat 3: Pimpinan Inti P3M -->
@@ -513,8 +513,8 @@
                         <template x-for="p in pimpinanMembers" :key="p.id">
                             <div @click="openEdit(p)" 
                                  class="group relative bg-blue-50 border border-blue-200 rounded-2xl p-4 text-center space-y-1 cursor-pointer hover:bg-blue-100/60 hover:shadow-md hover:border-blue-400 transition-all">
-                                <div class="absolute top-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity bg-white rounded-lg p-1 text-[#0B2A59] shadow-xs" title="Ubah data pengurus">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                <div class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity bg-white rounded-lg p-1 text-[#0B2A59] shadow-xs" title="Ubah data pengurus">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                 </div>
                                 <span class="text-xs font-bold uppercase tracking-wider text-[#0B2A59]" x-text="p.jabatan"></span>
                                 <h3 class="text-sm font-bold text-[#0B2A59] leading-5" x-text="p.nama"></h3>
@@ -522,7 +522,7 @@
                             </div>
                         </template>
                     </div>
-                    <div class="w-0.5 h-6 bg-slate-300"></div>
+                    <div class="w-1 h-6 bg-slate-300"></div>
                 </div>
 
                 <!-- Tingkat 4: Koordinator Bidang -->
@@ -531,8 +531,8 @@
                         <template x-for="p in koordinatorMembers" :key="p.id">
                             <div @click="openEdit(p)" 
                                  class="group relative bg-white border border-slate-200 rounded-2xl p-4 text-center space-y-1 shadow-xs cursor-pointer hover:border-amber-400 hover:shadow-md transition-all">
-                                <div class="absolute top-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-100 hover:bg-slate-200 rounded-lg p-1 text-slate-700" title="Ubah data pengurus">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                <div class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-100 hover:bg-slate-200 rounded-lg p-1 text-slate-700" title="Ubah data pengurus">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                 </div>
                                 <span class="text-xs font-bold uppercase tracking-wider text-amber-600" x-text="p.jabatan"></span>
                                 <h3 class="text-xs font-bold text-slate-900 leading-4" x-text="p.nama"></h3>
@@ -540,7 +540,7 @@
                             </div>
                         </template>
                     </div>
-                    <div x-show="stafMembers.length > 0" class="w-0.5 h-6 bg-slate-300"></div>
+                    <div x-show="stafMembers.length > 0" class="w-1 h-6 bg-slate-300"></div>
                 </div>
 
                 <!-- Tingkat 5: Staf Administrasi & Pengelola SIM -->
@@ -548,9 +548,9 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl w-full">
                         <template x-for="p in stafMembers" :key="p.id">
                             <div @click="openEdit(p)" 
-                                 class="group relative bg-slate-100 border border-slate-200 rounded-2xl p-3 text-center space-y-0.5 cursor-pointer hover:border-slate-400 hover:bg-slate-200/70 hover:shadow-md transition-all">
-                                <div class="absolute top-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity bg-white rounded-lg p-1 text-slate-600" title="Ubah data pengurus">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                 class="group relative bg-slate-100 border border-slate-200 rounded-2xl p-3 text-center space-y-1 cursor-pointer hover:border-slate-400 hover:bg-slate-200/70 hover:shadow-md transition-all">
+                                <div class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity bg-white rounded-lg p-1 text-slate-600" title="Ubah data pengurus">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                 </div>
                                 <span class="text-xs font-bold uppercase tracking-wider text-slate-500" x-text="p.jabatan"></span>
                                 <h3 class="text-xs font-bold text-slate-800 leading-4" x-text="p.nama"></h3>
@@ -580,7 +580,7 @@
             <div class="flex items-center justify-between border-b border-slate-100 pb-4">
                 <div>
                     <h3 class="text-lg font-bold text-[#0B2A59] leading-6">Tambah Pengurus Baru</h3>
-                    <p class="text-xs text-slate-500 mt-0.5 leading-4">Masukkan data personil ke dalam susunan struktur organisasi P3M.</p>
+                    <p class="text-xs text-slate-500 mt-1 leading-4">Masukkan data personil ke dalam susunan struktur organisasi P3M.</p>
                 </div>
                 <button @click="addModalOpen = false" type="button" class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -626,7 +626,7 @@
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1 leading-4">Foto Profil Pengurus</label>
                     <input type="file" name="foto" accept="image/png,image/jpeg,image/webp"
-                           class="block w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200 cursor-pointer">
+                           class="block w-full text-xs text-slate-500 file:mr-4 file:py-3 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200 cursor-pointer">
                     <p class="text-xs text-slate-400 mt-1 leading-4">Format: JPG, PNG, atau WEBP. Maksimal 2 MB.</p>
                 </div>
 
@@ -667,7 +667,7 @@
             <div class="flex items-center justify-between border-b border-slate-100 pb-4">
                 <div>
                     <h3 class="text-lg font-bold text-[#0B2A59] leading-6">Ubah Data Pengurus</h3>
-                    <p class="text-xs text-slate-500 mt-0.5 leading-4">Perbarui rincian informasi dan penugasan struktural pengurus.</p>
+                    <p class="text-xs text-slate-500 mt-1 leading-4">Perbarui rincian informasi dan penugasan struktural pengurus.</p>
                 </div>
                 <button @click="editModalOpen = false" type="button" class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -718,7 +718,7 @@
                             <img :src="editData.foto_url" alt="Foto Pengurus" class="w-12 h-12 rounded-full object-cover border border-slate-300 flex-shrink-0">
                         </template>
                         <input type="file" name="foto" accept="image/png,image/jpeg,image/webp"
-                               class="block w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200 cursor-pointer">
+                               class="block w-full text-xs text-slate-500 file:mr-4 file:py-3 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200 cursor-pointer">
                     </div>
                     <p class="text-xs text-slate-400 mt-1 leading-4">Biarkan kosong jika tidak ingin mengubah foto profil.</p>
                 </div>

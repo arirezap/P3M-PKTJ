@@ -10,25 +10,34 @@ use App\Http\Controllers\Admin\OrganizationController as AdminOrganizationContro
 use App\Http\Controllers\Admin\OutputController as AdminOutputController;
 use App\Http\Controllers\Admin\PostController as AdminPostController;
 use App\Http\Controllers\Admin\ProposalController as AdminProposalController;
+use App\Http\Controllers\Admin\ReportController as AdminReportController;
 use App\Http\Controllers\Admin\ResearchController as AdminResearchController;
 use App\Http\Controllers\Admin\ResearchProposalController as AdminResearchProposalController;
+use App\Http\Controllers\Admin\ReviewRubricController as AdminReviewRubricController;
+use App\Http\Controllers\Admin\SchemePeriodController as AdminSchemePeriodController;
 use App\Http\Controllers\Admin\SettingController as AdminSettingController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RoleSwitchController;
+use App\Http\Controllers\Dosen\ActivityController as DosenActivityController;
 use App\Http\Controllers\Dosen\DashboardController as DosenDashboardController;
 use App\Http\Controllers\Dosen\FinalReportController as DosenFinalReportController;
+use App\Http\Controllers\Dosen\GuidelineController as DosenGuidelineController;
 use App\Http\Controllers\Dosen\MonevController as DosenMonevController;
 use App\Http\Controllers\Dosen\MonevProgressController as DosenMonevProgressController;
+use App\Http\Controllers\Dosen\ProfileController as DosenProfileController;
 use App\Http\Controllers\Dosen\ProposalController as DosenProposalController;
 use App\Http\Controllers\Dosen\ProposalProgressController as DosenProposalProgressController;
 use App\Http\Controllers\Dosen\ProposalRevisionController as DosenProposalRevisionController;
+use App\Http\Controllers\Dosen\PublicationController as DosenPublicationController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicCollaborationController;
 use App\Http\Controllers\PublicCommunityServiceCollaborationController;
 use App\Http\Controllers\PublicCommunityServiceController;
 use App\Http\Controllers\PublicCommunityServiceOutputController;
+use App\Http\Controllers\PublicDocumentCenterController;
 use App\Http\Controllers\PublicGuidelineController;
 use App\Http\Controllers\PublicJournalController;
 use App\Http\Controllers\PublicOutputController;
@@ -77,7 +86,10 @@ Route::prefix('pengabdian')->name('pengabdian.')->group(function () {
     Route::get('/kerjasama/{collaboration}/unduh', [PublicCommunityServiceCollaborationController::class, 'downloadDocument'])->name('kerjasama.unduh');
 });
 
-// Halaman Publik Layanan (Panduan, Pedoman Mutu & SOP)
+// Pusat Dokumen Terpadu (Renstra, Roadmap, Panduan/Pedoman, & SOP)
+Route::get('/pusat-dokumen', [PublicDocumentCenterController::class, 'index'])->name('pusat-dokumen.index');
+
+// Halaman Publik Layanan (Pengalihan ke Pusat Dokumen & Unduh Berkas)
 Route::prefix('layanan')->name('layanan.')->group(function () {
     Route::get('/', function () {
         return redirect()->route('layanan.panduan-pedoman');
@@ -122,6 +134,7 @@ Route::prefix('admin')->middleware(['auth', 'role:admin'])->name('admin.')->grou
         Route::get('/', [AdminResearchProposalController::class, 'index'])->name('index');
         Route::get('{proposal}/print', [AdminResearchProposalController::class, 'print'])->name('print');
         Route::post('{proposal}/assign-reviewer', [AdminResearchProposalController::class, 'assignReviewer'])->name('assign-reviewer');
+        Route::post('{proposal}/decide', [AdminResearchProposalController::class, 'decide'])->name('decide');
         Route::patch('{proposal}/update-status', [AdminResearchProposalController::class, 'updateStatus'])->name('update-status');
         Route::post('{proposal}/archive', [AdminResearchProposalController::class, 'archive'])->name('archive');
         Route::post('{proposal}/restore', [AdminResearchProposalController::class, 'restore'])->name('restore');
@@ -132,6 +145,7 @@ Route::prefix('admin')->middleware(['auth', 'role:admin'])->name('admin.')->grou
         Route::get('/', [AdminCommunityServiceProposalController::class, 'index'])->name('index');
         Route::get('{proposal}/print', [AdminCommunityServiceProposalController::class, 'print'])->name('print');
         Route::post('{proposal}/assign-reviewer', [AdminCommunityServiceProposalController::class, 'assignReviewer'])->name('assign-reviewer');
+        Route::post('{proposal}/decide', [AdminCommunityServiceProposalController::class, 'decide'])->name('decide');
         Route::patch('{proposal}/update-status', [AdminCommunityServiceProposalController::class, 'updateStatus'])->name('update-status');
         Route::post('{proposal}/archive', [AdminCommunityServiceProposalController::class, 'archive'])->name('archive');
         Route::post('{proposal}/restore', [AdminCommunityServiceProposalController::class, 'restore'])->name('restore');
@@ -161,10 +175,18 @@ Route::prefix('admin')->middleware(['auth', 'role:admin'])->name('admin.')->grou
     Route::post('community-service-outputs/import', [AdminCommunityServiceOutputController::class, 'import'])->name('community-service-outputs.import');
     Route::resource('community-service-outputs', AdminCommunityServiceOutputController::class)->except(['show']);
 
-    // Manajemen Usulan Proposal & Penugasan Reviewer
+    // Manajemen Usulan Proposal & Penugasan Reviewer (Meja Kerja Terpadu)
     Route::get('proposals', [AdminProposalController::class, 'index'])->name('proposals.index');
+    Route::get('proposals/{proposal}/print', [AdminProposalController::class, 'print'])->name('proposals.print');
     Route::patch('proposals/{proposal}/status', [AdminProposalController::class, 'updateStatus'])->name('proposals.update-status');
     Route::post('proposals/{proposal}/assign-reviewer', [AdminProposalController::class, 'assignReviewer'])->name('proposals.assign-reviewer');
+    Route::post('proposals/{proposal}/decide', [AdminProposalController::class, 'decide'])->name('proposals.decide');
+    Route::post('proposals/{proposal}/archive', [AdminProposalController::class, 'archive'])->name('proposals.archive');
+    Route::post('proposals/{proposal}/restore', [AdminProposalController::class, 'restore'])->name('proposals.restore');
+
+    // Laporan & Statistik Terpadu Admin
+    Route::get('laporan-statistik', [AdminReportController::class, 'index'])->name('reports.index');
+    Route::get('laporan-statistik/ekspor-csv', [AdminReportController::class, 'exportCsv'])->name('reports.export-csv');
 
     // Manajemen Pengguna & Pengaturan User & Roles (Admin, Reviewer, Peneliti)
     Route::get('users', [AdminUserController::class, 'index'])->name('users.index');
@@ -174,6 +196,22 @@ Route::prefix('admin')->middleware(['auth', 'role:admin'])->name('admin.')->grou
     Route::put('users/{user}', [AdminUserController::class, 'update'])->name('users.update');
     Route::patch('users/{user}/roles', [AdminUserController::class, 'updateRoles'])->name('users.update-roles');
     Route::patch('users/{user}/toggle-status', [AdminUserController::class, 'toggleStatus'])->name('users.toggle-status');
+
+    // CMS Pengaturan Skema, Plafon Dana, & Periode Hibah
+    Route::get('settings/skema-periode', [AdminSchemePeriodController::class, 'index'])->name('settings.schemes-periods.index');
+    Route::post('settings/skema', [AdminSchemePeriodController::class, 'storeScheme'])->name('settings.schemes.store');
+    Route::put('settings/skema/{grantScheme}', [AdminSchemePeriodController::class, 'updateScheme'])->name('settings.schemes.update');
+    Route::patch('settings/skema/{grantScheme}/toggle', [AdminSchemePeriodController::class, 'toggleScheme'])->name('settings.schemes.toggle');
+    Route::delete('settings/skema/{grantScheme}', [AdminSchemePeriodController::class, 'destroyScheme'])->name('settings.schemes.destroy');
+    Route::post('settings/periode', [AdminSchemePeriodController::class, 'storePeriod'])->name('settings.periods.store');
+    Route::put('settings/periode/{grantPeriod}', [AdminSchemePeriodController::class, 'updatePeriod'])->name('settings.periods.update');
+    Route::patch('settings/periode/{grantPeriod}/toggle', [AdminSchemePeriodController::class, 'togglePeriod'])->name('settings.periods.toggle');
+    Route::delete('settings/periode/{grantPeriod}', [AdminSchemePeriodController::class, 'destroyPeriod'])->name('settings.periods.destroy');
+
+    // CMS Pengaturan Rubrik Penilaian Dinamis
+    Route::get('settings/rubrik-penilaian', [AdminReviewRubricController::class, 'index'])->name('settings.rubrics.index');
+    Route::put('settings/rubrik-penilaian', [AdminReviewRubricController::class, 'update'])->name('settings.rubrics.update');
+    Route::post('settings/rubrik-penilaian/reset', [AdminReviewRubricController::class, 'reset'])->name('settings.rubrics.reset');
 
     // CMS Pengaturan Beranda & Video Profil
     Route::get('settings/profile', [AdminSettingController::class, 'editProfile'])->name('settings.profile');
@@ -212,6 +250,12 @@ Route::prefix('admin')->middleware(['auth', 'role:admin'])->name('admin.')->grou
 */
 Route::prefix('dosen')->middleware(['auth', 'role:dosen'])->name('dosen.')->group(function () {
     Route::get('/dashboard', [DosenDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/kegiatan', [DosenActivityController::class, 'index'])->name('activities.index');
+    Route::get('/publikasi', [DosenPublicationController::class, 'index'])->name('publications.index');
+    Route::get('/profil', [DosenProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profil', [DosenProfileController::class, 'update'])->name('profile.update');
+    Route::get('/panduan', [DosenGuidelineController::class, 'index'])->name('guidelines.index');
+    Route::get('/panduan/{document}/unduh', [DosenGuidelineController::class, 'download'])->name('guidelines.download');
 
     // Manajemen Pengajuan Usulan & RAB
     Route::resource('proposals', DosenProposalController::class)->except(['index']);
@@ -267,8 +311,11 @@ Route::prefix('dosen')->middleware(['auth', 'role:dosen'])->name('dosen.')->grou
 */
 Route::prefix('reviewer')->middleware(['auth', 'role:reviewer'])->name('reviewer.')->group(function () {
     Route::get('/dashboard', [ReviewerDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/penugasan', [ReviewerDashboardController::class, 'assignments'])->name('assignments.index');
+    Route::get('/riwayat', [ReviewerDashboardController::class, 'history'])->name('history.index');
     Route::get('/reviews/{review}', [ReviewerProposalReviewController::class, 'show'])->name('reviews.show');
     Route::post('/reviews/{review}/agree', [ReviewerProposalReviewController::class, 'agreeReview'])->name('reviews.agree');
+    Route::post('/reviews/{review}/reject', [ReviewerProposalReviewController::class, 'rejectReview'])->name('reviews.reject');
     Route::put('/reviews/{review}', [ReviewerProposalReviewController::class, 'update'])->name('reviews.update');
 
     // Penilaian Kemajuan Monev oleh Reviewer (PDF Hal. 17 & 19)
@@ -278,4 +325,15 @@ Route::prefix('reviewer')->middleware(['auth', 'role:reviewer'])->name('reviewer
     // Penilaian Laporan Akhir oleh Reviewer (PDF Hal. 17 & 19)
     Route::get('/reviews/{review}/laporan-akhir', [ReviewerProposalReviewController::class, 'finalReportShow'])->name('reviews.final-report.show');
     Route::put('/reviews/{review}/laporan-akhir', [ReviewerProposalReviewController::class, 'finalReportUpdate'])->name('reviews.final-report.update');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Pusat Pemberitahuan Dalam Aplikasi (Semua Peran Terotentikasi)
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth'])->group(function () {
+    Route::get('/pemberitahuan', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::get('/pemberitahuan/{notification}/buka', [NotificationController::class, 'open'])->name('notifications.open');
+    Route::post('/pemberitahuan/baca-semua', [NotificationController::class, 'markAllRead'])->name('notifications.mark-all-read');
 });

@@ -92,31 +92,30 @@ class DosenMonevLaporanTest extends TestCase
         ]));
 
         $response->assertOk();
-        $response->assertSee('Sub Menu 2: Laporan Monev');
-        $response->assertSee('Pertanyaan Pilihan Ganda Capaian Penelitian');
-        $response->assertSee('Pertanyaan Esai Evaluasi Pelaksanaan Kegiatan');
+        $response->assertSee('7 Butir Indikator Capaian Kinerja');
+        $response->assertSee('7 Butir Evaluasi Pelaksanaan Kegiatan');
 
-        // 7 Pertanyaan PG (format nomor 1.) s.d 7.))
-        $response->assertSee('1.) Capaian Penelitian');
-        $response->assertSee('2.) Publikasi Ilmiah');
-        $response->assertSee('3.) Sebagai pemakalah dalam pertemuan ilmiah');
-        $response->assertSee('4.) Hak Kekayaan Intelektual');
-        $response->assertSee('5.) Teknologi Tepat Guna');
-        $response->assertSee('6.) Produk/model/purwarupa/desain/Karya seni/rekayasa sosial');
-        $response->assertSee('7.) Buku ajar');
+        // 7 Pertanyaan PG
+        $response->assertSee('1. Capaian Penelitian');
+        $response->assertSee('2. Publikasi Ilmiah');
+        $response->assertSee('3. Sebagai Pemakalah dalam Pertemuan Ilmiah');
+        $response->assertSee('4. Hak Kekayaan Intelektual (HKI)');
+        $response->assertSee('5. Teknologi Tepat Guna');
+        $response->assertSee('6. Produk / Model / Purwarupa / Desain / Karya Seni / Rekayasa Sosial');
+        $response->assertSee('7. Buku Ajar');
 
-        // 7 Pertanyaan Essai (format nomor 8.) s.d 14.))
-        $response->assertSee('8.) Uraikan kegiatan penelitian yang sudah dilaksanakan sampai dengan saat ini');
-        $response->assertSee('9.) Kesesuaian Waktu Penelitian (berikan alasan bila tidak sesuai)');
-        $response->assertSee('10.) Kesesuaian Metode atau Rancangan Penelitian (berikan alasan bila tidak sesuai)');
-        $response->assertSee('11.) Kesesuaian Personalia (berikan alasan bila tidak sesuai)');
-        $response->assertSee('12.) Kesesuaiaan Anggaran/ Biaya Penelitian (berikan alasan bila tidak sesuai)');
-        $response->assertSee('13.) Kesesuaian Sarana dan Prasarana (berikan alasan bila tidak sesuai)');
-        $response->assertSee('14.) Kesesuaian Pelaksanaan dengan Usulan Penelitian (berikan alasan bila tidak sesuai)');
+        // 7 Pertanyaan Essai
+        $response->assertSee('8. Uraikan kegiatan penelitian yang sudah dilaksanakan sampai dengan saat ini');
+        $response->assertSee('9. Kesesuaian Waktu Pelaksanaan (berikan alasan bila tidak sesuai)');
+        $response->assertSee('10. Kesesuaian Metode atau Rancangan Kegiatan (berikan alasan bila tidak sesuai)');
+        $response->assertSee('11. Kesesuaian Personalia (berikan alasan bila tidak sesuai)');
+        $response->assertSee('12. Kesesuaian Anggaran / Biaya Kegiatan (berikan alasan bila tidak sesuai)');
+        $response->assertSee('13. Kesesuaian Sarana dan Prasarana (berikan alasan bila tidak sesuai)');
+        $response->assertSee('14. Kesesuaian Pelaksanaan dengan Usulan Kegiatan (berikan alasan bila tidak sesuai)');
 
         // Upload bukti luaran & Tombol Navigasi Lanjut
-        $response->assertSee('Upload bukti luaran (bila sudah ada)');
-        $response->assertSee('Simpan Laporan & Lanjut ke Konfirmasi', false);
+        $response->assertSee('Unggah Bukti Luaran Sementara (Opsional)');
+        $response->assertSee('Lanjut: Ringkasan & Kirim Monev');
     }
 
     public function test_dosen_can_save_sub_menu_2_and_redirects_to_sub_menu_3(): void
@@ -147,7 +146,7 @@ class DosenMonevLaporanTest extends TestCase
 
         $response->assertRedirect(route('dosen.monev.create', [
             'proposal' => $proposal,
-            'sub' => 3,
+            'sub' => 2,
         ]));
         $response->assertSessionHas('success');
 
@@ -195,7 +194,7 @@ class DosenMonevLaporanTest extends TestCase
 
         $response->assertRedirect(route('dosen.monev.create', [
             'proposal' => $proposal,
-            'sub' => 3,
+            'sub' => 2,
         ]));
 
         $monev = ProposalMonev::where('proposal_id', $proposal->id)->first();

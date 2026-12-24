@@ -21,10 +21,10 @@ class PublicRenstraTest extends TestCase
 
     public function test_public_can_access_rencana_strategis_page(): void
     {
-        $response = $this->get(route('profil.rencana-strategis'));
+        $response = $this->followingRedirects()->get(route('profil.rencana-strategis'));
 
         $response->assertStatus(200);
-        $response->assertSee('Rencana Strategis');
+        $response->assertSee('Pusat Dokumen P3M PKTJ');
         $response->assertSee('Dokumen Rencana Strategis Penelitian 2026-2031');
         $response->assertSee('Dokumen Rencana Strategis Pengabdian Kepada Masyarakat');
         $response->assertSee('Unduh Berkas PDF');
@@ -83,18 +83,19 @@ class PublicRenstraTest extends TestCase
             'judul' => 'Dokumen Rencana Strategis Penelitian 2026-2031 Edisi Pemutakhiran',
         ]);
 
-        // Verifikasi halaman publik langsung menampilkan judul yang diperbarui
-        $publicResponse = $this->get(route('profil.rencana-strategis'));
+        // Verifikasi halaman Pusat Dokumen langsung menampilkan judul yang diperbarui
+        $publicResponse = $this->followingRedirects()->get(route('profil.rencana-strategis'));
         $publicResponse->assertStatus(200);
         $publicResponse->assertSee('Dokumen Rencana Strategis Penelitian 2026-2031 Edisi Pemutakhiran');
     }
 
     public function test_public_views_renstra_page_with_embedded_pdf_tabs(): void
     {
-        $response = $this->get(route('profil.rencana-strategis'));
+        $response = $this->followingRedirects()->get(route('profil.rencana-strategis'));
 
         $response->assertStatus(200);
-        $response->assertSee('activeTab: \'penelitian\'', false);
+        $response->assertSee('Renstra &amp; Roadmap', false);
+        $response->assertSee('iframe', false);
         $response->assertSee('Dokumen Rencana Strategis Penelitian 2026-2031');
         $response->assertSee('Dokumen Rencana Strategis Pengabdian Kepada Masyarakat');
         $response->assertSee('Unduh Berkas PDF');
@@ -105,15 +106,15 @@ class PublicRenstraTest extends TestCase
         $admin = User::where('role', 'admin')->first();
         $dosen = User::where('role', 'dosen')->first();
 
-        $guestResponse = $this->get(route('profil.rencana-strategis'));
+        $guestResponse = $this->followingRedirects()->get(route('profil.rencana-strategis'));
         $guestResponse->assertStatus(200);
         $guestResponse->assertDontSee('Kelola Dokumen di CMS');
 
-        $adminResponse = $this->actingAs($admin)->get(route('profil.rencana-strategis'));
+        $adminResponse = $this->actingAs($admin)->followingRedirects()->get(route('profil.rencana-strategis'));
         $adminResponse->assertStatus(200);
         $adminResponse->assertDontSee('Kelola Dokumen di CMS');
 
-        $dosenResponse = $this->actingAs($dosen)->get(route('profil.rencana-strategis'));
+        $dosenResponse = $this->actingAs($dosen)->followingRedirects()->get(route('profil.rencana-strategis'));
         $dosenResponse->assertStatus(200);
         $dosenResponse->assertDontSee('Kelola Dokumen di CMS');
     }

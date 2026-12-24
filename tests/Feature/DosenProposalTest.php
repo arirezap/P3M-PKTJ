@@ -55,7 +55,7 @@ class DosenProposalTest extends TestCase
     {
         $response = $this->actingAs($this->dosen)->get(route('dosen.proposals.create'));
         $response->assertStatus(200);
-        $response->assertSee('Formulir Pendaftaran Proposal Usulan');
+        $response->assertSee('Formulir Pengajuan Proposal Usulan');
         $response->assertSee('Teknologi Rekayasa Otomotif');
     }
 
@@ -452,7 +452,7 @@ class DosenProposalTest extends TestCase
         $showResponse->assertSee('Artikel terakreditasi Sinta 2');
         $showResponse->assertSee('Tahap 1: Perakitan Sensor');
         $showResponse->assertSee('1. Terkirim');
-        $showResponse->assertSee('2. Proses Review');
+        $showResponse->assertSee('2. Proses Penilaian');
     }
 
     public function test_dosen_dashboard_filters_by_tabs(): void
@@ -503,24 +503,21 @@ class DosenProposalTest extends TestCase
         $response = $this->actingAs($this->dosen)->get(route('dosen.proposals.create'));
 
         $response->assertStatus(200);
-        $response->assertSee('Sub Menu 1');
-        $response->assertSee('Identitas Usulan Kegiatan');
-        $response->assertSee('a. Jenis Kegiatan');
-        $response->assertSee('1) Penelitian');
-        $response->assertSee('2) Pengabdian kepada Masyarakat (PKM)');
-        $response->assertSee('b. Judul Usulan Kegiatan');
-        $response->assertSee('c. Ringkasan Usulan Kegiatan (Maksimal 500 kata)');
-        $response->assertSee('d. Kata Kunci');
-        $response->assertSee('e. Bidang Fokus Prioritas');
-        $response->assertSee('f. Lama Kegiatan (Pilihan dalam Tahun)');
-        $response->assertSee('g. Topik Kegiatan');
-        $response->assertSee('h. Lokasi Penelitian / Lokus Pelaksanaan');
-        $response->assertSee('i. Usulan Biaya (Total Anggaran yang Diajukan)');
-        $response->assertSee('j. Dana Rekening Penerima Hibah');
-        $response->assertSee('Nama Bank');
-        $response->assertSee('Nomor Rekening');
-        $response->assertSee('Nama Rekening');
-        $response->assertSee('Simpan Draf Usulan');
+        $response->assertSee('1. Identitas Usulan & Skema Kegiatan');
+        $response->assertSee('Jenis Kegiatan');
+        $response->assertSee('Penelitian');
+        $response->assertSee('Pengabdian kepada Masyarakat (PKM)');
+        $response->assertSee('Judul Usulan Kegiatan');
+        $response->assertSee('Ringkasan / Abstrak Usulan (Maksimal 500 kata)');
+        $response->assertSee('Kata Kunci');
+        $response->assertSee('Bidang Fokus Prioritas');
+        $response->assertSee('Lama Kegiatan (Tahun)');
+        $response->assertSee('Topik Spesifik Kegiatan');
+        $response->assertSee('Lokasi / Lokus Pelaksanaan');
+        $response->assertSee('Estimasi Usulan Biaya (Rp)');
+        $response->assertSee('Rekening Penerima Dana');
+        $response->assertSee('Kelola Rekening di Profil');
+        $response->assertSee('Simpan Draf');
     }
 
     public function test_dosen_can_save_draft_from_identitas_usulan_with_proposed_budget(): void
@@ -567,18 +564,17 @@ class DosenProposalTest extends TestCase
         // 1. Periksa halaman create
         $response = $this->actingAs($this->dosen)->get(route('dosen.proposals.create'));
         $response->assertStatus(200);
-        $response->assertSee('Sub Menu 2');
-        $response->assertSee('Anggota Tim Pengusul');
+        $response->assertSee('2. Anggota Tim Pengusul');
         $response->assertSee('1) Anggota Dosen Internal PKTJ');
         $response->assertSee('NIDN');
         $response->assertSee('NIP/NIK');
         $response->assertSee('Jabatan Fungsional');
         $response->assertSee('Prodi Homebase');
-        $response->assertSee('2) Anggota Dosen Eksternal');
+        $response->assertSee('2) Anggota Dosen Eksternal (Opsional)');
         $response->assertSee('Asal Instansi/Institusi');
         $response->assertSee('Fakultas/Prodi');
         $response->assertSee('Negara');
-        $response->assertSee('3) Anggota Taruna / Mahasiswa PKTJ');
+        $response->assertSee('3) Anggota Taruna / Mahasiswa PKTJ (Opsional)');
         $response->assertSee('Notar');
         $response->assertSee('Angkatan');
 
@@ -596,11 +592,10 @@ class DosenProposalTest extends TestCase
 
         $responseEdit = $this->actingAs($this->dosen)->get(route('dosen.proposals.edit', $proposal));
         $responseEdit->assertStatus(200);
-        $responseEdit->assertSee('Sub Menu 2');
-        $responseEdit->assertSee('Anggota Tim Pengusul');
+        $responseEdit->assertSee('2. Anggota Tim Pengusul');
         $responseEdit->assertSee('1) Anggota Dosen Internal PKTJ');
-        $responseEdit->assertSee('2) Anggota Dosen Eksternal');
-        $responseEdit->assertSee('3) Anggota Taruna / Mahasiswa PKTJ');
+        $responseEdit->assertSee('2) Anggota Dosen Eksternal (Opsional)');
+        $responseEdit->assertSee('3) Anggota Taruna / Mahasiswa PKTJ (Opsional)');
     }
 
     public function test_dosen_can_save_draft_proposal_with_all_three_member_categories_and_detailed_fields(): void
@@ -761,12 +756,9 @@ class DosenProposalTest extends TestCase
         // 1. Periksa halaman create
         $response = $this->actingAs($this->dosen)->get(route('dosen.proposals.create'));
         $response->assertStatus(200);
-        $response->assertSee('Sub Menu 3');
-        $response->assertSee('Atribut Usulan');
-        $response->assertSee('Upload File Proposal');
-        $response->assertSee('Form Upload File Proposal');
-        $response->assertSee('Keterangan Nama File');
-        $response->assertSee('Pilih File Proposal');
+        $response->assertSee('3. Berkas Proposal & Luaran Target');
+        $response->assertSee('Naskah Proposal Lengkap (PDF, Maks. 10 MB)');
+        $response->assertSee('Keterangan / Nama Berkas Proposal (Opsional)');
 
         // 2. Periksa halaman edit
         $proposal = Proposal::create([
@@ -782,11 +774,9 @@ class DosenProposalTest extends TestCase
 
         $responseEdit = $this->actingAs($this->dosen)->get(route('dosen.proposals.edit', $proposal));
         $responseEdit->assertStatus(200);
-        $responseEdit->assertSee('Sub Menu 3');
-        $responseEdit->assertSee('Atribut Usulan');
-        $responseEdit->assertSee('Upload File Proposal');
-        $responseEdit->assertSee('Form Upload File Proposal');
-        $responseEdit->assertSee('Keterangan Nama File');
+        $responseEdit->assertSee('3. Berkas Proposal & Luaran Target');
+        $responseEdit->assertSee('Naskah Proposal Lengkap (PDF, Maks. 10 MB)');
+        $responseEdit->assertSee('Keterangan / Nama Berkas Proposal (Opsional)');
     }
 
     public function test_dosen_can_save_draft_from_atribut_usulan_with_proposal_file(): void
@@ -897,16 +887,14 @@ class DosenProposalTest extends TestCase
         // 1. Periksa halaman create
         $response = $this->actingAs($this->dosen)->get(route('dosen.proposals.create'));
         $response->assertStatus(200);
-        $response->assertSee('Sub Menu 4');
-        $response->assertSee('Luaran & Target', false);
-        $response->assertSee('a. No');
-        $response->assertSee('b. Jenis Luaran');
+        $response->assertSee('Target Luaran Kegiatan');
+        $response->assertSee('Jenis Luaran');
         $response->assertSee('Jurnal Nasional');
         $response->assertSee('Jurnal Internasional');
         $response->assertSee('HKI');
         $response->assertSee('Produk/Jasa');
         $response->assertSee('Wajib Skema');
-        $response->assertSee('Tambah Luaran');
+        $response->assertSee('Tambah Luaran Tambahan');
 
         // 2. Periksa halaman edit
         $proposal = Proposal::create([
@@ -922,10 +910,8 @@ class DosenProposalTest extends TestCase
 
         $responseEdit = $this->actingAs($this->dosen)->get(route('dosen.proposals.edit', $proposal));
         $responseEdit->assertStatus(200);
-        $responseEdit->assertSee('Sub Menu 4');
-        $responseEdit->assertSee('Luaran & Target', false);
-        $responseEdit->assertSee('a. No');
-        $responseEdit->assertSee('b. Jenis Luaran');
+        $responseEdit->assertSee('Target Luaran Kegiatan');
+        $responseEdit->assertSee('Jenis Luaran');
     }
 
     public function test_dosen_can_add_custom_luaran_from_four_standard_types(): void
@@ -1018,8 +1004,7 @@ class DosenProposalTest extends TestCase
         // 1. Periksa halaman create proposal
         $response = $this->actingAs($this->dosen)->get(route('dosen.proposals.create'));
         $response->assertStatus(200);
-        $response->assertSee('Sub Menu 5');
-        $response->assertSee('5. Rencana Anggaran');
+        $response->assertSee('4. Rencana Anggaran (RAB) & Jadwal Kegiatan');
         $response->assertSee('Tambah Rencana Anggaran');
         $response->assertSee('Jenis Pembelanjaan');
         $response->assertSee('Tahun Ke-');
@@ -1028,8 +1013,6 @@ class DosenProposalTest extends TestCase
         $response->assertSee('Biaya Satuan');
         $response->assertSee('Total');
         $response->assertSee('Form Input Rencana Anggaran');
-        $response->assertSee('Urutan Tahun Anggaran Berlaku');
-        $response->assertSee('Jenis Anggaran / Pembelanjaan');
         $response->assertSee('Penggunaan');
 
         // 2. Periksa halaman edit proposal
@@ -1046,8 +1029,7 @@ class DosenProposalTest extends TestCase
 
         $responseEdit = $this->actingAs($this->dosen)->get(route('dosen.proposals.edit', $proposal));
         $responseEdit->assertStatus(200);
-        $responseEdit->assertSee('Sub Menu 5');
-        $responseEdit->assertSee('5. Rencana Anggaran');
+        $responseEdit->assertSee('4. Rencana Anggaran (RAB) & Jadwal Kegiatan');
         $responseEdit->assertSee('Tambah Rencana Anggaran');
         $responseEdit->assertSee('Jenis Pembelanjaan');
         $responseEdit->assertSee('Detail Item');
@@ -1203,14 +1185,13 @@ class DosenProposalTest extends TestCase
         $response = $this->actingAs($this->dosen)->get(route('dosen.proposals.create'));
 
         $response->assertStatus(200);
-        $response->assertSee('Sub Menu 6');
-        $response->assertSee('6. Jadwal Kegiatan');
+        $response->assertSee('Jadwal Pelaksanaan Kegiatan');
         $response->assertSee('Tambah Jadwal Kegiatan');
         $response->assertSee('Form Input Jadwal Kegiatan');
-        $response->assertSee('1. Urutan Tahun / Tahun ke berapa');
-        $response->assertSee('2. Nama Kegiatan');
-        $response->assertSee('3. Tanggal Mulai');
-        $response->assertSee('4. Tanggal Selesai');
+        $response->assertSee('Urutan Tahun');
+        $response->assertSee('Nama Kegiatan');
+        $response->assertSee('Tanggal Mulai');
+        $response->assertSee('Tanggal Selesai');
         $response->assertSee('Simpan ke Jadwal Kegiatan');
     }
 
@@ -1334,11 +1315,9 @@ class DosenProposalTest extends TestCase
         $response = $this->actingAs($this->dosen)->get(route('dosen.proposals.create'));
 
         $response->assertStatus(200);
-        $response->assertSee('Sub Menu 7');
-        $response->assertSee('Kelengkapan Lain');
-        $response->assertSee('Ketentuan Kewajiban Mitra pada Skema Usulan');
-        $response->assertSee('Tidak Mewajibkan Mitra (Skema Mandiri)');
-        $response->assertSee('Wajib Menyertakan Mitra');
+        $response->assertSee('5. Mitra, Ringkasan & Kirim Proposal');
+        $response->assertSee('Skema Wajib Mitra');
+        $response->assertSee('Mitra Opsional');
         $response->assertSee('Nama Mitra Kerjasama');
         $response->assertSee('Bentuk Kontribusi Partisipasi Mitra');
         $response->assertSee('Dana Mitra (Dari Luar Rp)');
@@ -1492,15 +1471,11 @@ class DosenProposalTest extends TestCase
         $response = $this->actingAs($this->dosen)->get(route('dosen.proposals.create'));
 
         $response->assertStatus(200);
-        $response->assertSee('Sub Menu 8');
-        $response->assertSee('8. Konfirmasi');
-        $response->assertSee('Isian terakhir pada pengusulan proposal adalah Konfirmasi.');
-        $response->assertSee('Rekapitulasi Pra-Pengiriman Usulan Kegiatan');
-        $response->assertSee('Pernyataan Persetujuan &amp; Konfirmasi Pengusulan', false);
-        $response->assertSee('Setuju (Menyetujui Ketentuan Pengusulan P3M PKTJ)');
-        $response->assertSee('Tidak Setuju (Belum Dapat Menyetujui Ketentuan)');
-        $response->assertSee('Simpan sebagai Draf Usulan');
-        $response->assertSee('Kirimkan Usulan ke P3M PKTJ');
+        $response->assertSee('5. Mitra, Ringkasan & Kirim Proposal');
+        $response->assertSee('Ringkasan Pra-Pengiriman Usulan Kegiatan');
+        $response->assertSee('Pernyataan Pertanggungjawaban Pengusul');
+        $response->assertSee('Simpan Draf');
+        $response->assertSee('Kirim Proposal');
     }
 
     public function test_dosen_can_save_draft_when_selecting_tidak_setuju(): void

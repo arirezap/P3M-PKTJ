@@ -27,7 +27,8 @@ class AuthenticationTest extends TestCase
         $response->assertSee('Role Dosen Peneliti');
         $response->assertSee('Akses Khusus Dosen Internal PKTJ');
         $response->assertSee('Sistem hanya bisa diakses oleh dosen internal PKTJ');
-        $response->assertSee('Pintasan Akun Uji Coba:');
+        $response->assertDontSee('Pintasan Akun Uji Coba:');
+        $response->assertDontSee('fillAccount');
     }
 
     public function test_peneliti_login_page_renders_sub_menu_masuk_and_internal_guidance(): void

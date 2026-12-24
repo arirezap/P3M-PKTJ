@@ -21,22 +21,21 @@ class PublicGuidelinePageTest extends TestCase
 
     public function test_public_can_access_panduan_pedoman_page(): void
     {
-        $response = $this->get(route('layanan.panduan-pedoman'));
+        $response = $this->followingRedirects()->get(route('layanan.panduan-pedoman'));
 
         $response->assertStatus(200);
-        $response->assertSee('Panduan & Pedoman Mutu Tridharma', false);
-        $response->assertSee('Empat Pedoman Utama Pelaksanaan Tridharma');
+        $response->assertSee('Pusat Dokumen P3M PKTJ');
+        $response->assertSee('Panduan &amp; Pedoman', false);
         $response->assertSee('Pedoman Penelitian dan Pengembangan Sumberdaya Manusia');
         $response->assertSee('Pedoman Pengabdian kepada Masyarakat dan Pengembangan Kualitas Kepakaran');
         $response->assertSee('Dokumen Proses Pengabdian kepada Masyarakat');
         $response->assertSee('Buku Panduan Penggunaan Sistem Informasi (SIM P3M)');
-        $response->assertSee('Tahapan Pelaksanaan Penelitian & Pengabdian', false);
-        $response->assertSee('Tanya Jawab Seputar Panduan & Sistem', false);
+        $response->assertSee('Pratinjau Dokumen di Layar');
     }
 
     public function test_filter_by_kategori_pedoman(): void
     {
-        $response = $this->get(route('layanan.panduan-pedoman', ['kategori' => 'pedoman_penelitian']));
+        $response = $this->followingRedirects()->get(route('layanan.panduan-pedoman', ['kategori' => 'pedoman_penelitian']));
 
         $response->assertStatus(200);
         $response->assertSee('Pedoman Penelitian dan Pengembangan Sumberdaya Manusia');
@@ -44,7 +43,7 @@ class PublicGuidelinePageTest extends TestCase
 
     public function test_filter_by_kategori_pengabdian(): void
     {
-        $response = $this->get(route('layanan.panduan-pedoman', ['kategori' => 'pedoman_pengabdian']));
+        $response = $this->followingRedirects()->get(route('layanan.panduan-pedoman', ['kategori' => 'pedoman_pengabdian']));
 
         $response->assertStatus(200);
         $response->assertSee('Pedoman Pengabdian kepada Masyarakat dan Pengembangan Kualitas Kepakaran');
@@ -52,7 +51,7 @@ class PublicGuidelinePageTest extends TestCase
 
     public function test_filter_by_kategori_proses_pengabdian(): void
     {
-        $response = $this->get(route('layanan.panduan-pedoman', ['kategori' => 'proses_pengabdian']));
+        $response = $this->followingRedirects()->get(route('layanan.panduan-pedoman', ['kategori' => 'proses_pengabdian']));
 
         $response->assertStatus(200);
         $response->assertSee('Dokumen Proses Pengabdian kepada Masyarakat');
@@ -60,7 +59,7 @@ class PublicGuidelinePageTest extends TestCase
 
     public function test_filter_by_kategori_panduan_sistem(): void
     {
-        $response = $this->get(route('layanan.panduan-pedoman', ['kategori' => 'panduan_sistem']));
+        $response = $this->followingRedirects()->get(route('layanan.panduan-pedoman', ['kategori' => 'panduan_sistem']));
 
         $response->assertStatus(200);
         $response->assertSee('Buku Panduan Penggunaan Sistem Informasi (SIM P3M)');
@@ -68,7 +67,7 @@ class PublicGuidelinePageTest extends TestCase
 
     public function test_search_document_by_keyword(): void
     {
-        $response = $this->get(route('layanan.panduan-pedoman', ['q' => 'Sumberdaya']));
+        $response = $this->followingRedirects()->get(route('layanan.panduan-pedoman', ['q' => 'Sumberdaya']));
 
         $response->assertStatus(200);
         $response->assertSee('Pedoman Penelitian dan Pengembangan Sumberdaya Manusia');
@@ -159,10 +158,10 @@ class PublicGuidelinePageTest extends TestCase
 
     public function test_public_can_access_sop_page(): void
     {
-        $response = $this->get(route('layanan.sop'));
+        $response = $this->followingRedirects()->get(route('layanan.sop'));
 
         $response->assertStatus(200);
-        $response->assertSee('Standar Operasional Prosedur (SOP)');
+        $response->assertSee('Pusat Dokumen P3M PKTJ');
         $response->assertSee('SOP Bidang Penelitian');
         $response->assertSee('SOP Bidang Pengabdian kepada Masyarakat');
         $response->assertSee('Standar Operasional Prosedur (SOP) Pengusulan Riset DIPA');
@@ -171,7 +170,7 @@ class PublicGuidelinePageTest extends TestCase
 
     public function test_search_sop_by_keyword(): void
     {
-        $response = $this->get(route('layanan.sop', ['q' => 'DIPA']));
+        $response = $this->followingRedirects()->get(route('layanan.sop', ['q' => 'DIPA']));
 
         $response->assertStatus(200);
         $response->assertSee('Standar Operasional Prosedur (SOP) Pengusulan Riset DIPA');
@@ -243,16 +242,14 @@ class PublicGuidelinePageTest extends TestCase
 
     public function test_public_sop_page_renders_infographic_and_embedded_preview_elements(): void
     {
-        $response = $this->get(route('layanan.sop'));
+        $response = $this->followingRedirects()->get(route('layanan.sop'));
 
         $response->assertStatus(200);
-        $response->assertSee('Tahapan Prosedur Baku Pelaksanaan Tridharma');
-        $response->assertSee('Alur SOP Penelitian');
-        $response->assertSee('Alur SOP Pengabdian (PkM)');
-        $response->assertSee('Pengusulan & Seleksi Administrasi', false);
-        $response->assertSee('Pemetaan & Kesepakatan Mitra', false);
-        $response->assertSee('Penampil Berkas Dokumen SOP');
-        $response->assertSee('Unduh Dokumen PDF');
+        $response->assertSee('SOP Bidang Penelitian');
+        $response->assertSee('SOP Bidang Pengabdian kepada Masyarakat');
+        $response->assertSee('Pratinjau Dokumen di Layar');
+        $response->assertSee('iframe', false);
+        $response->assertSee('Unduh Berkas PDF');
     }
 
     public function test_admin_can_upload_sop_with_pdf_file(): void

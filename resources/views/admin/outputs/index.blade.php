@@ -111,45 +111,45 @@
             <table class="w-full text-left text-xs leading-5">
                 <thead class="bg-slate-50 text-slate-600 border-b border-slate-200 uppercase tracking-wider text-[11px]">
                     <tr>
-                        <th class="px-5 py-3.5">Kategori & Judul Luaran</th>
-                        <th class="px-5 py-3.5">Program Studi</th>
-                        <th class="px-5 py-3.5">Penulis / Inventor</th>
-                        <th class="px-5 py-3.5">Lisensi & Roadmap</th>
-                        <th class="px-5 py-3.5">Mitra & Realisasi Dana</th>
-                        <th class="px-5 py-3.5">Bukti Berkas</th>
-                        <th class="px-5 py-3.5 text-center">Aksi</th>
+                        <th class="px-5 py-4">Kategori & Judul Luaran</th>
+                        <th class="px-5 py-4">Program Studi</th>
+                        <th class="px-5 py-4">Penulis / Inventor</th>
+                        <th class="px-5 py-4">Lisensi & Roadmap</th>
+                        <th class="px-5 py-4">Mitra & Realisasi Dana</th>
+                        <th class="px-5 py-4">Bukti Berkas</th>
+                        <th class="px-5 py-4 text-center">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse($outputs as $output)
                         <tr class="hover:bg-slate-50/80 transition-colors">
                             <td class="px-5 py-4 max-w-xs sm:max-w-md">
-                                <div class="flex items-center gap-2 mb-1.5 flex-wrap">
+                                <div class="flex items-center gap-2 mb-2 flex-wrap">
                                     @if($output->kategori === 'publikasi')
-                                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-100 text-blue-800">Publikasi</span>
+                                        <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-100 text-blue-800">Publikasi</span>
                                     @elseif($output->kategori === 'hki')
-                                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800">HKI</span>
+                                        <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800">HKI</span>
                                     @else
-                                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800">Produk/Jasa</span>
+                                        <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800">Produk/Jasa</span>
                                     @endif
 
                                     <span class="text-slate-400 text-[11px] font-semibold">Tahun {{ $output->tahun }}</span>
 
                                     @if($output->tingkat_kesiapan_terapan)
-                                        <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-bold text-[10px]">{{ $output->tingkat_kesiapan_terapan }}</span>
+                                        <span class="px-2 py-1 rounded-md bg-slate-100 text-slate-700 font-bold text-[10px]">{{ $output->tingkat_kesiapan_terapan }}</span>
                                     @endif
                                 </div>
                                 <span class="font-bold text-slate-900 block leading-5">{{ $output->judul }}</span>
                                 
                                 @if($output->nama_jurnal_penerbit)
-                                    <p class="text-[11px] text-slate-500 mt-0.5 font-medium leading-4">{{ $output->nama_jurnal_penerbit }}</p>
+                                    <p class="text-[11px] text-slate-500 mt-1 font-medium leading-4">{{ $output->nama_jurnal_penerbit }}</p>
                                 @endif
                                 @if($output->nomor_registrasi_hki)
-                                    <p class="text-[11px] text-amber-700 font-semibold mt-0.5 leading-4">No. Registrasi: {{ $output->nomor_registrasi_hki }}</p>
+                                    <p class="text-[11px] text-amber-700 font-semibold mt-1 leading-4">No. Registrasi: {{ $output->nomor_registrasi_hki }}</p>
                                 @endif
                             </td>
                             <td class="px-5 py-4 whitespace-nowrap">
-                                <span class="px-2.5 py-1 rounded-lg bg-[#0B2A59]/10 text-[#0B2A59] font-bold text-[11px]">
+                                <span class="px-3 py-1 rounded-lg bg-[#0B2A59]/10 text-[#0B2A59] font-bold text-[11px]">
                                     {{ $output->prodi->kode_prodi ?? '-' }}
                                 </span>
                             </td>
@@ -158,7 +158,7 @@
                             </td>
                             <td class="px-5 py-4">
                                 <div class="space-y-1">
-                                    <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded leading-4">
+                                    <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-1 rounded leading-4">
                                         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                                         <span>{{ $output->lisensi ?? 'Lisensi Standar' }}</span>
                                     </span>
@@ -167,7 +167,7 @@
                             </td>
                             <td class="px-5 py-4">
                                 <span class="text-slate-800 font-semibold block leading-4">{{ $output->mitra_kerjasama ?? 'Mandiri / PKTJ' }}</span>
-                                <span class="text-[11px] text-slate-500 block mt-0.5 leading-4">
+                                <span class="text-[11px] text-slate-500 block mt-1 leading-4">
                                     {{ $output->sumber_dana ?? 'DIPA PKTJ' }} • Rp {{ number_format($output->realisasi_dana ?? 0, 0, ',', '.') }}
                                 </span>
                             </td>
@@ -175,16 +175,16 @@
                                 <div class="flex items-center gap-2">
                                     @if($output->berkas_luaran)
                                         <a href="{{ asset('storage/' . $output->berkas_luaran) }}" target="_blank"
-                                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold text-[11px] leading-4" title="Lihat Berkas Dokumen PDF">
-                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                           class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold text-[11px] leading-4" title="Lihat Berkas Dokumen PDF">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                                             <span>PDF</span>
                                         </a>
                                     @endif
 
                                     @if($output->link_dokumen)
                                         <a href="{{ $output->link_dokumen }}" target="_blank" rel="noopener noreferrer"
-                                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 font-semibold text-[11px] leading-4" title="Buka Tautan Luar (DOI/SINTA/DJKI)">
-                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                           class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 font-semibold text-[11px] leading-4" title="Buka Tautan Luar (DOI/SINTA/DJKI)">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                                             <span>URL</span>
                                         </a>
                                     @endif
@@ -196,13 +196,13 @@
                             </td>
                             <td class="px-5 py-4 whitespace-nowrap text-center">
                                 <div class="flex items-center justify-center gap-2">
-                                    <a href="{{ route('admin.outputs.edit', $output) }}" class="p-1.5 rounded-lg text-blue-600 hover:bg-blue-50 transition-colors" title="Ubah Data">
+                                    <a href="{{ route('admin.outputs.edit', $output) }}" class="p-2 rounded-lg text-blue-600 hover:bg-blue-50 transition-colors" title="Ubah Data">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                     </a>
                                     <form action="{{ route('admin.outputs.destroy', $output) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data luaran penelitian ini?');">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 transition-colors" title="Hapus Data">
+                                        <button type="submit" class="p-2 rounded-lg text-rose-600 hover:bg-rose-50 transition-colors" title="Hapus Data">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                         </button>
                                     </form>

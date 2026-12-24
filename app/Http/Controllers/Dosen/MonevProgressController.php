@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Dosen;
 
 use App\Http\Controllers\Controller;
 use App\Models\Proposal;
-use App\Models\ProposalReview;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -19,7 +18,7 @@ class MonevProgressController extends Controller
      */
     public const STAGE_STATUSES = [
         'terkirim' => ['terkirim', 'diajukan'],
-        'proses_penilaian' => ['proses_penilaian', 'dalam_penilaian', 'revisi'],
+        'proses_penilaian' => ['proses_penilaian', 'dalam_penilaian', 'menunggu_keputusan', 'revisi'],
         'selesai' => ['dinilai', 'selesai'],
     ];
 
@@ -52,88 +51,20 @@ class MonevProgressController extends Controller
     }
 
     /**
-     * Menampilkan daftar progres pengajuan Monev (1. Progres Monev) milik dosen.
+     * Alihkan rute daftar progres Monev lama secara aman ke halaman terpadu Usulan & Kegiatan Saya.
      */
-    public function index(Request $request): View
+    public function index(Request $request): RedirectResponse
     {
-        $user = Auth::user();
-        $tahap = $request->query('tahap', 'semua');
-        $jenis = $request->query('jenis', 'semua');
-        $search = trim((string) $request->query('search', ''));
+        $jenis = $request->query('jenis');
+        $tahap = $request->query('tahap');
+        $search = $request->query('search');
 
-        $submittedBaseQuery = Proposal::with(['prodi', 'monev', 'reviews.reviewer.prodi'])
-            ->where('user_id', $user->id)
-            ->whereHas('monev', function ($q) {
-                $q->where('status_monev', '!=', 'draft');
-            });
-
-        $allSubmitted = (clone $submittedBaseQuery)->latest('updated_at')->get();
-
-        $draftMonevCount = Proposal::where('user_id', $user->id)
-            ->whereHas('monev', function ($q) {
-                $q->where('status_monev', 'draft');
-            })
-            ->count();
-
-        $stageCounts = [
-            'semua' => $allSubmitted->count(),
-            'terkirim' => $allSubmitted->filter(fn ($p) => self::resolveStage($p->monev?->status_monev) === 1)->count(),
-            'proses_penilaian' => $allSubmitted->filter(fn ($p) => self::resolveStage($p->monev?->status_monev) === 2)->count(),
-            'selesai' => $allSubmitted->filter(fn ($p) => self::resolveStage($p->monev?->status_monev) === 3)->count(),
-        ];
-
-        $query = clone $submittedBaseQuery;
-
-        if (array_key_exists($tahap, self::STAGE_STATUSES)) {
-            $targetStatuses = self::STAGE_STATUSES[$tahap];
-            $query->whereHas('monev', function ($q) use ($targetStatuses) {
-                $q->whereIn('status_monev', $targetStatuses);
-            });
-        }
-
-        if (in_array($jenis, ['penelitian', 'pengabdian'], true)) {
-            $query->where('jenis', $jenis);
-        }
-
-        if ($search !== '') {
-            $query->where(function ($q) use ($search) {
-                $q->where('judul', 'like', "%{$search}%")
-                    ->orWhere('kode_usulan', 'like', "%{$search}%");
-            });
-        }
-
-        $proposals = $query->latest('updated_at')->paginate(10)->withQueryString();
-
-        // Konteks peran ganda PKTJ: dosen dapat berperan sebagai pengusul maupun penilai Monev
-        $isReviewer = $user->isReviewer();
-        $pendingMonevReviewCount = 0;
-        $totalMonevReviewCount = 0;
-
-        if ($isReviewer) {
-            $assignedWithMonev = ProposalReview::where('reviewer_id', $user->id)
-                ->whereHas('proposal.monev', function ($q) {
-                    $q->where('status_monev', '!=', 'draft');
-                })
-                ->with('proposal.monev')
-                ->get();
-
-            $totalMonevReviewCount = $assignedWithMonev->count();
-            $pendingMonevReviewCount = $assignedWithMonev
-                ->filter(fn ($rev) => self::resolveStage($rev->proposal?->monev?->status_monev) < 3)
-                ->count();
-        }
-
-        return view('dosen.monev.progress.index', compact(
-            'proposals',
-            'tahap',
-            'jenis',
-            'search',
-            'stageCounts',
-            'draftMonevCount',
-            'isReviewer',
-            'pendingMonevReviewCount',
-            'totalMonevReviewCount'
-        ));
+        return redirect()->route('dosen.activities.index', array_filter([
+            'tab' => in_array($jenis, ['penelitian', 'pengabdian'], true) ? $jenis : null,
+            'fase' => 'monev',
+            'tahap' => ($tahap && $tahap !== 'semua') ? $tahap : null,
+            'search' => $search ?: null,
+        ]));
     }
 
     /**

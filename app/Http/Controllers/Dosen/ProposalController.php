@@ -4,11 +4,17 @@ namespace App\Http\Controllers\Dosen;
 
 use App\Http\Controllers\Controller;
 use App\Models\Collaboration;
+use App\Models\GrantPeriod;
 use App\Models\Prodi;
 use App\Models\Proposal;
+use App\Models\ProposalBudget;
+use App\Models\ProposalReview;
 use App\Models\User;
+use App\Services\InAppNotificationService;
+use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -31,20 +37,30 @@ class ProposalController extends Controller
             ->filter(fn ($u) => $u->isDosen())
             ->values();
 
-        $kategoriBelanja = [
-            'bahan_habis_pakai' => 'Belanja Bahan Habis Pakai & ATK',
-            'sewa_alat' => 'Sewa Peralatan Lab / Pengujian Lapangan',
-            'perjalanan_lapangan' => 'Perjalanan Dinas & Survei Lapangan',
-            'honorarium' => 'Honorarium Pembantu Peneliti / Surveyor',
-            'publikasi_diseminasi' => 'Biaya Publikasi Jurnal & Pendaftaran HKI',
-            'lainnya' => 'Operasional & Pelaporan Akhir',
-        ];
+        $dosenDirectory = $this->buildDosenDirectory($dosenList);
+
+        $kategoriBelanja = ProposalBudget::CATEGORIES;
+        $schemeCatalog = Proposal::allSchemes();
+        $fundingSources = Proposal::FUNDING_SOURCES;
+        $tahunOptions = $this->availableYears();
+        $proposalWindow = GrantPeriod::stageWindow('proposal');
 
         $activeCollaborations = Collaboration::where('status_kerjasama', 'aktif')
             ->orderBy('nama_mitra')
             ->get();
 
-        return view('dosen.proposals.create', compact('user', 'prodis', 'dosenList', 'kategoriBelanja', 'activeCollaborations'));
+        return view('dosen.proposals.create', compact(
+            'user',
+            'prodis',
+            'dosenList',
+            'dosenDirectory',
+            'kategoriBelanja',
+            'schemeCatalog',
+            'fundingSources',
+            'tahunOptions',
+            'proposalWindow',
+            'activeCollaborations'
+        ));
     }
 
     /**
@@ -54,13 +70,25 @@ class ProposalController extends Controller
     {
         $user = Auth::user();
 
+        $actionType = (string) $request->input('action_type', 'draft');
+        $isDraft = $actionType === 'draft';
+
+        if (! $isDraft) {
+            $proposalWindow = GrantPeriod::stageWindow('proposal');
+            if (! $proposalWindow['open']) {
+                return back()->withInput()->withErrors([
+                    'skema' => $proposalWindow['message'],
+                ])->with('error', $proposalWindow['message']);
+            }
+        }
+
         $rules = [
             'jenis' => 'required|in:penelitian,pengabdian',
             'judul' => 'required|string|max:500',
             'abstrak' => 'nullable|string',
-            'prodi_id' => 'required|exists:prodis,id',
-            'skema' => 'required|string|max:150',
-            'tahun_anggaran' => 'required|integer|digits:4',
+            'prodi_id' => $isDraft ? 'nullable|exists:prodis,id' : 'required|exists:prodis,id',
+            'skema' => $isDraft ? 'nullable|string|max:150' : 'required|string|max:150',
+            'tahun_anggaran' => $isDraft ? 'nullable|integer|min:2020|max:2035' : 'required|integer|min:2020|max:2035',
             'sumber_dana' => 'nullable|string|max:100',
             'kata_kunci' => 'nullable|string|max:255',
             'bidang_fokus' => 'nullable|string|max:150',
@@ -106,7 +134,7 @@ class ProposalController extends Controller
             'members.*.status_anggota' => 'nullable|string|max:100',
             'members.*.tugas' => 'nullable|string|max:255',
             'budgets' => 'nullable|array',
-            'budgets.*.kategori_belanja' => 'required_with:budgets|string|max:50',
+            'budgets.*.kategori_belanja' => 'required_with:budgets|in:'.implode(',', array_keys(ProposalBudget::CATEGORIES)),
             'budgets.*.tahun_ke' => 'nullable|integer|min:1|max:5',
             'budgets.*.uraian' => 'required_with:budgets|string|max:255',
             'budgets.*.detail_item' => 'nullable|string|max:255',
@@ -117,10 +145,12 @@ class ProposalController extends Controller
             'budgets.*.total_harga' => 'nullable|numeric|min:0',
         ];
 
+        $mitraWajib = Proposal::isMitraWajib($request->input('skema'), $request->boolean('mitra_wajib'));
+
         if ($request->action_type === 'diajukan') {
             $rules['file_proposal'] = 'required|file|mimes:pdf|max:10240';
             $rules['persetujuan_konfirmasi'] = 'required|accepted';
-            if ($request->boolean('mitra_wajib')) {
+            if ($mitraWajib) {
                 $rules['nama_mitra'] = 'required|string|max:255';
                 $rules['dana_mitra'] = 'required|numeric|min:0';
                 $rules['file_mitra'] = 'required|file|mimes:pdf|max:10240';
@@ -134,11 +164,17 @@ class ProposalController extends Controller
             'file_mitra.required' => 'Dokumen pendukung / surat kesediaan mitra wajib diunggah (format PDF, maks 10MB) karena skema usulan ini mewajibkan mitra.',
             'file_mitra.mimes' => 'Dokumen pendukung kemitraan wajib berformat PDF.',
             'file_mitra.max' => 'Ukuran berkas dokumen pendukung kemitraan maksimal 10 MB.',
-            'persetujuan_konfirmasi.accepted' => 'Anda wajib memilih Setuju untuk menyetujui ketentuan yang ada sebelum menyelesaikan pengusulan proposal.',
-            'persetujuan_konfirmasi.required' => 'Pernyataan persetujuan konfirmasi wajib dipilih.',
+            'persetujuan_konfirmasi.accepted' => 'Anda wajib mencentang pernyataan pertanggungjawaban sebelum mengirimkan proposal.',
+            'persetujuan_konfirmasi.required' => 'Anda wajib mencentang pernyataan pertanggungjawaban sebelum mengirimkan proposal.',
         ];
 
         $validated = $request->validate($rules, $customMessages);
+
+        if ($isDraft) {
+            $validated['prodi_id'] = $validated['prodi_id'] ?? $user->prodi_id ?? Prodi::orderBy('jenjang', 'desc')->value('id');
+            $validated['skema'] = $validated['skema'] ?? $this->defaultSchemeForJenis($validated['jenis']);
+            $validated['tahun_anggaran'] = $validated['tahun_anggaran'] ?? (int) date('Y');
+        }
 
         DB::beginTransaction();
         try {
@@ -170,14 +206,14 @@ class ProposalController extends Controller
                 $fileMitraPath = $request->file('file_mitra')->store('proposals_mitra', 'public');
             }
 
-            // Hitung total anggaran dari item RAB atau usulan biaya awal
+            // Hitung total anggaran dari item RAB (selalu hitung ulang volume x harga_satuan di server)
             $totalAnggaran = 0;
             $budgetItems = [];
             if (! empty($validated['budgets'])) {
                 foreach ($validated['budgets'] as $b) {
                     $volume = isset($b['volume']) && is_numeric($b['volume']) && (float) $b['volume'] > 0 ? (float) $b['volume'] : 1.0;
                     $hargaSatuan = (float) ($b['harga_satuan'] ?? 0);
-                    $subtotal = isset($b['total_harga']) && (float) $b['total_harga'] > 0 ? (float) $b['total_harga'] : ($volume * $hargaSatuan);
+                    $subtotal = round($volume * $hargaSatuan, 2);
                     $totalAnggaran += $subtotal;
 
                     $budgetItems[] = [
@@ -198,6 +234,24 @@ class ProposalController extends Controller
                 $totalAnggaran = (float) $validated['usulan_biaya'];
             }
 
+            if (! $isDraft) {
+                $plafon = Proposal::budgetCeilingForScheme($validated['skema'] ?? null);
+                if ($plafon !== null && $totalAnggaran > $plafon) {
+                    DB::rollBack();
+                    $plafonRp = 'Rp '.number_format($plafon, 0, ',', '.');
+                    $totalRp = 'Rp '.number_format($totalAnggaran, 0, ',', '.');
+
+                    return back()->withInput()->withErrors([
+                        'usulan_biaya' => "Total RAB ({$totalRp}) melebihi plafon dana skema sebesar {$plafonRp}. Sesuaikan rincian anggaran atau simpan sebagai Draf terlebih dahulu.",
+                    ]);
+                }
+            }
+
+            $sumberDana = Proposal::resolveSumberDana($validated['sumber_dana'] ?? null, $validated['skema']);
+            $luaranTarget = ! empty($validated['luaran_target'])
+                ? $validated['luaran_target']
+                : Proposal::defaultLuaranForScheme($validated['skema'], $validated['jenis']);
+
             $proposal = Proposal::create([
                 'kode_usulan' => $kodeUsulan,
                 'jenis' => $validated['jenis'],
@@ -212,19 +266,19 @@ class ProposalController extends Controller
                 'user_id' => $user->id,
                 'tahun_anggaran' => $validated['tahun_anggaran'],
                 'skema' => $validated['skema'],
-                'sumber_dana' => $validated['sumber_dana'] ?? 'DIPA PKTJ',
+                'sumber_dana' => $sumberDana,
                 'total_anggaran' => $totalAnggaran,
-                'bank_nama' => $validated['bank_nama'] ?? null,
-                'bank_rekening' => $validated['bank_rekening'] ?? null,
-                'bank_pemilik' => $validated['bank_pemilik'] ?? null,
+                'bank_nama' => $validated['bank_nama'] ?? $user->bank_nama,
+                'bank_rekening' => $validated['bank_rekening'] ?? $user->bank_rekening,
+                'bank_pemilik' => $validated['bank_pemilik'] ?? ($user->bank_rekening ? $user->resolvedBankPemilik() : null),
                 'nama_berkas_proposal' => $validated['nama_berkas_proposal'] ?? null,
                 'collaboration_id' => $validated['collaboration_id'] ?? null,
                 'nama_mitra' => $validated['nama_mitra'] ?? null,
                 'kontribusi_mitra' => $validated['kontribusi_mitra'] ?? null,
                 'dana_mitra' => $validated['dana_mitra'] ?? null,
                 'dana_tambahan' => $validated['dana_tambahan'] ?? null,
-                'mitra_wajib' => $request->boolean('mitra_wajib'),
-                'luaran_target' => $validated['luaran_target'] ?? null,
+                'mitra_wajib' => $mitraWajib,
+                'luaran_target' => $luaranTarget,
                 'jadwal_kegiatan' => $validated['jadwal_kegiatan'] ?? null,
                 'persetujuan_konfirmasi' => $request->boolean('persetujuan_konfirmasi'),
                 'file_mitra' => $fileMitraPath,
@@ -276,6 +330,10 @@ class ProposalController extends Controller
 
             DB::commit();
 
+            if ($validated['action_type'] === 'diajukan') {
+                app(InAppNotificationService::class)->notifyAdminsDocumentSubmitted($proposal, 'Proposal');
+            }
+
             $pesan = ($validated['action_type'] === 'diajukan')
                 ? 'Usulan proposal berhasil diajukan ke P3M PKTJ.'
                 : 'Draf usulan proposal berhasil disimpan.';
@@ -292,9 +350,9 @@ class ProposalController extends Controller
     }
 
     /**
-     * Tampilkan detail dan alur pelacak status usulan.
+     * Tampilkan Ruang Kerja 1 Kegiatan dengan 3 Tab Fase (Proposal, Monev, Laporan Kegiatan).
      */
-    public function show(Proposal $proposal): View
+    public function show(Request $request, Proposal $proposal): View
     {
         $this->authorizeAccess($proposal);
 
@@ -304,10 +362,108 @@ class ProposalController extends Controller
             'members',
             'budgets',
             'collaboration',
+            'monev',
+            'finalReport',
             'reviews.reviewer.prodi',
         ]);
 
-        return view('dosen.proposals.show', compact('proposal'));
+        $activeReviews = $proposal->reviews
+            ->filter(fn (ProposalReview $review) => ! $review->isRejected())
+            ->values();
+
+        $proposalReviews = $activeReviews
+            ->filter(fn (ProposalReview $review) => ($review->tahap_review ?? ProposalReview::STAGE_PROPOSAL) === ProposalReview::STAGE_PROPOSAL)
+            ->sortByDesc('created_at')
+            ->values();
+
+        $monevReviews = $activeReviews
+            ->filter(fn (ProposalReview $review) => $review->tahap_review === ProposalReview::STAGE_MONEV)
+            ->sortByDesc('created_at')
+            ->values();
+
+        $reportReviews = $activeReviews
+            ->filter(fn (ProposalReview $review) => $review->tahap_review === ProposalReview::STAGE_FINAL_REPORT)
+            ->sortByDesc('created_at')
+            ->values();
+
+        $isPostProposalUnlocked = in_array($proposal->status, FinalReportController::ELIGIBLE_STATUSES, true);
+
+        $monev = $proposal->monev;
+        $monevSubmitted = $monev && $monev->status_monev !== 'draft';
+        $monevStage = $monevSubmitted ? MonevProgressController::resolveStage($monev->status_monev) : 0;
+        $monevCompleted = $monevStage === 3;
+        $visibleMonevScore = $monevCompleted ? $monev->total_skor_monev : null;
+        $visibleMonevNotes = $monevCompleted ? $monev->catatan_reviewer : null;
+
+        $finalReport = $proposal->finalReport;
+        $reportSubmitted = $finalReport && $finalReport->status_laporan !== 'draft';
+        $reportStage = match ($finalReport?->status_laporan) {
+            'terkirim', 'diajukan' => 1,
+            'proses_review', 'dalam_review' => 2,
+            'revisi' => 3,
+            'diterima' => 4,
+            default => $proposal->status === 'archive' ? 4 : 0,
+        };
+
+        $requestedTab = (string) $request->query('tab', '');
+        if (in_array($requestedTab, ['proposal', 'monev', 'laporan'], true)) {
+            $activeTab = $requestedTab;
+        } elseif (! $isPostProposalUnlocked) {
+            $activeTab = 'proposal';
+        } elseif ($finalReport !== null || in_array($proposal->status, ['laporan_akhir', 'archive'], true) || $monevCompleted) {
+            $activeTab = 'laporan';
+        } else {
+            $activeTab = 'monev';
+        }
+
+        $proposalStage = match ($proposal->status) {
+            'sedang_direview' => 2,
+            'revisi' => 3,
+            'diterima', 'ditolak', 'pelaksanaan', 'laporan_akhir', 'archive' => 4,
+            default => 1,
+        };
+
+        $proposalRevisionMeta = $this->buildRevisionMeta(
+            $proposalReviews->first(),
+            $proposal->updated_at,
+            $proposalReviews->pluck('file_catatan_revisi')->filter()->unique()->values()->all(),
+            $proposal->batas_waktu_revisi
+        );
+
+        $reportNoteFiles = collect([$finalReport?->file_catatan_revisi])
+            ->merge($reportReviews->pluck('file_catatan_revisi'))
+            ->filter()
+            ->unique()
+            ->values()
+            ->all();
+
+        $reportRevisionMeta = $this->buildRevisionMeta(
+            $reportReviews->first(),
+            $finalReport?->updated_at ?? $proposal->updated_at,
+            $reportNoteFiles,
+            $finalReport?->batas_waktu_revisi
+        );
+
+        return view('dosen.proposals.show', compact(
+            'proposal',
+            'activeTab',
+            'isPostProposalUnlocked',
+            'proposalStage',
+            'proposalReviews',
+            'proposalRevisionMeta',
+            'monev',
+            'monevSubmitted',
+            'monevStage',
+            'monevCompleted',
+            'monevReviews',
+            'visibleMonevScore',
+            'visibleMonevNotes',
+            'finalReport',
+            'reportSubmitted',
+            'reportStage',
+            'reportReviews',
+            'reportRevisionMeta'
+        ));
     }
 
     /**
@@ -332,14 +488,13 @@ class ProposalController extends Controller
             ->filter(fn ($u) => $u->isDosen())
             ->values();
 
-        $kategoriBelanja = [
-            'bahan_habis_pakai' => 'Belanja Bahan Habis Pakai & ATK',
-            'sewa_alat' => 'Sewa Peralatan Lab / Pengujian Lapangan',
-            'perjalanan_lapangan' => 'Perjalanan Dinas & Survei Lapangan',
-            'honorarium' => 'Honorarium Pembantu Peneliti / Surveyor',
-            'publikasi_diseminasi' => 'Biaya Publikasi Jurnal & Pendaftaran HKI',
-            'lainnya' => 'Operasional & Pelaporan Akhir',
-        ];
+        $dosenDirectory = $this->buildDosenDirectory($dosenList);
+
+        $kategoriBelanja = ProposalBudget::CATEGORIES;
+        $schemeCatalog = Proposal::allSchemes($proposal->skema);
+        $fundingSources = Proposal::FUNDING_SOURCES;
+        $tahunOptions = $this->availableYears((int) $proposal->tahun_anggaran);
+        $proposalWindow = GrantPeriod::stageWindow('proposal');
 
         $proposal->load(['members', 'budgets']);
 
@@ -347,7 +502,19 @@ class ProposalController extends Controller
             ->orderBy('nama_mitra')
             ->get();
 
-        return view('dosen.proposals.edit', compact('proposal', 'user', 'prodis', 'dosenList', 'kategoriBelanja', 'activeCollaborations'));
+        return view('dosen.proposals.edit', compact(
+            'proposal',
+            'user',
+            'prodis',
+            'dosenList',
+            'dosenDirectory',
+            'kategoriBelanja',
+            'schemeCatalog',
+            'fundingSources',
+            'tahunOptions',
+            'proposalWindow',
+            'activeCollaborations'
+        ));
     }
 
     /**
@@ -356,19 +523,32 @@ class ProposalController extends Controller
     public function update(Request $request, Proposal $proposal): RedirectResponse
     {
         $this->authorizeAccess($proposal);
+        $user = Auth::user();
 
         if (! in_array($proposal->status, ['draft', 'revisi'])) {
             return redirect()->route('dosen.proposals.show', $proposal)
                 ->with('error', 'Usulan tidak dalam status yang dapat diubah.');
         }
 
+        $actionType = (string) $request->input('action_type', 'draft');
+        $isDraft = $actionType === 'draft';
+
+        if (! $isDraft && $proposal->status !== 'revisi') {
+            $proposalWindow = GrantPeriod::stageWindow('proposal');
+            if (! $proposalWindow['open']) {
+                return back()->withInput()->withErrors([
+                    'skema' => $proposalWindow['message'],
+                ])->with('error', $proposalWindow['message']);
+            }
+        }
+
         $rules = [
             'jenis' => 'required|in:penelitian,pengabdian',
             'judul' => 'required|string|max:500',
             'abstrak' => 'nullable|string',
-            'prodi_id' => 'required|exists:prodis,id',
-            'skema' => 'required|string|max:150',
-            'tahun_anggaran' => 'required|integer|digits:4',
+            'prodi_id' => $isDraft ? 'nullable|exists:prodis,id' : 'required|exists:prodis,id',
+            'skema' => $isDraft ? 'nullable|string|max:150' : 'required|string|max:150',
+            'tahun_anggaran' => $isDraft ? 'nullable|integer|min:2020|max:2035' : 'required|integer|min:2020|max:2035',
             'sumber_dana' => 'nullable|string|max:100',
             'kata_kunci' => 'nullable|string|max:255',
             'bidang_fokus' => 'nullable|string|max:150',
@@ -414,7 +594,7 @@ class ProposalController extends Controller
             'members.*.status_anggota' => 'nullable|string|max:100',
             'members.*.tugas' => 'nullable|string|max:255',
             'budgets' => 'nullable|array',
-            'budgets.*.kategori_belanja' => 'required_with:budgets|string|max:50',
+            'budgets.*.kategori_belanja' => 'required_with:budgets|in:'.implode(',', array_keys(ProposalBudget::CATEGORIES)),
             'budgets.*.tahun_ke' => 'nullable|integer|min:1|max:5',
             'budgets.*.uraian' => 'required_with:budgets|string|max:255',
             'budgets.*.detail_item' => 'nullable|string|max:255',
@@ -425,12 +605,14 @@ class ProposalController extends Controller
             'budgets.*.total_harga' => 'nullable|numeric|min:0',
         ];
 
+        $mitraWajib = Proposal::isMitraWajib($request->input('skema'), $request->boolean('mitra_wajib'));
+
         if ($request->action_type === 'diajukan') {
             if (! $proposal->file_proposal && ! $request->hasFile('file_proposal')) {
                 $rules['file_proposal'] = 'required|file|mimes:pdf|max:10240';
             }
             $rules['persetujuan_konfirmasi'] = 'required|accepted';
-            if ($request->boolean('mitra_wajib')) {
+            if ($mitraWajib) {
                 $rules['nama_mitra'] = 'required|string|max:255';
                 $rules['dana_mitra'] = 'required|numeric|min:0';
                 if (! $proposal->file_mitra && ! $request->hasFile('file_mitra')) {
@@ -446,11 +628,17 @@ class ProposalController extends Controller
             'file_mitra.required' => 'Dokumen pendukung / surat kesediaan mitra wajib diunggah (format PDF, maks 10MB) karena skema usulan ini mewajibkan mitra.',
             'file_mitra.mimes' => 'Dokumen pendukung kemitraan wajib berformat PDF.',
             'file_mitra.max' => 'Ukuran berkas dokumen pendukung kemitraan maksimal 10 MB.',
-            'persetujuan_konfirmasi.accepted' => 'Anda wajib memilih Setuju untuk menyetujui ketentuan yang ada sebelum menyelesaikan pengusulan proposal.',
-            'persetujuan_konfirmasi.required' => 'Pernyataan persetujuan konfirmasi wajib dipilih.',
+            'persetujuan_konfirmasi.accepted' => 'Anda wajib mencentang pernyataan pertanggungjawaban sebelum mengirimkan proposal.',
+            'persetujuan_konfirmasi.required' => 'Anda wajib mencentang pernyataan pertanggungjawaban sebelum mengirimkan proposal.',
         ];
 
         $validated = $request->validate($rules, $customMessages);
+
+        if ($isDraft) {
+            $validated['prodi_id'] = $validated['prodi_id'] ?? $proposal->prodi_id;
+            $validated['skema'] = $validated['skema'] ?? $proposal->skema;
+            $validated['tahun_anggaran'] = $validated['tahun_anggaran'] ?? $proposal->tahun_anggaran;
+        }
 
         DB::beginTransaction();
         try {
@@ -474,14 +662,14 @@ class ProposalController extends Controller
                 $fileMitraPath = $request->file('file_mitra')->store('proposals_mitra', 'public');
             }
 
-            // Hitung total anggaran
+            // Hitung total anggaran (selalu hitung ulang volume x harga_satuan di server)
             $totalAnggaran = 0;
             $budgetItems = [];
             if (! empty($validated['budgets'])) {
                 foreach ($validated['budgets'] as $b) {
                     $volume = isset($b['volume']) && is_numeric($b['volume']) && (float) $b['volume'] > 0 ? (float) $b['volume'] : 1.0;
                     $hargaSatuan = (float) ($b['harga_satuan'] ?? 0);
-                    $subtotal = isset($b['total_harga']) && (float) $b['total_harga'] > 0 ? (float) $b['total_harga'] : ($volume * $hargaSatuan);
+                    $subtotal = round($volume * $hargaSatuan, 2);
                     $totalAnggaran += $subtotal;
 
                     $budgetItems[] = [
@@ -506,10 +694,25 @@ class ProposalController extends Controller
                 }
             }
 
+            if (! $isDraft) {
+                $plafon = Proposal::budgetCeilingForScheme($validated['skema'] ?? $proposal->skema);
+                if ($plafon !== null && $totalAnggaran > $plafon) {
+                    DB::rollBack();
+                    $plafonRp = 'Rp '.number_format($plafon, 0, ',', '.');
+                    $totalRp = 'Rp '.number_format($totalAnggaran, 0, ',', '.');
+
+                    return back()->withInput()->withErrors([
+                        'usulan_biaya' => "Total RAB ({$totalRp}) melebihi plafon dana skema sebesar {$plafonRp}. Sesuaikan rincian anggaran atau simpan sebagai Draf terlebih dahulu.",
+                    ]);
+                }
+            }
+
             $newStatus = $proposal->status;
             if ($proposal->status === 'draft' && $validated['action_type'] === 'diajukan') {
                 $newStatus = 'diajukan';
             }
+
+            $sumberDana = Proposal::resolveSumberDana($validated['sumber_dana'] ?? null, $validated['skema']);
 
             $proposal->update([
                 'jenis' => $validated['jenis'],
@@ -523,18 +726,18 @@ class ProposalController extends Controller
                 'prodi_id' => $validated['prodi_id'],
                 'tahun_anggaran' => $validated['tahun_anggaran'],
                 'skema' => $validated['skema'],
-                'sumber_dana' => $validated['sumber_dana'] ?? 'DIPA PKTJ',
+                'sumber_dana' => $sumberDana,
                 'total_anggaran' => $totalAnggaran,
-                'bank_nama' => $validated['bank_nama'] ?? null,
-                'bank_rekening' => $validated['bank_rekening'] ?? null,
-                'bank_pemilik' => $validated['bank_pemilik'] ?? null,
+                'bank_nama' => $validated['bank_nama'] ?? ($proposal->bank_nama ?: $user->bank_nama),
+                'bank_rekening' => $validated['bank_rekening'] ?? ($proposal->bank_rekening ?: $user->bank_rekening),
+                'bank_pemilik' => $validated['bank_pemilik'] ?? ($proposal->bank_pemilik ?: ($user->bank_rekening ? $user->resolvedBankPemilik() : null)),
                 'nama_berkas_proposal' => $validated['nama_berkas_proposal'] ?? $proposal->nama_berkas_proposal,
                 'collaboration_id' => $validated['collaboration_id'] ?? null,
                 'nama_mitra' => $validated['nama_mitra'] ?? null,
                 'kontribusi_mitra' => $validated['kontribusi_mitra'] ?? null,
                 'dana_mitra' => $validated['dana_mitra'] ?? null,
                 'dana_tambahan' => $validated['dana_tambahan'] ?? null,
-                'mitra_wajib' => $request->boolean('mitra_wajib'),
+                'mitra_wajib' => $mitraWajib,
                 'luaran_target' => $validated['luaran_target'] ?? null,
                 'jadwal_kegiatan' => $validated['jadwal_kegiatan'] ?? null,
                 'persetujuan_konfirmasi' => $request->boolean('persetujuan_konfirmasi'),
@@ -588,6 +791,10 @@ class ProposalController extends Controller
 
             DB::commit();
 
+            if ($newStatus === 'diajukan' && ($validated['action_type'] ?? '') === 'diajukan') {
+                app(InAppNotificationService::class)->notifyAdminsDocumentSubmitted($proposal, 'Proposal');
+            }
+
             return redirect()->route('dosen.proposals.show', $proposal)
                 ->with('success', 'Pembaruan usulan proposal berhasil disimpan.');
         } catch (\Throwable $e) {
@@ -634,6 +841,8 @@ class ProposalController extends Controller
 
         $proposal->update(['status' => 'diajukan']);
 
+        app(InAppNotificationService::class)->notifyAdminsDocumentSubmitted($proposal, 'Proposal');
+
         return redirect()->route('dosen.proposals.show', $proposal)
             ->with('success', 'Usulan proposal berhasil dikirimkan ke P3M PKTJ untuk proses verifikasi berkas.');
     }
@@ -651,6 +860,11 @@ class ProposalController extends Controller
 
         $request->validate([
             'file_revisi' => 'required|file|mimes:pdf|max:10240',
+            'catatan_pengusul' => 'nullable|string|max:1000',
+        ], [
+            'file_revisi.required' => 'Wajib memilih berkas revisi naskah proposal format PDF.',
+            'file_revisi.mimes' => 'Berkas perbaikan wajib berformat PDF (.pdf).',
+            'file_revisi.max' => 'Ukuran berkas perbaikan maksimal 10 MB.',
         ]);
 
         if ($proposal->file_revisi && Storage::disk('public')->exists($proposal->file_revisi)) {
@@ -659,13 +873,27 @@ class ProposalController extends Controller
 
         $filePath = $request->file('file_revisi')->store('proposals_revisi', 'public');
 
+        $catatanAdmin = $proposal->catatan_admin;
+        if ($request->filled('catatan_pengusul')) {
+            $catatanTambahan = '[Catatan Dosen Pengusul]: '.trim((string) $request->input('catatan_pengusul'));
+            $catatanAdmin = $catatanAdmin ? ($catatanAdmin."\n".$catatanTambahan) : $catatanTambahan;
+        }
+
         $proposal->update([
             'file_revisi' => $filePath,
             'status' => 'sedang_direview',
+            'batas_waktu_revisi' => null,
+            'catatan_admin' => $catatanAdmin,
         ]);
 
-        return redirect()->route('dosen.proposals.show', $proposal)
-            ->with('success', 'Berkas revisi proposal berhasil diunggah. Usulan kini kembali dalam penilaian reviewer.');
+        $proposal->reopenStageReviewsForRevision(ProposalReview::STAGE_PROPOSAL);
+
+        $redirectParams = $request->input('redirect_to') === 'workspace'
+            ? ['proposal' => $proposal, 'tab' => 'proposal']
+            : $proposal;
+
+        return redirect()->route('dosen.proposals.show', $redirectParams)
+            ->with('success', 'Berkas revisi proposal berhasil diunggah. Usulan kini kembali dalam penilaian penilai.');
     }
 
     /**
@@ -676,5 +904,87 @@ class ProposalController extends Controller
         if ($proposal->user_id !== Auth::id()) {
             abort(403, 'Akses ditolak: Anda bukan ketua pengusul usulan ini.');
         }
+    }
+
+    /**
+     * Hitung metadata batas waktu revisi, hitung mundur, dan berkas catatan penilai.
+     *
+     * @param  array<int, string>  $noteFiles
+     * @return array{deadline: Carbon, sisaHari: int, isExpired: bool, latestReview: ?ProposalReview, noteFiles: array<int, string>}
+     */
+    protected function buildRevisionMeta(?ProposalReview $latestReview, Carbon $fallbackDate, array $noteFiles, ?Carbon $explicitDeadline = null): array
+    {
+        $now = Carbon::now();
+        $deadline = $explicitDeadline
+            ? $explicitDeadline->copy()->endOfDay()
+            : ($latestReview?->batas_waktu_review
+                ? Carbon::parse($latestReview->batas_waktu_review)->endOfDay()
+                : $fallbackDate->copy()->addDays(7)->endOfDay());
+
+        $diffHours = $now->diffInHours($deadline, false);
+
+        return [
+            'deadline' => $deadline,
+            'sisaHari' => (int) ceil($diffHours / 24),
+            'isExpired' => $diffHours < 0,
+            'latestReview' => $latestReview,
+            'noteFiles' => array_values($noteFiles),
+        ];
+    }
+
+    /**
+     * Susun direktori dosen PKTJ untuk pencarian anggota internal otomatis.
+     *
+     * @param  Collection<int, User>  $dosenList
+     * @return list<array{id: int, name: string, nidn_nip: string, nip_nik: string, prodi_kode: string, prodi_label: string, jabatan_fungsional: string}>
+     */
+    protected function buildDosenDirectory($dosenList): array
+    {
+        return $dosenList->map(function (User $dosen): array {
+            $prodiKode = $dosen->prodi?->kode_prodi ?? 'PKTJ';
+            $prodiLabel = $dosen->prodi ? ($dosen->prodi->jenjang.' '.$dosen->prodi->kode_prodi) : 'PKTJ';
+
+            return [
+                'id' => $dosen->id,
+                'name' => $dosen->name,
+                'nidn_nip' => $dosen->nidn_nip ?? '',
+                'nip_nik' => $dosen->resolvedNipNik() ?? '',
+                'prodi_kode' => $prodiKode,
+                'prodi_label' => $prodiLabel,
+                'jabatan_fungsional' => $dosen->jabatan_fungsional ?: ($dosen->keahlian ? 'Dosen Tetap' : 'Tenaga Pengajar'),
+            ];
+        })->values()->all();
+    }
+
+    /**
+     * Ambil skema bawaan pertama sesuai jenis kegiatan (Penelitian / Pengabdian).
+     */
+    protected function defaultSchemeForJenis(string $jenis): string
+    {
+        foreach (Proposal::SCHEMES as $schemeName => $cfg) {
+            if (($cfg['jenis'] ?? 'penelitian') === $jenis) {
+                return $schemeName;
+            }
+        }
+
+        return array_key_first(Proposal::SCHEMES) ?? 'Penelitian Dosen Pemula (PDP)';
+    }
+
+    /**
+     * Hasilkan daftar pilihan tahun anggaran dinamis (tahun berjalan -1 s.d. +3).
+     *
+     * @return list<int>
+     */
+    protected function availableYears(?int $includeYear = null): array
+    {
+        $currentYear = (int) date('Y');
+        $years = range($currentYear - 1, $currentYear + 3);
+
+        if ($includeYear !== null && $includeYear >= 2020 && ! in_array($includeYear, $years, true)) {
+            $years[] = $includeYear;
+            sort($years);
+        }
+
+        return array_values($years);
     }
 }

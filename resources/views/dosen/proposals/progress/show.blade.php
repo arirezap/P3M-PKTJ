@@ -20,7 +20,7 @@
             </div>
             <div class="flex items-center gap-3 mt-1 flex-wrap">
                 <h1 class="text-2xl font-bold text-[#0B2A59] leading-8">{{ $proposal->kode_usulan }}</h1>
-                <span class="px-2.5 py-1 rounded-full text-xs font-semibold capitalize {{ $proposal->jenis === 'penelitian' ? 'bg-blue-50 text-[#0B2A59] border border-blue-200' : 'bg-yellow-50 text-yellow-800 border border-yellow-200' }} leading-4">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold capitalize {{ $proposal->jenis === 'penelitian' ? 'bg-blue-50 text-[#0B2A59] border border-blue-200' : 'bg-yellow-50 text-yellow-800 border border-yellow-200' }} leading-4">
                     {{ $proposal->jenis }}
                 </span>
                 <span class="text-xs text-slate-500 leading-4">T.A. {{ $proposal->tahun_anggaran }}</span>
@@ -48,7 +48,7 @@
                     </div>
                     <div>
                         <div class="text-xs font-bold text-slate-900 leading-4">Akses Peran Ganda: Dosen Pengusul & Reviewer PKTJ</div>
-                        <div class="text-[11px] text-slate-600 leading-4 mt-0.5">
+                        <div class="text-[11px] text-slate-600 leading-4 mt-1">
                             Saat ini Anda sedang memantau usulan milik Anda sendiri. Anda memiliki <strong class="text-amber-900">{{ $pendingReviewCount }} penugasan telaah</strong> dari admin di portal reviewer.
                         </div>
                     </div>
@@ -56,7 +56,7 @@
 
                 <a href="{{ route('role.switch', 'reviewer') }}" class="inline-flex items-center justify-center gap-2 h-9 px-3 rounded-xl text-xs font-bold text-slate-900 bg-amber-400 hover:bg-amber-300 transition-colors shadow-2xs leading-4 flex-shrink-0">
                     <span>Beralih ke Portal Reviewer</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                 </a>
             </div>
         </div>
@@ -84,7 +84,7 @@
                         'ditolak' => 'Belum Lolos Pendanaan',
                     ];
                 @endphp
-                <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold border {{ $proposal->status === 'diterima' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : ($proposal->status === 'revisi' ? 'bg-amber-50 text-amber-800 border-amber-300 animate-pulse' : 'bg-blue-50 text-[#0B2A59] border-blue-200') }}">
+                <span class="inline-flex items-center gap-2 px-3 py-2 rounded-full text-xs font-bold border {{ $proposal->status === 'diterima' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : ($proposal->status === 'revisi' ? 'bg-amber-50 text-amber-800 border-amber-300 animate-pulse' : 'bg-blue-50 text-[#0B2A59] border-blue-200') }}">
                     <span class="w-2 h-2 rounded-full {{ $proposal->status === 'diterima' ? 'bg-emerald-600' : ($proposal->status === 'revisi' ? 'bg-amber-600' : 'bg-[#0B2A59]') }}"></span>
                     <span>Status: {{ $statusLabels[$proposal->status] ?? ucfirst($proposal->status) }}</span>
                 </span>
@@ -147,7 +147,7 @@
         @if($proposal->status === 'revisi')
             <div class="p-6 rounded-2xl bg-amber-50 border border-amber-300 space-y-4">
                 <div class="flex items-start gap-3">
-                    <div class="w-8 h-8 rounded-lg bg-amber-500 text-slate-900 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <div class="w-8 h-8 rounded-lg bg-amber-500 text-slate-900 flex items-center justify-center flex-shrink-0 mt-1">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                     </div>
                     <div class="space-y-1">
@@ -170,7 +170,7 @@
                             <div class="pt-2 border-t border-slate-100 flex items-center gap-2">
                                 <span class="text-slate-500 text-[11px]">Berkas Catatan Koreksi dari Reviewer:</span>
                                 <a href="{{ asset('storage/' . $latestReview->file_catatan_revisi) }}" target="_blank" class="text-blue-700 hover:underline font-semibold text-[11px] inline-flex items-center gap-1">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                                     <span>Unduh Berkas Catatan Reviewer</span>
                                 </a>
                             </div>
@@ -187,7 +187,7 @@
                             Pilih Berkas Naskah Proposal Perbaikan (PDF) <span class="text-rose-500">*</span>
                         </label>
                         <p class="text-[11px] text-slate-500 mb-2 leading-3">Format naskah wajib PDF dengan ukuran berkas maksimal 10 MB.</p>
-                        <input type="file" name="file_revisi" required accept=".pdf" class="w-full text-xs text-slate-600 border border-slate-300 rounded-xl p-2.5 bg-white file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-100 file:text-amber-900 hover:file:bg-amber-200 cursor-pointer">
+                        <input type="file" name="file_revisi" required accept=".pdf" class="w-full text-xs text-slate-600 border border-slate-300 rounded-xl p-3 bg-white file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-100 file:text-amber-900 hover:file:bg-amber-200 cursor-pointer">
                     </div>
 
                     <div>

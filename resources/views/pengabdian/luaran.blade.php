@@ -594,108 +594,61 @@
 
 
 
-                <!-- 1. Tab Bar Kategori Luaran -->
-
-                <div class="bg-white border border-slate-200 rounded-2xl p-2 shadow-sm overflow-x-auto">
-
-                    <div class="flex items-center gap-2 min-w-max">
-
+                <!-- 1. Tab Bar Kategori Luaran (Simetris dengan Luaran Riset) -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-3 shadow-sm space-y-3">
+                    <div class="flex items-center gap-2 overflow-x-auto pb-1">
                         <a href="{{ route('pengabdian.luaran', array_merge(request()->except('kategori'), ['kategori' => 'semua'])) }}"
-
-                           class="inline-flex items-center gap-2 h-10 px-4 rounded-xl text-xs font-semibold leading-4 transition-all {{ $activeTab === 'semua' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-
+                           class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl text-xs font-semibold leading-4 whitespace-nowrap transition-all {{ $activeTab === 'semua' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                             <span>Semua Luaran</span>
-
                             <span class="px-2 py-1 rounded-full text-xs {{ $activeTab === 'semua' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
-
                                 {{ $tabCounts['semua'] }}
-
                             </span>
-
                         </a>
-
-
 
                         <a href="{{ route('pengabdian.luaran', array_merge(request()->except('kategori'), ['kategori' => 'publikasi'])) }}"
-
-                           class="inline-flex items-center gap-2 h-10 px-4 rounded-xl text-xs font-semibold leading-4 transition-all {{ $activeTab === 'publikasi' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-
-                            <span>Publikasi Pengabdian</span>
-
+                           class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl text-xs font-semibold leading-4 whitespace-nowrap transition-all {{ $activeTab === 'publikasi' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                            <span>Publikasi</span>
                             <span class="px-2 py-1 rounded-full text-xs {{ $activeTab === 'publikasi' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
-
                                 {{ $tabCounts['publikasi'] }}
-
                             </span>
-
                         </a>
-
-
-
-                        <a href="{{ route('pengabdian.luaran', array_merge(request()->except('kategori'), ['kategori' => 'ttg'])) }}"
-
-                           class="inline-flex items-center gap-2 h-10 px-4 rounded-xl text-xs font-semibold leading-4 transition-all {{ $activeTab === 'ttg' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-
-                            <span>Teknologi TTG</span>
-
-                            <span class="px-2 py-1 rounded-full text-xs {{ $activeTab === 'ttg' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
-
-                                {{ $tabCounts['ttg'] }}
-
-                            </span>
-
-                        </a>
-
-
-
-                        <a href="{{ route('pengabdian.luaran', array_merge(request()->except('kategori'), ['kategori' => 'modul'])) }}"
-
-                           class="inline-flex items-center gap-2 h-10 px-4 rounded-xl text-xs font-semibold leading-4 transition-all {{ $activeTab === 'modul' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-
-                            <span>Modul & SOP Mitra</span>
-
-                            <span class="px-2 py-1 rounded-full text-xs {{ $activeTab === 'modul' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
-
-                                {{ $tabCounts['modul'] }}
-
-                            </span>
-
-                        </a>
-
-
 
                         <a href="{{ route('pengabdian.luaran', array_merge(request()->except('kategori'), ['kategori' => 'hki'])) }}"
-
-                           class="inline-flex items-center gap-2 h-10 px-4 rounded-xl text-xs font-semibold leading-4 transition-all {{ $activeTab === 'hki' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-
-                            <span>Hak Cipta / HKI</span>
-
+                           class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl text-xs font-semibold leading-4 whitespace-nowrap transition-all {{ $activeTab === 'hki' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                            <span>HKI</span>
                             <span class="px-2 py-1 rounded-full text-xs {{ $activeTab === 'hki' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
-
                                 {{ $tabCounts['hki'] }}
-
                             </span>
-
                         </a>
 
-
+                        <a href="{{ route('pengabdian.luaran', array_merge(request()->except('kategori'), ['kategori' => 'produk'])) }}"
+                           class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl text-xs font-semibold leading-4 whitespace-nowrap transition-all {{ in_array($activeTab, ['produk', 'ttg', 'modul'], true) ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                            <span>Produk &amp; Jasa (TTG &amp; Modul)</span>
+                            <span class="px-2 py-1 rounded-full text-xs {{ in_array($activeTab, ['produk', 'ttg', 'modul'], true) ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
+                                {{ $tabCounts['produk'] ?? ($tabCounts['ttg'] + $tabCounts['modul']) }}
+                            </span>
+                        </a>
 
                         <a href="{{ route('pengabdian.luaran', array_merge(request()->except('kategori'), ['kategori' => 'desa_binaan'])) }}"
-
-                           class="inline-flex items-center gap-2 h-10 px-4 rounded-xl text-xs font-semibold leading-4 transition-all {{ $activeTab === 'desa_binaan' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-
+                           class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl text-xs font-semibold leading-4 whitespace-nowrap transition-all {{ $activeTab === 'desa_binaan' ? 'bg-[#0B2A59] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                             <span>Dampak Desa Binaan</span>
-
                             <span class="px-2 py-1 rounded-full text-xs {{ $activeTab === 'desa_binaan' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600' }}">
-
                                 {{ $tabCounts['desa_binaan'] }}
-
                             </span>
-
                         </a>
-
                     </div>
 
+                    <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 text-xs">
+                        <span class="text-slate-500 font-medium">Rincian Produk &amp; Jasa:</span>
+                        <a href="{{ route('pengabdian.luaran', array_merge(request()->except('kategori'), ['kategori' => 'ttg'])) }}"
+                           class="px-3 py-1 rounded-lg border transition-colors {{ $activeTab === 'ttg' ? 'bg-[#0B2A59] text-white border-[#0B2A59]' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100' }}">
+                            Teknologi TTG ({{ $tabCounts['ttg'] }})
+                        </a>
+                        <a href="{{ route('pengabdian.luaran', array_merge(request()->except('kategori'), ['kategori' => 'modul'])) }}"
+                           class="px-3 py-1 rounded-lg border transition-colors {{ $activeTab === 'modul' ? 'bg-[#0B2A59] text-white border-[#0B2A59]' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100' }}">
+                            Modul &amp; SOP Mitra ({{ $tabCounts['modul'] }})
+                        </a>
+                    </div>
                 </div>
 
 

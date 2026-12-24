@@ -73,11 +73,34 @@
 
                 <div>
                     <label for="nidn_nip" class="block text-xs font-semibold text-slate-700 mb-1 leading-4">
-                        NIDN atau NIP
+                        NIDN
                     </label>
                     <input type="text" id="nidn_nip" name="nidn_nip" value="{{ old('nidn_nip', $user->nidn_nip) }}"
                            class="w-full h-11 border-slate-300 rounded-xl text-xs focus:ring-[#0B2A59] focus:border-[#0B2A59] leading-4"
                            placeholder="Nomor Induk Dosen Nasional">
+                </div>
+
+                <div>
+                    <label for="nip_nik" class="block text-xs font-semibold text-slate-700 mb-1 leading-4">
+                        NIP / NIK
+                    </label>
+                    <input type="text" id="nip_nik" name="nip_nik" value="{{ old('nip_nik', $user->nip_nik) }}"
+                           class="w-full h-11 border-slate-300 rounded-xl text-xs focus:ring-[#0B2A59] focus:border-[#0B2A59] leading-4"
+                           placeholder="Nomor Induk Pegawai atau NIK">
+                </div>
+
+                <div>
+                    <label for="jabatan_fungsional" class="block text-xs font-semibold text-slate-700 mb-1 leading-4">
+                        Jabatan Fungsional
+                    </label>
+                    <select id="jabatan_fungsional" name="jabatan_fungsional" class="w-full h-11 border-slate-300 rounded-xl text-xs focus:ring-[#0B2A59] focus:border-[#0B2A59] leading-4">
+                        <option value="">-- Pilih Jabatan Fungsional --</option>
+                        @foreach(($jabatanOptions ?? \App\Models\User::JABATAN_FUNGSIONAL_OPTIONS) as $jabatan)
+                            <option value="{{ $jabatan }}" {{ old('jabatan_fungsional', $user->jabatan_fungsional) === $jabatan ? 'selected' : '' }}>
+                                {{ $jabatan }}
+                            </option>
+                        @endforeach
+                    </select>
                 </div>
 
                 <div>
@@ -97,7 +120,7 @@
                         <option value="">-- Tanpa Afiliasi Prodi Khusus --</option>
                         @foreach($prodis as $p)
                             <option value="{{ $p->id }}" {{ old('prodi_id', $user->prodi_id) == $p->id ? 'selected' : '' }}>
-                                {{ $p->jenjang }} {{ $p->nama_prodi }} ({{ $p->kode_prodi }})
+                                {{ $p->jenjang }} {{ $p->kode_prodi }} - {{ $p->nama_prodi }}
                             </option>
                         @endforeach
                     </select>
@@ -209,7 +232,8 @@
                 </div>
 
                 <div class="flex items-center pt-6">
-                    <label class="relative flex items-center gap-3 cursor-pointer">
+                    <input type="hidden" name="status_aktif" value="0">
+                    <label class="relative flex items-center gap-3 cursor-pointer min-h-[44px]">
                         <input type="checkbox" name="status_aktif" value="1" {{ old('status_aktif', $user->status_aktif) ? 'checked' : '' }}
                                class="w-4 h-4 text-[#0B2A59] border-slate-300 rounded focus:ring-[#0B2A59]">
                         <span class="text-xs font-semibold text-slate-700 leading-4">

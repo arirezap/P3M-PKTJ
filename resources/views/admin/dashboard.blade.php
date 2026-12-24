@@ -16,8 +16,20 @@
                 Pusat kendali Sistem Informasi Manajemen Penelitian dan Pengabdian kepada Masyarakat. Pilih modul kerja di bawah ini untuk mengelola pengajuan usulan, menugaskan reviewer, dan memantau progres kegiatan dari *submission* hingga *archive*.
             </p>
         </div>
-        <div class="flex items-center gap-2 flex-shrink-0">
-            <span class="inline-flex items-center px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 leading-4">
+        <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
+            @if(($pipelineStats['menunggu_keputusan'] ?? 0) > 0)
+                <a href="{{ route('admin.proposals.index', ['tab' => 'menunggu_keputusan']) }}"
+                   class="inline-flex items-center px-4 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100 min-h-[44px] leading-4">
+                    <span>{{ $pipelineStats['menunggu_keputusan'] }} Menunggu Keputusan</span>
+                </a>
+            @endif
+            @if(($pipelineStats['terlambat_review'] ?? 0) > 0)
+                <a href="{{ route('admin.proposals.index', ['tab' => 'sedang_ditugaskan']) }}"
+                   class="inline-flex items-center px-4 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-900 border border-rose-200 hover:bg-rose-100 min-h-[44px] leading-4">
+                    <span>{{ $pipelineStats['terlambat_review'] }} Review Terlambat</span>
+                </a>
+            @endif
+            <span class="inline-flex items-center px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 min-h-[44px] leading-4">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-pulse"></span>
                 <span>Sistem SIM Aktif & Terhubung</span>
             </span>
@@ -289,7 +301,7 @@
         <div class="p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
                 <h3 class="text-base font-bold text-[#0B2A59] leading-6">Pengajuan Masuk Memerlukan Tindakan Admin</h3>
-                <p class="text-xs text-slate-500 mt-0.5 leading-4">Daftar usulan baru yang menunggu verifikasi administrasi dan penugasan reviewer oleh admin.</p>
+                <p class="text-xs text-slate-500 mt-1 leading-4">Daftar usulan baru yang menunggu verifikasi administrasi dan penugasan reviewer oleh admin.</p>
             </div>
             <div class="flex items-center gap-2">
                 <a href="{{ route('admin.penelitian.index', ['status' => 'butuh_reviewer']) }}" class="text-xs font-semibold text-[#0B2A59] hover:underline leading-4">

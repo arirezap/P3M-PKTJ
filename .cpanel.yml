@@ -1,0 +1,10 @@
+---
+deployment:
+  tasks:
+    # Sesuaikan DEPLOYPATH dengan direktori aplikasi pada akun cPanel Anda
+    - export DEPLOYPATH=$HOME/p3m-app/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /usr/bin/rsync -a --exclude='.git' --exclude='.env' --exclude='.env.*' --exclude='storage/app/public' --exclude='storage/logs' --exclude='vendor' --exclude='node_modules' --exclude='daftar_kredensial_testing.md' ./ $DEPLOYPATH
+    - /bin/mkdir -p $DEPLOYPATH/storage/framework/cache/data $DEPLOYPATH/storage/framework/sessions $DEPLOYPATH/storage/framework/views $DEPLOYPATH/storage/logs $DEPLOYPATH/storage/app/public $DEPLOYPATH/bootstrap/cache
+    - /bin/chmod -R 775 $DEPLOYPATH/storage $DEPLOYPATH/bootstrap/cache || true
+    - /bin/sh -c 'cd "$DEPLOYPATH" && if [ -f artisan ] && [ -f .env ] && [ -d vendor ]; then php artisan config:clear && php artisan route:clear && php artisan view:clear; fi'

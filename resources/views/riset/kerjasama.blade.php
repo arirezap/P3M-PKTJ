@@ -116,33 +116,33 @@
                         <span class="text-xs font-semibold text-slate-500 mr-1 leading-4">Kategori Mitra:</span>
                         
                         <a href="{{ route('riset.kerjasama', array_merge(request()->query(), ['kategori' => 'semua'])) }}" 
-                           class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors {{ $selectedKategori === 'semua' ? 'bg-[#0B2A59] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
+                           class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors {{ $selectedKategori === 'semua' ? 'bg-[#0B2A59] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
                             <span>Semua Kategori</span>
-                            <span class="text-xs px-1.5 py-0.5 rounded-full {{ $selectedKategori === 'semua' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600' }}">{{ $kategoriCounts['semua'] }}</span>
+                            <span class="text-xs px-2 py-1 rounded-full {{ $selectedKategori === 'semua' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600' }}">{{ $kategoriCounts['semua'] }}</span>
                         </a>
 
                         <a href="{{ route('riset.kerjasama', array_merge(request()->query(), ['kategori' => 'pemerintah'])) }}" 
-                           class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors {{ $selectedKategori === 'pemerintah' ? 'bg-[#0B2A59] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
+                           class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors {{ $selectedKategori === 'pemerintah' ? 'bg-[#0B2A59] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
                             <span>Pemerintah</span>
-                            <span class="text-xs px-1.5 py-0.5 rounded-full {{ $selectedKategori === 'pemerintah' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600' }}">{{ $kategoriCounts['pemerintah'] }}</span>
+                            <span class="text-xs px-2 py-1 rounded-full {{ $selectedKategori === 'pemerintah' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600' }}">{{ $kategoriCounts['pemerintah'] }}</span>
                         </a>
 
                         <a href="{{ route('riset.kerjasama', array_merge(request()->query(), ['kategori' => 'bumn'])) }}" 
-                           class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors {{ $selectedKategori === 'bumn' ? 'bg-[#0B2A59] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
+                           class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors {{ $selectedKategori === 'bumn' ? 'bg-[#0B2A59] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
                             <span>BUMN / BUMD</span>
-                            <span class="text-xs px-1.5 py-0.5 rounded-full {{ $selectedKategori === 'bumn' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600' }}">{{ $kategoriCounts['bumn'] }}</span>
+                            <span class="text-xs px-2 py-1 rounded-full {{ $selectedKategori === 'bumn' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600' }}">{{ $kategoriCounts['bumn'] }}</span>
                         </a>
 
                         <a href="{{ route('riset.kerjasama', array_merge(request()->query(), ['kategori' => 'industri'])) }}" 
-                           class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors {{ $selectedKategori === 'industri' ? 'bg-[#0B2A59] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
+                           class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors {{ $selectedKategori === 'industri' ? 'bg-[#0B2A59] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
                             <span>Industri Otomotif</span>
-                            <span class="text-xs px-1.5 py-0.5 rounded-full {{ $selectedKategori === 'industri' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600' }}">{{ $kategoriCounts['industri'] }}</span>
+                            <span class="text-xs px-2 py-1 rounded-full {{ $selectedKategori === 'industri' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600' }}">{{ $kategoriCounts['industri'] }}</span>
                         </a>
 
                         <a href="{{ route('riset.kerjasama', array_merge(request()->query(), ['kategori' => 'perguruan_tinggi'])) }}" 
-                           class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors {{ $selectedKategori === 'perguruan_tinggi' ? 'bg-[#0B2A59] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
+                           class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors {{ $selectedKategori === 'perguruan_tinggi' ? 'bg-[#0B2A59] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
                             <span>Perguruan Tinggi</span>
-                            <span class="text-xs px-1.5 py-0.5 rounded-full {{ $selectedKategori === 'perguruan_tinggi' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600' }}">{{ $kategoriCounts['perguruan_tinggi'] }}</span>
+                            <span class="text-xs px-2 py-1 rounded-full {{ $selectedKategori === 'perguruan_tinggi' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600' }}">{{ $kategoriCounts['perguruan_tinggi'] }}</span>
                         </a>
                     </div>
 
@@ -150,12 +150,12 @@
                     <div class="flex items-center gap-2 flex-wrap">
                         <span class="text-xs font-semibold text-slate-500 mr-1 leading-4">Tahun:</span>
                         <a href="{{ route('riset.kerjasama', array_merge(request()->query(), ['tahun' => 'semua'])) }}" 
-                           class="px-2.5 py-1 rounded text-xs font-semibold transition-colors {{ $selectedYear === 'semua' ? 'bg-[#0B2A59] text-white font-bold' : 'text-slate-600 hover:bg-slate-100' }}">
+                           class="px-3 py-1 rounded text-xs font-semibold transition-colors {{ $selectedYear === 'semua' ? 'bg-[#0B2A59] text-white font-bold' : 'text-slate-600 hover:bg-slate-100' }}">
                             Semua
                         </a>
                         @foreach ($availableYears as $yr)
                             <a href="{{ route('riset.kerjasama', array_merge(request()->query(), ['tahun' => $yr])) }}" 
-                               class="px-2.5 py-1 rounded text-xs font-semibold transition-colors {{ $selectedYear == $yr ? 'bg-[#0B2A59] text-white font-bold' : 'text-slate-600 hover:bg-slate-100' }}">
+                               class="px-3 py-1 rounded text-xs font-semibold transition-colors {{ $selectedYear == $yr ? 'bg-[#0B2A59] text-white font-bold' : 'text-slate-600 hover:bg-slate-100' }}">
                                 {{ $yr }}
                             </a>
                         @endforeach
@@ -221,7 +221,7 @@
                                     <!-- Badge Header: Kategori Mitra & Status Kerjasama -->
                                     <div class="flex items-center justify-between gap-2 flex-wrap">
                                         <div class="flex items-center gap-2">
-                                            <span class="px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider
+                                            <span class="px-3 py-1 rounded text-xs font-bold uppercase tracking-wider
                                                 @if ($collab->kategori_mitra === 'pemerintah') bg-blue-100 text-blue-900
                                                 @elseif ($collab->kategori_mitra === 'bumn') bg-amber-100 text-amber-900
                                                 @elseif ($collab->kategori_mitra === 'industri') bg-emerald-100 text-emerald-900
@@ -230,13 +230,13 @@
                                             </span>
 
                                             @if ($collab->prodi)
-                                                <span class="px-2 py-0.5 rounded text-xs font-bold bg-slate-100 text-slate-700">
+                                                <span class="px-2 py-1 rounded text-xs font-bold bg-slate-100 text-slate-700">
                                                     {{ $collab->prodi->kode_prodi }}
                                                 </span>
                                             @endif
                                         </div>
 
-                                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold flex items-center gap-2
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-2
                                             {{ $collab->status_kerjasama === 'aktif' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-600' }}">
                                             <span class="w-2 h-2 rounded-full {{ $collab->status_kerjasama === 'aktif' ? 'bg-emerald-500' : 'bg-slate-400' }}"></span>
                                             <span>{{ $collab->status_kerjasama === 'aktif' ? 'Kerjasama Aktif' : 'Selesai' }}</span>

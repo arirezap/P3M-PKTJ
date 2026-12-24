@@ -20,11 +20,11 @@
             </div>
             <div class="flex items-center gap-3 mt-1 flex-wrap">
                 <h1 class="text-2xl font-bold text-[#0B2A59] leading-8">{{ $proposal->kode_usulan }}</h1>
-                <span class="px-2.5 py-1 rounded-full text-xs font-semibold capitalize {{ $proposal->jenis === 'penelitian' ? 'bg-blue-50 text-[#0B2A59] border border-blue-200' : 'bg-amber-50 text-amber-800 border border-amber-200' }} leading-4">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold capitalize {{ $proposal->jenis === 'penelitian' ? 'bg-blue-50 text-[#0B2A59] border border-blue-200' : 'bg-amber-50 text-amber-800 border border-amber-200' }} leading-4">
                     {{ $proposal->jenis }}
                 </span>
                 <span class="text-xs text-slate-500 leading-4">T.A. {{ $proposal->tahun_anggaran }}</span>
-                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">
                     Perlu Revisi
                 </span>
             </div>
@@ -45,7 +45,7 @@
     <!-- Alert Notifikasi Sesi -->
     @if(session('error'))
         <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs leading-5 flex items-start gap-3 shadow-2xs">
-            <svg class="w-5 h-5 text-rose-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <svg class="w-5 h-5 text-rose-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <div class="flex-1 font-medium">{{ session('error') }}</div>
         </div>
     @endif
@@ -63,11 +63,11 @@
                             Batas Waktu Pengunggahan Revisi
                         </span>
                         @if($isExpired)
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-200 text-rose-900">Batas Waktu Terlewat</span>
+                            <span class="px-2 py-1 rounded text-[10px] font-bold bg-rose-200 text-rose-900">Batas Waktu Terlewat</span>
                         @elseif($sisaHari <= 2)
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-200 text-amber-900">Perhatian: Segera Unggah</span>
+                            <span class="px-2 py-1 rounded text-[10px] font-bold bg-amber-200 text-amber-900">Perhatian: Segera Unggah</span>
                         @else
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-200 text-[#0B2A59]">Aktif</span>
+                            <span class="px-2 py-1 rounded text-[10px] font-bold bg-blue-200 text-[#0B2A59]">Aktif</span>
                         @endif
                     </div>
                     <div class="text-sm font-bold text-slate-900">
@@ -116,7 +116,7 @@
                         <h2 class="text-sm font-bold text-slate-900 leading-5">Catatan Evaluasi Reviewer</h2>
                     </div>
                     @if($latestReview?->total_skor)
-                        <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">
+                        <span class="px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">
                             Skor: {{ number_format($latestReview->total_skor, 1) }}
                         </span>
                     @endif
@@ -174,7 +174,7 @@
                             </div>
                         </div>
                         @if($proposal->file_proposal)
-                            <a href="{{ asset('storage/' . $proposal->file_proposal) }}" target="_blank" class="inline-flex items-center justify-center h-8 px-2.5 rounded-lg text-xs font-semibold text-[#0B2A59] bg-white border border-slate-200 hover:bg-slate-100 transition-colors leading-4 flex-shrink-0 ml-2">
+                            <a href="{{ asset('storage/' . $proposal->file_proposal) }}" target="_blank" class="inline-flex items-center justify-center h-8 px-3 rounded-lg text-xs font-semibold text-[#0B2A59] bg-white border border-slate-200 hover:bg-slate-100 transition-colors leading-4 flex-shrink-0 ml-2">
                                 Unduh
                             </a>
                         @else
@@ -192,7 +192,7 @@
                                     <div class="text-[11px] text-emerald-700">Berkas perbaikan yang tersimpan di sistem</div>
                                 </div>
                             </div>
-                            <a href="{{ asset('storage/' . $proposal->file_revisi) }}" target="_blank" class="inline-flex items-center justify-center h-8 px-2.5 rounded-lg text-xs font-semibold text-emerald-800 bg-white border border-emerald-300 hover:bg-emerald-50 transition-colors leading-4 flex-shrink-0 ml-2">
+                            <a href="{{ asset('storage/' . $proposal->file_revisi) }}" target="_blank" class="inline-flex items-center justify-center h-8 px-3 rounded-lg text-xs font-semibold text-emerald-800 bg-white border border-emerald-300 hover:bg-emerald-50 transition-colors leading-4 flex-shrink-0 ml-2">
                                 Unduh
                             </a>
                         </div>
@@ -231,7 +231,7 @@
                                    name="file_revisi" 
                                    accept=".pdf" 
                                    required
-                                   class="block w-full text-xs text-slate-700 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#0B2A59] file:text-white hover:file:bg-blue-900 border border-slate-300 rounded-xl cursor-pointer bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#0B2A59]/20 focus:border-[#0B2A59] transition-all">
+                                   class="block w-full text-xs text-slate-700 file:mr-4 file:py-3 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#0B2A59] file:text-white hover:file:bg-blue-900 border border-slate-300 rounded-xl cursor-pointer bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#0B2A59]/20 focus:border-[#0B2A59] transition-all">
                         </div>
 
                         @error('file_revisi')

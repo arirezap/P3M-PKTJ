@@ -18,7 +18,8 @@
 
     @stack('styles')
 </head>
-<body class="bg-slate-100 text-slate-700 antialiased font-sans min-h-screen flex" 
+<body class="bg-slate-100 text-slate-700 antialiased font-sans min-h-screen flex"
+      @keydown.escape.window="sidebarOpen = false"
       x-data="{ 
           sidebarOpen: false, 
           sidebarCollapsed: localStorage.getItem('sim_p3m_sidebar_collapsed') === 'true',
@@ -63,7 +64,7 @@
                 <img src="{{ asset('images/logoPKTJ.png') }}" alt="Logo PKTJ" class="h-9 w-auto object-contain flex-shrink-0">
                 <div class="flex flex-col min-w-0" x-show="!sidebarCollapsed" x-transition>
                     <span class="text-sm font-bold tracking-tight text-white leading-4 whitespace-nowrap">SIM P3M</span>
-                    <span class="text-[10px] text-yellow-400 font-medium leading-3 truncate max-w-[150px]">Politeknik Keselamatan Transportasi Jalan</span>
+                    <span class="text-[10px] text-yellow-400 font-medium leading-3 truncate max-w-[152px]">Politeknik Keselamatan Transportasi Jalan</span>
                 </div>
             </a>
             <!-- Tombol Toggle Kecilkan / Perbesar di Sidebar (Desktop) -->
@@ -76,16 +77,16 @@
                 </svg>
             </button>
             <!-- Tombol Tutup Sidebar Mobile -->
-            <button @click="sidebarOpen = false" class="lg:hidden text-slate-300 hover:text-white p-1 rounded-lg focus:outline-none cursor-pointer">
+            <button @click="sidebarOpen = false" type="button" aria-label="Tutup Menu" class="lg:hidden min-h-[44px] min-w-[44px] flex items-center justify-center text-blue-100 hover:text-white p-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 cursor-pointer">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
         </div>
 
         <!-- Panel Profil Pengguna & Saklar Peran Terpadu di Sidebar -->
         <div class="p-3 border-b border-white/10 bg-[#071D3F] transition-all duration-200">
-            <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 space-y-2"
+            <div class="p-3 rounded-xl bg-white/5 border border-white/10 space-y-2"
                  :class="sidebarCollapsed ? 'flex flex-col items-center p-2' : ''">
-                <div class="flex items-center gap-2.5 min-w-0" :class="sidebarCollapsed ? 'justify-center' : ''">
+                <div class="flex items-center gap-3 min-w-0" :class="sidebarCollapsed ? 'justify-center' : ''">
                     <div class="w-8 h-8 rounded-full bg-yellow-500 text-slate-900 font-bold text-xs flex items-center justify-center flex-shrink-0"
                          :title="sidebarCollapsed ? '{{ Auth::user()->name }} (Mode: {{ request()->routeIs('reviewer.*') ? 'Reviewer' : 'Dosen / Peneliti' }})' : ''">
                         {{ substr(Auth::user()->name, 0, 1) }}
@@ -106,9 +107,9 @@
                     <div x-data="{ openRoleSwitch: false }" class="relative pt-1 w-full" x-show="!sidebarCollapsed" x-transition>
                         <button @click="openRoleSwitch = !openRoleSwitch" 
                                 type="button" 
-                                class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-semibold transition-colors focus:outline-none cursor-pointer">
-                            <span class="flex items-center gap-1.5">
-                                <svg class="w-3.5 h-3.5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                                class="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-semibold transition-colors focus:outline-none cursor-pointer">
+                            <span class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
                                 <span>Pindah Peran</span>
                             </span>
                             <svg class="w-3 h-3 text-slate-300 transition-transform duration-150" :class="openRoleSwitch ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -117,29 +118,29 @@
                         <div x-show="openRoleSwitch" 
                              @click.away="openRoleSwitch = false" 
                              x-cloak 
-                             class="mt-1.5 p-1 rounded-xl bg-slate-900/95 border border-white/20 shadow-xl space-y-0.5 text-xs text-white">
+                             class="mt-2 p-1 rounded-xl bg-slate-900/95 border border-white/20 shadow-xl space-y-1 text-xs text-white">
                             <div class="px-2 py-1 text-[10px] uppercase font-bold text-slate-400">Pilih Panel Peran</div>
                             @if(Auth::user()->isAdmin())
-                                <a href="{{ route('role.switch', 'admin') }}" class="flex items-center justify-between px-2 py-1.5 rounded-lg hover:bg-white/10 text-slate-200 hover:text-white font-medium transition-colors">
+                                <a href="{{ route('role.switch', 'admin') }}" class="flex items-center justify-between px-2 py-2 rounded-lg hover:bg-white/10 text-slate-200 hover:text-white font-medium transition-colors">
                                     <span>1. Administrator</span>
                                     <span class="text-[10px] text-slate-400">&rarr;</span>
                                 </a>
                             @endif
                             @if(Auth::user()->isPeneliti())
-                                <a href="{{ route('role.switch', 'peneliti') }}" class="flex items-center justify-between px-2 py-1.5 rounded-lg {{ request()->routeIs('dosen.*') ? 'bg-yellow-500/20 text-yellow-300 font-semibold' : 'hover:bg-white/10 text-slate-200 hover:text-white font-medium' }} transition-colors">
+                                <a href="{{ route('role.switch', 'peneliti') }}" class="flex items-center justify-between px-2 py-2 rounded-lg {{ request()->routeIs('dosen.*') ? 'bg-yellow-500/20 text-yellow-300 font-semibold' : 'hover:bg-white/10 text-slate-200 hover:text-white font-medium' }} transition-colors">
                                     <span>2. Dosen / Peneliti</span>
                                     @if(request()->routeIs('dosen.*'))
-                                        <span class="text-[9px] bg-yellow-500 text-slate-900 px-1 py-0.5 rounded font-bold">Aktif</span>
+                                        <span class="text-[9px] bg-yellow-500 text-slate-900 px-1 py-1 rounded font-bold">Aktif</span>
                                     @else
                                         <span class="text-[10px] text-slate-400">&rarr;</span>
                                     @endif
                                 </a>
                             @endif
                             @if(Auth::user()->isReviewer())
-                                <a href="{{ route('role.switch', 'reviewer') }}" class="flex items-center justify-between px-2 py-1.5 rounded-lg {{ request()->routeIs('reviewer.*') ? 'bg-yellow-500/20 text-yellow-300 font-semibold' : 'hover:bg-white/10 text-slate-200 hover:text-white font-medium' }} transition-colors">
+                                <a href="{{ route('role.switch', 'reviewer') }}" class="flex items-center justify-between px-2 py-2 rounded-lg {{ request()->routeIs('reviewer.*') ? 'bg-yellow-500/20 text-yellow-300 font-semibold' : 'hover:bg-white/10 text-slate-200 hover:text-white font-medium' }} transition-colors">
                                     <span>3. Reviewer</span>
                                     @if(request()->routeIs('reviewer.*'))
-                                        <span class="text-[9px] bg-yellow-500 text-slate-900 px-1 py-0.5 rounded font-bold">Aktif</span>
+                                        <span class="text-[9px] bg-yellow-500 text-slate-900 px-1 py-1 rounded font-bold">Aktif</span>
                                     @else
                                         <span class="text-[10px] text-slate-400">&rarr;</span>
                                     @endif
@@ -152,259 +153,125 @@
         </div>
 
         <!-- Menu Navigasi Sidebar (Scroll Mandiri) -->
-        <nav class="flex-1 min-h-0 overflow-y-auto px-3 py-4 space-y-4 text-xs leading-4 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.2)_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:bg-white/20 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-white/30 [&::-webkit-scrollbar-track]:bg-transparent">
+        <nav class="flex-1 min-h-0 overflow-y-auto px-3 py-4 space-y-4 text-xs leading-4 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.2)_transparent] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:bg-white/20 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-white/30 [&::-webkit-scrollbar-track]:bg-transparent">
             
             @if(request()->routeIs('reviewer.*'))
-                <!-- ==================== MENU REVIEWER ==================== -->
-                <!-- Kelompok 1: Navigasi Utama -->
-                <div class="space-y-1">
-                    <div x-show="!sidebarCollapsed" class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 leading-4" x-transition>Menu Utama</div>
-                    <div x-show="sidebarCollapsed" class="border-t border-white/10 my-1"></div>
-                    
-                    <a href="{{ route('reviewer.dashboard') }}" 
-                       title="Dasbor Reviewer"
-                       :class="sidebarCollapsed ? 'justify-center px-2' : 'gap-3 px-3'"
-                       class="flex items-center py-2 rounded-xl font-medium transition-colors {{ (request()->routeIs('reviewer.dashboard') && !request()->has('tab')) ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                        <span x-show="!sidebarCollapsed" class="truncate" x-transition>Dasbor Reviewer</span>
-                    </a>
-                </div>
+                <!-- ==================== MENU PENILAI (2 MENU UTAMA) ==================== -->
+                @php
+                    $reviewerPendingConfirmCount = Auth::check()
+                        ? \App\Models\ProposalReview::where('reviewer_id', Auth::id())
+                            ->where('status_review', \App\Models\ProposalReview::STATUS_MENUNGGU)
+                            ->whereNull('disetujui_review_at')
+                            ->count()
+                        : 0;
+                    $isAssignmentsActive = request()->routeIs('reviewer.assignments.*', 'reviewer.reviews.*');
+                @endphp
+                <div class="space-y-2">
+                    <div x-show="!sidebarCollapsed" class="px-3 text-xs font-bold uppercase tracking-wider text-blue-200 leading-4" x-transition>Menu Penilai</div>
+                    <div x-show="sidebarCollapsed" class="border-t border-white/10 my-2"></div>
 
-                <!-- Kelompok 2: Penelaahan Berkas Usulan -->
-                <div class="space-y-1">
-                    <div x-show="!sidebarCollapsed" class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 leading-4" x-transition>Penelaahan Usulan</div>
-                    <div x-show="sidebarCollapsed" class="border-t border-white/10 my-1"></div>
-                    
-                    <a href="{{ route('reviewer.dashboard', ['tab' => 'penelitian']) }}" 
-                       title="Telaah Penelitian"
+                    <!-- 1. Beranda Penilai -->
+                    <a href="{{ route('reviewer.dashboard') }}"
+                       title="Beranda Penilai"
                        :class="sidebarCollapsed ? 'justify-center px-2' : 'gap-3 px-3'"
-                       class="flex items-center py-2 rounded-xl font-medium transition-colors {{ request('tab') === 'penelitian' ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
-                        <span x-show="!sidebarCollapsed" class="truncate" x-transition>Telaah Penelitian</span>
+                       class="flex items-center min-h-[44px] py-2 rounded-xl font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 {{ request()->routeIs('reviewer.dashboard') ? 'bg-yellow-500 text-slate-900 font-semibold shadow-sm' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                        <span x-show="!sidebarCollapsed" class="truncate leading-4" x-transition>Beranda Penilai</span>
                     </a>
 
-                    <a href="{{ route('reviewer.dashboard', ['tab' => 'pengabdian']) }}" 
-                       title="Telaah Pengabdian"
-                       :class="sidebarCollapsed ? 'justify-center px-2' : 'gap-3 px-3'"
-                       class="flex items-center py-2 rounded-xl font-medium transition-colors {{ request('tab') === 'pengabdian' ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-                        <span x-show="!sidebarCollapsed" class="truncate" x-transition>Telaah Pengabdian</span>
+                    <!-- 2. Daftar Penugasan -->
+                    <a href="{{ route('reviewer.assignments.index') }}"
+                       title="Daftar Penugasan"
+                       :class="sidebarCollapsed ? 'justify-center px-2' : 'justify-between gap-2 px-3'"
+                       class="flex items-center min-h-[44px] py-2 rounded-xl font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 {{ $isAssignmentsActive ? 'bg-yellow-500 text-slate-900 font-semibold shadow-sm' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                            <span x-show="!sidebarCollapsed" class="truncate leading-4" x-transition>Daftar Penugasan</span>
+                        </div>
+                        @if($reviewerPendingConfirmCount > 0)
+                            <span x-show="!sidebarCollapsed"
+                                  class="px-2 py-1 rounded-full text-xs font-bold leading-4 flex-shrink-0 {{ $isAssignmentsActive ? 'bg-[#0B2A59] text-white' : 'bg-amber-400 text-slate-900' }}">
+                                {{ $reviewerPendingConfirmCount }}
+                            </span>
+                        @endif
                     </a>
 
-                    <a href="{{ route('reviewer.dashboard', ['tab' => 'semua']) }}" 
-                       title="Seluruh Penugasan"
+                    <!-- 3. Riwayat Review -->
+                    <a href="{{ route('reviewer.history.index') }}"
+                       title="Riwayat Review"
                        :class="sidebarCollapsed ? 'justify-center px-2' : 'gap-3 px-3'"
-                       class="flex items-center py-2 rounded-xl font-medium transition-colors {{ request('tab') === 'semua' ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                        <span x-show="!sidebarCollapsed" class="truncate" x-transition>Seluruh Penugasan</span>
-                    </a>
-                </div>
-
-                <!-- Kelompok 3: Panduan & Rubrik -->
-                <div class="space-y-1">
-                    <div x-show="!sidebarCollapsed" class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 leading-4" x-transition>Informasi & Pedoman</div>
-                    <div x-show="sidebarCollapsed" class="border-t border-white/10 my-1"></div>
-
-                    <a href="/layanan/panduan" target="_blank" 
-                       title="Panduan Rubrik Penilaian"
-                       :class="sidebarCollapsed ? 'justify-center px-2' : 'gap-3 px-3'"
-                       class="flex items-center py-2 rounded-xl font-medium text-blue-100 hover:bg-white/10 hover:text-white transition-colors">
-                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-                        <span x-show="!sidebarCollapsed" class="truncate" x-transition>Panduan Rubrik Penilaian</span>
+                       class="flex items-center min-h-[44px] py-2 rounded-xl font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 {{ request()->routeIs('reviewer.history.*') ? 'bg-yellow-500 text-slate-900 font-semibold shadow-sm' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span x-show="!sidebarCollapsed" class="truncate leading-4" x-transition>Riwayat Review</span>
                     </a>
                 </div>
             @else
-                <!-- ==================== MENU DOSEN / PENELITI ==================== -->
-                <!-- Kelompok 1: Navigasi Utama -->
-                <div class="space-y-1">
-                    <div x-show="!sidebarCollapsed" class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 leading-4" x-transition>Menu Utama</div>
-                    <div x-show="sidebarCollapsed" class="border-t border-white/10 my-1"></div>
-                    
-                    <a href="{{ route('dosen.dashboard') }}" 
-                       title="Dasbor Peneliti"
-                       :class="sidebarCollapsed ? 'justify-center px-2' : 'gap-3 px-3'"
-                       class="flex items-center py-2 rounded-xl font-medium transition-colors {{ (request()->routeIs('dosen.dashboard') && !request()->has('tab')) ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                        <span x-show="!sidebarCollapsed" class="truncate" x-transition>Dasbor Peneliti</span>
-                    </a>
-                </div>
-
-                <!-- Kelompok 2: Usulan & Proposal (SIM P3M) -->
-                <div class="space-y-1">
-                    <div x-show="!sidebarCollapsed" class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 leading-4" x-transition>Pendaftaran Proposal</div>
-                    <div x-show="sidebarCollapsed" class="border-t border-white/10 my-1"></div>
-                    
-                    <a href="{{ route('dosen.proposals.create') }}" 
-                       title="Buat Usulan Baru"
-                       :class="sidebarCollapsed ? 'justify-center px-2' : 'gap-3 px-3'"
-                       class="flex items-center py-2 rounded-xl font-medium transition-colors {{ request()->routeIs('dosen.proposals.create') ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                        <span x-show="!sidebarCollapsed" class="truncate" x-transition>Buat Usulan Baru</span>
-                    </a>
-
-                    <a href="{{ route('dosen.dashboard', ['tab' => 'penelitian']) }}" 
-                       title="Usulan Penelitian"
-                       :class="sidebarCollapsed ? 'justify-center px-2' : 'gap-3 px-3'"
-                       class="flex items-center py-2 rounded-xl font-medium transition-colors {{ request('tab') === 'penelitian' ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
-                        <span x-show="!sidebarCollapsed" class="truncate" x-transition>Usulan Penelitian</span>
-                    </a>
-
-                    <a href="{{ route('dosen.dashboard', ['tab' => 'pengabdian']) }}" 
-                       title="Usulan Pengabdian"
-                       :class="sidebarCollapsed ? 'justify-center px-2' : 'gap-3 px-3'"
-                       class="flex items-center py-2 rounded-xl font-medium transition-colors {{ request('tab') === 'pengabdian' ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-                        <span x-show="!sidebarCollapsed" class="truncate" x-transition>Usulan Pengabdian</span>
-                    </a>
-
-                    <a href="{{ route('dosen.dashboard', ['tab' => 'semua']) }}" 
-                       title="Seluruh Usulan Saya"
-                       :class="sidebarCollapsed ? 'justify-center px-2' : 'gap-3 px-3'"
-                       class="flex items-center py-2 rounded-xl font-medium transition-colors {{ (request()->routeIs('dosen.dashboard') && request('tab') === 'semua') ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
-                        <span x-show="!sidebarCollapsed" class="truncate" x-transition>Seluruh Usulan Saya</span>
-                    </a>
-                </div>
-
-                <!-- Kelompok 3: Review Proposal (PDF Hal. 7-8 & PRD Hal. 12-13) -->
-                <div class="space-y-1">
-                    <div x-show="!sidebarCollapsed" class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 leading-4" x-transition>Review Proposal</div>
-                    <div x-show="sidebarCollapsed" class="border-t border-white/10 my-1"></div>
-                    
-                    <a href="{{ route('dosen.proposals.progress') }}" 
-                       title="1. Progres Proposal"
-                       :class="sidebarCollapsed ? 'justify-center px-2' : 'gap-3 px-3'"
-                       class="flex items-center py-2 rounded-xl font-medium transition-colors {{ request()->routeIs('dosen.proposals.progress*') ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-                        <span x-show="!sidebarCollapsed" class="truncate" x-transition>1. Progres Proposal</span>
-                    </a>
-
-                    @php
-                        $sidebarRevisiCount = Auth::check() ? \App\Models\Proposal::where('user_id', Auth::id())->where('status', 'revisi')->count() : 0;
-                    @endphp
-                    <a href="{{ route('dosen.proposals.revisi.index') }}" 
-                       title="2. Revisi Proposal"
-                       :class="sidebarCollapsed ? 'justify-center px-2' : 'gap-3 px-3'"
-                       class="flex items-center justify-between py-2 rounded-xl font-medium transition-colors {{ request()->routeIs('dosen.proposals.revisi*') ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                        <div class="flex items-center gap-3 min-w-0" :class="sidebarCollapsed ? 'justify-center' : ''">
-                            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                            <span x-show="!sidebarCollapsed" class="truncate" x-transition>2. Revisi Proposal</span>
-                        </div>
-                        @if($sidebarRevisiCount > 0)
-                            <span x-show="!sidebarCollapsed" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400 text-slate-900 flex-shrink-0" title="{{ $sidebarRevisiCount }} Usulan Memerlukan Perbaikan">
-                                {{ $sidebarRevisiCount }}
-                            </span>
-                        @endif
-                    </a>
-                </div>
-
-                <!-- Kelompok 4: Pemantauan & Evaluasi (Monev - PDF Hal. 7-8 & 12) -->
-                <div class="space-y-1">
-                    <div x-show="!sidebarCollapsed" class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 leading-4" x-transition>Monev</div>
-                    <div x-show="sidebarCollapsed" class="border-t border-white/10 my-1"></div>
-                    
-                    @php
-                        $sidebarMonevCount = Auth::check() ? \App\Models\Proposal::where('user_id', Auth::id())
-                            ->whereIn('status', ['diterima', 'pelaksanaan', 'laporan_akhir', 'archive'])
-                            ->whereDoesntHave('monev')
-                            ->count() : 0;
-                    @endphp
-                    <a href="{{ route('dosen.monev.index') }}" 
-                       title="1. Identitas Laporan Monev"
-                       :class="sidebarCollapsed ? 'justify-center px-2' : 'gap-3 px-3'"
-                       class="flex items-center justify-between py-2 rounded-xl font-medium transition-colors {{ request()->routeIs('dosen.monev.index', 'dosen.monev.create', 'dosen.monev.show', 'dosen.monev.update*', 'dosen.monev.store', 'dosen.proposals.monev*') ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                        <div class="flex items-center gap-3 min-w-0" :class="sidebarCollapsed ? 'justify-center' : ''">
-                            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-                            <span x-show="!sidebarCollapsed" class="truncate" x-transition>1. Identitas Laporan Monev</span>
-                        </div>
-                        @if($sidebarMonevCount > 0)
-                            <span x-show="!sidebarCollapsed" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400 text-slate-900 flex-shrink-0" title="{{ $sidebarMonevCount }} Usulan Menunggu Pengisian Monev">
-                                {{ $sidebarMonevCount }}
-                            </span>
-                        @endif
-                    </a>
-                </div>
-
-                <!-- Kelompok 5: Review Monev (Submenu Tunggal: 1. Progres Monev) -->
-                <div class="space-y-1">
-                    <div x-show="!sidebarCollapsed" class="px-3 text-xs font-bold uppercase tracking-wider text-slate-400 leading-4" x-transition>Review Monev</div>
+                <!-- ==================== MENU DOSEN / PENELITI (3 MENU UTAMA) ==================== -->
+                <div class="space-y-2">
+                    <div x-show="!sidebarCollapsed" class="px-3 text-[10px] font-bold uppercase tracking-wider text-blue-200 leading-4" x-transition>Menu Peneliti</div>
                     <div x-show="sidebarCollapsed" class="border-t border-white/10 my-2"></div>
 
-                    @php
-                        $sidebarReviewMonevCount = Auth::check() ? \App\Models\Proposal::where('user_id', Auth::id())
-                            ->whereHas('monev', function ($q) {
-                                $q->whereIn('status_monev', ['terkirim', 'diajukan', 'proses_penilaian', 'dalam_penilaian', 'revisi']);
-                            })
-                            ->count() : 0;
-                    @endphp
-                    <a href="{{ route('dosen.monev.progress') }}" 
-                       title="1. Progres Monev"
+                    <!-- 1. Beranda -->
+                    <a href="{{ route('dosen.dashboard') }}"
+                       title="Beranda"
                        :class="sidebarCollapsed ? 'justify-center px-2' : 'gap-3 px-3'"
-                       class="flex items-center justify-between py-2 rounded-xl font-medium transition-colors {{ request()->routeIs('dosen.monev.progress*') ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                       class="flex items-center min-h-[44px] py-2 rounded-xl font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 {{ request()->routeIs('dosen.dashboard') ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                        <span x-show="!sidebarCollapsed" class="truncate leading-4" x-transition>Beranda</span>
+                    </a>
+
+                    <!-- 2. Usulan & Kegiatan Saya -->
+                    @php
+                        $sidebarPendingActionCount = Auth::check() ? \App\Models\Proposal::countPendingActionForUser(Auth::id()) : 0;
+                        $isActivitiesActive = request()->routeIs(
+                            'dosen.activities.*',
+                            'dosen.proposals.*',
+                            'dosen.monev.*',
+                            'dosen.final-reports.*'
+                        );
+                    @endphp
+                    <a href="{{ route('dosen.activities.index') }}"
+                       title="Usulan & Kegiatan Saya"
+                       :class="sidebarCollapsed ? 'justify-center px-2' : 'justify-between gap-2 px-3'"
+                       class="flex items-center min-h-[44px] py-2 rounded-xl font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 {{ $isActivitiesActive ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
                         <div class="flex items-center gap-3 min-w-0" :class="sidebarCollapsed ? 'justify-center' : ''">
-                            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-                            <span x-show="!sidebarCollapsed" class="truncate" x-transition>1. Progres Monev</span>
+                            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+                            <span x-show="!sidebarCollapsed" class="truncate leading-4" x-transition>Usulan & Kegiatan Saya</span>
                         </div>
-                        @if($sidebarReviewMonevCount > 0)
-                            <span x-show="!sidebarCollapsed" class="px-2 py-1 rounded-full text-xs font-bold leading-4 bg-amber-400 text-slate-900 flex-shrink-0" title="{{ $sidebarReviewMonevCount }} Laporan Monev Sedang Dipantau">
-                                {{ $sidebarReviewMonevCount }}
+                        @if($sidebarPendingActionCount > 0)
+                            <span x-show="!sidebarCollapsed"
+                                  class="px-2 py-1 rounded-full text-[10px] font-bold leading-3 flex-shrink-0 {{ $isActivitiesActive ? 'bg-[#0B2A59] text-white' : 'bg-yellow-400 text-slate-900' }}"
+                                  title="{{ $sidebarPendingActionCount }} kegiatan memerlukan tindak lanjut">
+                                {{ $sidebarPendingActionCount }}
                             </span>
                         @endif
                     </a>
-                </div>
 
-                <!-- Kelompok 6: Laporan Kegiatan (PRD Poin 4.5 - Sub Menu 1: Identitas Laporan) -->
-                <div class="space-y-1">
-                    <div x-show="!sidebarCollapsed" class="px-3 text-xs font-bold uppercase tracking-wider text-slate-400 leading-4" x-transition>Laporan Kegiatan</div>
-                    <div x-show="sidebarCollapsed" class="border-t border-white/10 my-2"></div>
-
-                    @php
-                        $sidebarLaporanCount = Auth::check() ? \App\Models\Proposal::where('user_id', Auth::id())
-                            ->whereIn('status', \App\Http\Controllers\Dosen\FinalReportController::ELIGIBLE_STATUSES)
-                            ->where(function ($q) {
-                                $q->whereDoesntHave('finalReport')
-                                    ->orWhereHas('finalReport', function ($f) {
-                                        $f->where('status_laporan', 'draft');
-                                    });
-                            })
-                            ->count() : 0;
-                    @endphp
-                    <a href="{{ route('dosen.final-reports.index') }}"
-                       title="1. Identitas Laporan"
+                    <!-- 3. Publikasi Saya -->
+                    <a href="{{ route('dosen.publications.index') }}"
+                       title="Publikasi Saya"
                        :class="sidebarCollapsed ? 'justify-center px-2' : 'gap-3 px-3'"
-                       class="flex items-center justify-between min-h-[44px] py-2 rounded-xl font-medium transition-colors {{ request()->routeIs('dosen.final-reports*', 'dosen.proposals.final-report*') ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                        <div class="flex items-center gap-3 min-w-0" :class="sidebarCollapsed ? 'justify-center' : ''">
-                            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                            <span x-show="!sidebarCollapsed" class="truncate" x-transition>1. Identitas Laporan</span>
-                        </div>
-                        @if($sidebarLaporanCount > 0)
-                            <span x-show="!sidebarCollapsed" class="px-2 py-1 rounded-full text-xs font-bold leading-4 bg-amber-400 text-slate-900 flex-shrink-0" title="{{ $sidebarLaporanCount }} Usulan Menunggu Laporan Kegiatan">
-                                {{ $sidebarLaporanCount }}
-                            </span>
-                        @endif
-                    </a>
-                </div>
-
-                <!-- Kelompok 7: Informasi & Bantuan -->
-                <div class="space-y-1">
-                    <div x-show="!sidebarCollapsed" class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 leading-4" x-transition>Dokumen & Panduan</div>
-                    <div x-show="sidebarCollapsed" class="border-t border-white/10 my-1"></div>
-
-                    <a href="/layanan/panduan" target="_blank" 
-                       title="Pedoman & Panduan P3M"
-                       :class="sidebarCollapsed ? 'justify-center px-2' : 'gap-3 px-3'"
-                       class="flex items-center py-2 rounded-xl font-medium text-blue-100 hover:bg-white/10 hover:text-white transition-colors">
-                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-                        <span x-show="!sidebarCollapsed" class="truncate" x-transition>Pedoman & Panduan P3M</span>
+                       class="flex items-center min-h-[44px] py-2 rounded-xl font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 {{ request()->routeIs('dosen.publications.*') ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+                        <span x-show="!sidebarCollapsed" class="truncate leading-4" x-transition>Publikasi Saya</span>
                     </a>
 
-                    <a href="/layanan/sop" target="_blank" 
-                       title="SOP Penelitian & PkM"
+                    <!-- 4. Panduan & Templat -->
+                    <a href="{{ route('dosen.guidelines.index') }}"
+                       title="Panduan & Templat"
                        :class="sidebarCollapsed ? 'justify-center px-2' : 'gap-3 px-3'"
-                       class="flex items-center py-2 rounded-xl font-medium text-blue-100 hover:bg-white/10 hover:text-white transition-colors">
-                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                        <span x-show="!sidebarCollapsed" class="truncate" x-transition>SOP Penelitian & PkM</span>
+                       class="flex items-center min-h-[44px] py-2 rounded-xl font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 {{ request()->routeIs('dosen.guidelines.*') ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                        <span x-show="!sidebarCollapsed" class="truncate leading-4" x-transition>Panduan & Templat</span>
+                    </a>
+
+                    <!-- 5. Profil & Rekening -->
+                    <a href="{{ route('dosen.profile.edit') }}"
+                       title="Profil & Rekening"
+                       :class="sidebarCollapsed ? 'justify-center px-2' : 'gap-3 px-3'"
+                       class="flex items-center min-h-[44px] py-2 rounded-xl font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 {{ request()->routeIs('dosen.profile.*') ? 'bg-yellow-500 text-slate-900 font-semibold shadow-xs' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span x-show="!sidebarCollapsed" class="truncate leading-4" x-transition>Profil & Rekening</span>
                     </a>
                 </div>
             @endif
@@ -415,18 +282,18 @@
         <div class="flex-shrink-0 p-3 border-t border-white/10 space-y-1 text-xs bg-[#071D3F]">
             <a href="/" target="_blank" 
                title="Lihat Portal Publik"
-               :class="sidebarCollapsed ? 'justify-center px-2' : 'gap-2.5 px-3'"
-               class="flex items-center py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors leading-4">
-                <svg class="w-4 h-4 flex-shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+               :class="sidebarCollapsed ? 'justify-center px-2' : 'gap-3 px-3'"
+               class="flex items-center min-h-[44px] py-2 rounded-xl text-blue-100 hover:text-white hover:bg-white/10 transition-colors leading-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400">
+                <svg class="w-4 h-4 flex-shrink-0 text-blue-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                 <span x-show="!sidebarCollapsed" class="truncate" x-transition>Lihat Portal Publik</span>
             </a>
             <form method="POST" action="{{ route('logout') }}" class="m-0">
                 @csrf
                 <button type="submit" 
                         title="Keluar Sistem"
-                        :class="sidebarCollapsed ? 'justify-center px-2' : 'gap-2.5 px-3'"
-                        class="w-full flex items-center py-2 rounded-xl text-rose-300 hover:text-white hover:bg-rose-900/60 transition-colors leading-4 cursor-pointer font-medium">
-                    <svg class="w-4 h-4 flex-shrink-0 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                        :class="sidebarCollapsed ? 'justify-center px-2' : 'gap-3 px-3'"
+                        class="w-full flex items-center min-h-[44px] py-2 rounded-xl text-rose-200 hover:text-white hover:bg-rose-900/60 transition-colors leading-4 cursor-pointer font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400">
+                    <svg class="w-4 h-4 flex-shrink-0 text-rose-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
                     <span x-show="!sidebarCollapsed" class="truncate" x-transition>Keluar Sistem</span>
                 </button>
             </form>
@@ -441,14 +308,15 @@
         <header class="bg-white border-b border-slate-200 h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between sticky top-0 z-30 shadow-xs">
             <div class="flex items-center gap-3">
                 <!-- Mobile Hamburger Button -->
-                <button @click="sidebarOpen = true" class="lg:hidden p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer" title="Buka Menu">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <button @click="sidebarOpen = true" type="button" class="lg:hidden inline-flex items-center gap-2 min-h-[44px] px-3 rounded-xl text-slate-700 hover:text-slate-900 hover:bg-slate-100 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A59]" title="Buka Menu Navigasi" aria-label="Buka Menu Navigasi">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <span class="text-xs font-semibold leading-4">Menu</span>
                 </button>
 
                 <!-- Desktop: Tombol Sembunyikan / Tampilkan Sidebar (Hide / Show) -->
                 <button @click="toggleHide()" 
                         type="button" 
-                        class="hidden lg:inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors shadow-2xs cursor-pointer"
+                        class="hidden lg:inline-flex items-center gap-2 h-9 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors shadow-2xs cursor-pointer"
                         :title="sidebarHidden ? 'Tampilkan Menu Sidebar' : 'Sembunyikan Menu Sidebar'">
                     <svg class="w-4 h-4 text-[#0B2A59]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/>
@@ -460,7 +328,7 @@
                 <button @click="toggleCollapse()" 
                         type="button" 
                         x-show="!sidebarHidden"
-                        class="hidden lg:inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors shadow-2xs cursor-pointer"
+                        class="hidden lg:inline-flex items-center gap-2 h-9 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors shadow-2xs cursor-pointer"
                         :title="sidebarCollapsed ? 'Perbesar Menu Sidebar' : 'Kecilkan Menu Sidebar'">
                     <svg class="w-4 h-4 text-[#0B2A59] transition-transform duration-200" :class="sidebarCollapsed ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/>
@@ -475,6 +343,7 @@
 
             <!-- Profil User & Saklar Peran & Tombol Keluar -->
             <div class="flex items-center gap-3">
+                <x-notification-bell />
                 @if(Auth::check() && Auth::user()->isMultiRole())
                     <div x-data="{ roleSwitcherOpen: false }" class="relative">
                         <button @click="roleSwitcherOpen = !roleSwitcherOpen" 
@@ -489,7 +358,7 @@
                              @click.away="roleSwitcherOpen = false" 
                              x-cloak 
                              class="absolute right-0 mt-2 w-56 rounded-xl bg-white shadow-xl border border-slate-200 py-2 z-50 text-xs">
-                            <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 leading-4">Pilih Panel Peran</div>
+                            <div class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-400 leading-4">Pilih Panel Peran</div>
                             @if(Auth::user()->isAdmin())
                                 <a href="{{ route('role.switch', 'admin') }}" class="flex items-center justify-between px-3 py-2 text-slate-700 hover:bg-purple-50 hover:text-purple-900 font-medium transition-colors">
                                     <span>Panel Administrator</span>
@@ -500,7 +369,7 @@
                                 <a href="{{ route('role.switch', 'peneliti') }}" class="flex items-center justify-between px-3 py-2 {{ request()->routeIs('dosen.*') ? 'bg-blue-50 text-blue-900 font-semibold' : 'text-slate-700 hover:bg-blue-50 hover:text-blue-900 font-medium' }} transition-colors">
                                     <span>Portal Dosen / Peneliti</span>
                                     @if(request()->routeIs('dosen.*'))
-                                        <span class="text-[10px] bg-blue-200 text-blue-800 px-1.5 py-0.5 rounded font-bold">Aktif</span>
+                                        <span class="text-[10px] bg-blue-200 text-blue-800 px-2 py-1 rounded font-bold">Aktif</span>
                                     @else
                                         <span class="text-xs text-slate-400">&rarr;</span>
                                     @endif
@@ -510,7 +379,7 @@
                                 <a href="{{ route('role.switch', 'reviewer') }}" class="flex items-center justify-between px-3 py-2 {{ request()->routeIs('reviewer.*') ? 'bg-amber-50 text-amber-900 font-semibold' : 'text-slate-700 hover:bg-amber-50 hover:text-amber-900 font-medium' }} transition-colors">
                                     <span>Portal Reviewer</span>
                                     @if(request()->routeIs('reviewer.*'))
-                                        <span class="text-[10px] bg-amber-200 text-amber-800 px-1.5 py-0.5 rounded font-bold">Aktif</span>
+                                        <span class="text-[10px] bg-amber-200 text-amber-800 px-2 py-1 rounded font-bold">Aktif</span>
                                     @else
                                         <span class="text-xs text-slate-400">&rarr;</span>
                                     @endif
@@ -538,7 +407,7 @@
                 <form method="POST" action="{{ route('logout') }}" class="inline">
                     @csrf
                     <button type="submit" 
-                            class="inline-flex items-center justify-center h-9 px-3 text-xs font-semibold text-white bg-rose-700 hover:bg-rose-800 rounded-lg transition-all duration-150 active:scale-[0.98] focus:outline-none leading-4 cursor-pointer">
+                            class="inline-flex items-center justify-center min-h-[44px] px-4 text-xs font-semibold text-white bg-rose-700 hover:bg-rose-800 rounded-lg transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 leading-4 cursor-pointer">
                         <span>Keluar</span>
                     </button>
                 </form>

@@ -10,6 +10,20 @@ class ProposalBudget extends Model
 {
     use HasFactory;
 
+    /**
+     * 6 kategori belanja RAB seragam antara formulir dan penyimpanan.
+     *
+     * @var array<string, string>
+     */
+    public const CATEGORIES = [
+        'honorarium' => 'Honorarium',
+        'bahan_habis_pakai' => 'Bahan Habis Pakai',
+        'perjalanan_lapangan' => 'Biaya Perjalanan',
+        'sewa_alat' => 'Biaya Sewa / Peralatan',
+        'publikasi_diseminasi' => 'Publikasi / HKI',
+        'lainnya' => 'Operasional & Lainnya',
+    ];
+
     protected $fillable = [
         'proposal_id',
         'kategori_belanja',
@@ -39,13 +53,8 @@ class ProposalBudget extends Model
 
     public function getKategoriLabelAttribute(): string
     {
-        return match ($this->kategori_belanja) {
-            'honorarium' => 'Honorarium',
-            'bahan_habis_pakai' => 'Bahan Habis Pakai',
-            'perjalanan_lapangan' => 'Biaya Perjalanan',
-            'sewa_alat' => 'Biaya Sewa',
-            'publikasi_diseminasi' => 'Publikasi / HKI',
-            default => ucwords(str_replace('_', ' ', $this->kategori_belanja ?? 'Lainnya')),
-        };
+        $kode = $this->kategori_belanja ?? '';
+
+        return self::CATEGORIES[$kode] ?? ucwords(str_replace('_', ' ', $kode ?: 'Lainnya'));
     }
 }

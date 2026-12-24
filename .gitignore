@@ -26,8 +26,10 @@ yarn-error.log
 *.xlsx
 *.xls
 *.csv
+*.docx
 /database excel p3m.pdf
 /Kebutuhan Website P3M rev.pdf
+/daftar_kredensial_testing.md
 
 # Artefak Bundler Vite Sementara
 vite.config.js.timestamp-*
